@@ -1,0 +1,1899 @@
+{
+	"openapi": "3.0.1",
+	"info": {
+		"title": "CMS Contentsettings",
+		"description": "Basepom for all HubSpot Projects",
+		"version": "2027-03-beta",
+		"x-hubspot-product-tier-requirements": {
+			"marketing": "FREE",
+			"sales": "FREE",
+			"service": "FREE",
+			"cms": "FREE",
+			"commerce": "FREE",
+			"crmHub": "FREE",
+			"dataHub": "FREE"
+		}
+	},
+	"servers": [
+		{
+			"url": "https://api.hubapi.com"
+		}
+	],
+	"tags": [
+		{
+			"name": "Advanced"
+		},
+		{
+			"name": "Basic"
+		}
+	],
+	"paths": {
+		"/cms/content-settings/2027-03-beta/app-integrations/{domain}/{integrationName}": {
+			"get": {
+				"tags": ["Basic"],
+				"summary": "Retrieve integration",
+				"description": "Retrieve the settings for a specific app integration within the HubSpot CMS content settings. This endpoint allows you to access the configuration details of an app integration identified by its domain and integration name. It is useful for checking the current setup and enabled status of an integration.",
+				"operationId": "get-/cms/content-settings/2027-03-beta/app-integrations/{domain}/{integrationName}",
+				"parameters": [
+					{
+						"name": "domain",
+						"in": "path",
+						"description": "The domain associated with the app integration to retrieve.",
+						"required": true,
+						"style": "simple",
+						"explode": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "integrationName",
+						"in": "path",
+						"description": "The name of the specific app integration to retrieve.",
+						"required": true,
+						"style": "simple",
+						"explode": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppIntegration"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["cms.app_integrations.settings.read"]
+					}
+				]
+			},
+			"put": {
+				"tags": ["Basic"],
+				"summary": "Update integration",
+				"description": "Update the settings for a specific app integration within the content settings of a HubSpot CMS. This operation requires specifying the domain and integration name in the path, and it updates the integration details using the provided JSON body.",
+				"operationId": "put-/cms/content-settings/2027-03-beta/app-integrations/{domain}/{integrationName}",
+				"parameters": [
+					{
+						"name": "domain",
+						"in": "path",
+						"description": "The domain associated with the app integration to update.",
+						"required": true,
+						"style": "simple",
+						"explode": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "integrationName",
+						"in": "path",
+						"description": "The name of the integration to update within the specified domain.",
+						"required": true,
+						"style": "simple",
+						"explode": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/AppIntegration"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppIntegration"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["cms.app_integrations.settings.write"]
+					}
+				]
+			},
+			"delete": {
+				"tags": ["Basic"],
+				"summary": "Delete integration",
+				"description": "Delete an app integration from the content settings for a specified domain and integration name. This operation is useful for removing integrations that are no longer needed or to clean up outdated configurations. The endpoint requires appropriate write permissions.",
+				"operationId": "delete-/cms/content-settings/2027-03-beta/app-integrations/{domain}/{integrationName}",
+				"parameters": [
+					{
+						"name": "domain",
+						"in": "path",
+						"description": "The domain associated with the app integration to be deleted.",
+						"required": true,
+						"style": "simple",
+						"explode": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "integrationName",
+						"in": "path",
+						"description": "The name of the app integration to be deleted.",
+						"required": true,
+						"style": "simple",
+						"explode": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"204": {
+						"description": "No content",
+						"content": {}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["cms.app_integrations.settings.write"]
+					}
+				]
+			}
+		},
+		"/cms/content-settings/2027-03-beta/site-settings": {
+			"get": {
+				"tags": ["Basic"],
+				"summary": "Retrieve",
+				"description": "Retrieve the current site settings for your HubSpot account. This endpoint provides access to various configuration settings related to site appearance, membership, and email preferences. It is useful for obtaining the current configuration to ensure consistency across different environments or for auditing purposes.",
+				"operationId": "get-/cms/content-settings/2027-03-beta/site-settings",
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SiteSettings"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["cms.site_settings.settings.read"]
+					}
+				],
+				"x-hubspot-user-level-auth": {
+					"internalOnly": false
+				}
+			},
+			"patch": {
+				"tags": ["Basic"],
+				"summary": "Update",
+				"description": "Update the site settings for your HubSpot account. This endpoint allows you to modify various site settings such as fonts, colors, and membership configurations. The request body must include all required fields as specified in the SiteSettingsPatch schema.",
+				"operationId": "patch-/cms/content-settings/2027-03-beta/site-settings",
+				"parameters": [],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/SiteSettingsPatch"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SiteSettings"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["cms.site_settings.settings.write"]
+					}
+				],
+				"x-hubspot-user-level-auth": {
+					"internalOnly": false
+				}
+			}
+		},
+		"/cms/content-settings/2027-03-beta/site-settings/revisions": {
+			"get": {
+				"tags": ["Advanced"],
+				"summary": "List revisions",
+				"description": "Retrieve a list of site settings revisions for the specified site. This endpoint allows you to view the history of changes made to the site settings, which can be useful for tracking modifications and understanding the evolution of site configurations.",
+				"operationId": "get-/cms/content-settings/2027-03-beta/site-settings/revisions",
+				"parameters": [
+					{
+						"name": "after",
+						"in": "query",
+						"description": "The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.",
+						"required": false,
+						"style": "form",
+						"explode": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "limit",
+						"in": "query",
+						"description": "The maximum number of results to display per page.",
+						"required": false,
+						"style": "form",
+						"explode": true,
+						"schema": {
+							"type": "integer",
+							"format": "int32"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CollectionResponseSiteSettingsRevisionSummaryForwardPaging"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["cms.site_settings.settings.read"]
+					}
+				],
+				"x-hubspot-user-level-auth": {
+					"internalOnly": false
+				}
+			}
+		},
+		"/cms/content-settings/2027-03-beta/site-settings/revisions/{revisionId}": {
+			"get": {
+				"tags": ["Advanced"],
+				"summary": "Retrieve revision",
+				"description": "Retrieve a specific site settings revision by its unique identifier. This endpoint is useful for accessing historical configurations or auditing changes made to site settings over time.",
+				"operationId": "get-/cms/content-settings/2027-03-beta/site-settings/revisions/{revisionId}",
+				"parameters": [
+					{
+						"name": "revisionId",
+						"in": "path",
+						"description": "The unique identifier of the site settings revision to retrieve.",
+						"required": true,
+						"style": "simple",
+						"explode": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SiteSettingsRevision"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["cms.site_settings.settings.read"]
+					}
+				],
+				"x-hubspot-user-level-auth": {
+					"internalOnly": false
+				}
+			}
+		}
+	},
+	"components": {
+		"schemas": {
+			"AppIntegration": {
+				"required": ["enabled"],
+				"type": "object",
+				"properties": {
+					"adId": {
+						"type": "string",
+						"description": "A string representing the identifier for an advertisement."
+					},
+					"bodyEndHtml": {
+						"type": "string",
+						"description": "A string containing HTML content to be inserted at the end of the body section."
+					},
+					"bodyStartHtml": {
+						"type": "string",
+						"description": "A string containing HTML content to be inserted at the start of the body section."
+					},
+					"enabled": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the app integration is enabled."
+					},
+					"headHtml": {
+						"type": "string",
+						"description": "A string containing HTML content to be inserted within the head section."
+					},
+					"headStartHtml": {
+						"type": "string",
+						"description": "A string containing HTML content to be inserted at the start of the head section."
+					},
+					"pixelId": {
+						"type": "string",
+						"description": "A string representing the identifier for a tracking pixel."
+					}
+				}
+			},
+			"AttachedStylesheet": {
+				"required": ["id"],
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"description": "The unique identifier for the attached stylesheet. This is a required field and is of type string."
+					},
+					"path": {
+						"type": "string",
+						"description": "The path to the stylesheet file. This is a string that indicates where the stylesheet is located."
+					}
+				}
+			},
+			"CollectionResponseSiteSettingsRevisionSummaryForwardPaging": {
+				"required": ["results"],
+				"type": "object",
+				"properties": {
+					"paging": {
+						"$ref": "#/components/schemas/ForwardPaging"
+					},
+					"results": {
+						"type": "array",
+						"description": "An array of SiteSettingsRevisionSummary objects, each representing a summary of a site settings revision.",
+						"items": {
+							"$ref": "#/components/schemas/SiteSettingsRevisionSummary"
+						}
+					}
+				}
+			},
+			"Error": {
+				"required": ["category", "correlationId", "message"],
+				"type": "object",
+				"properties": {
+					"category": {
+						"type": "string",
+						"description": "The error category. It is a string."
+					},
+					"context": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Context about the error condition, represented as an object where each key is a string and each value is an array of strings.",
+						"example": "{invalidPropertyName=[propertyValue], missingScopes=[scope1, scope2]}"
+					},
+					"correlationId": {
+						"type": "string",
+						"description": "A unique identifier for the request. Include this value with any error reports or support tickets. It is a string in UUID format.",
+						"format": "uuid",
+						"example": "aeb5f871-7f07-4993-9211-075dc63e7cbf"
+					},
+					"errors": {
+						"type": "array",
+						"description": "Further information about the error. It is an array of ErrorDetail objects.",
+						"items": {
+							"$ref": "#/components/schemas/ErrorDetail"
+						}
+					},
+					"links": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "A map of link names to associated URIs containing documentation about the error or recommended remediation steps. It is an object where each key and value is a string."
+					},
+					"message": {
+						"type": "string",
+						"description": "A human readable message describing the error along with remediation steps where appropriate. It is a string.",
+						"example": "An error occurred"
+					},
+					"subCategory": {
+						"type": "string",
+						"description": "A specific category that contains more specific detail about the error. It is a string."
+					}
+				},
+				"example": {
+					"message": "Invalid input (details will vary based on the error)",
+					"correlationId": "aeb5f871-7f07-4993-9211-075dc63e7cbf",
+					"category": "VALIDATION_ERROR",
+					"links": {
+						"knowledge-base": "https://www.hubspot.com/products/service/knowledge-base"
+					}
+				}
+			},
+			"ErrorDetail": {
+				"required": ["message"],
+				"type": "object",
+				"properties": {
+					"code": {
+						"type": "string",
+						"description": "The status code associated with the error detail."
+					},
+					"context": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Context about the error condition, represented as an object with additional properties that are arrays of strings.",
+						"example": "{missingScopes=[scope1, scope2]}"
+					},
+					"in": {
+						"type": "string",
+						"description": "The name of the field or parameter in which the error was found."
+					},
+					"message": {
+						"type": "string",
+						"description": "A human readable message describing the error along with remediation steps where appropriate."
+					},
+					"subCategory": {
+						"type": "string",
+						"description": "A specific category that contains more specific detail about the error."
+					}
+				}
+			},
+			"ForwardPaging": {
+				"type": "object",
+				"properties": {
+					"next": {
+						"$ref": "#/components/schemas/NextPage"
+					}
+				}
+			},
+			"MembershipRegistrationFollowUpSettings": {
+				"required": ["enabled", "timings"],
+				"type": "object",
+				"properties": {
+					"enabled": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the follow-up actions after membership registration are enabled."
+					},
+					"templateId": {
+						"type": "string",
+						"description": "The identifier of the template used for follow-up actions after membership registration."
+					},
+					"timings": {
+						"type": "array",
+						"description": "An array of timing configurations for follow-up actions, where each item specifies a delay in seconds.",
+						"items": {
+							"$ref": "#/components/schemas/MembershipRegistrationFollowUpTiming"
+						}
+					}
+				}
+			},
+			"MembershipRegistrationFollowUpSettingsPatch": {
+				"type": "object",
+				"properties": {
+					"enabled": {
+						"type": "boolean"
+					},
+					"templateId": {
+						"type": "string"
+					},
+					"timings": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/MembershipRegistrationFollowUpTiming"
+						}
+					}
+				}
+			},
+			"MembershipRegistrationFollowUpTiming": {
+				"required": ["delaySeconds"],
+				"type": "object",
+				"properties": {
+					"delaySeconds": {
+						"type": "integer",
+						"description": "The delay in seconds before executing a follow-up action. It is an integer value.",
+						"format": "int32"
+					}
+				}
+			},
+			"NextPage": {
+				"required": ["after"],
+				"type": "object",
+				"properties": {
+					"after": {
+						"type": "string",
+						"description": "A string that serves as a cursor token, indicating the position after the last successfully read resource. It is used to fetch the next set of results in a paginated query."
+					},
+					"link": {
+						"type": "string",
+						"description": "A string representing the URL link to the next page of results, allowing clients to easily access subsequent data."
+					}
+				},
+				"description": "Specifies the paging information needed to retrieve the next set of results in a paginated API response"
+			},
+			"SiteSettings": {
+				"required": [
+					"accountMergeTagDefaults",
+					"attachedStylesheets",
+					"customFromNames",
+					"customReplyToEmails",
+					"emailPublishers",
+					"fromAddressProperties",
+					"fromNameProperties",
+					"membershipSocialAuthConfigured",
+					"membershipSocialAuthEnabled",
+					"mergeTagDefaults",
+					"ownerMergeTagDefaults",
+					"pageAccountMergeTagDefaults",
+					"pageMergeTagDefaults",
+					"pageOwnerMergeTagDefaults",
+					"siteMapIncludes"
+				],
+				"type": "object",
+				"properties": {
+					"accountMergeTagDefaults": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "An object containing default values for account merge tags, with additional properties as strings."
+					},
+					"addDomainLangToSlug": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the domain language is added to the slug."
+					},
+					"attachedAmpStylesheet": {
+						"type": "string",
+						"description": "The attached AMP stylesheet, specified as a string."
+					},
+					"attachedStylesheets": {
+						"type": "array",
+						"description": "An array of attached stylesheets, each represented by an AttachedStylesheet object.",
+						"items": {
+							"$ref": "#/components/schemas/AttachedStylesheet"
+						}
+					},
+					"backgroundColor": {
+						"type": "string",
+						"description": "The background color of the site, specified as a string."
+					},
+					"bodyBorderColor": {
+						"type": "string",
+						"description": "The border color of the body, specified as a string."
+					},
+					"bodyBorderColorChoice": {
+						"type": "string",
+						"description": "The choice of border color for the body, specified as a string."
+					},
+					"bodyColor": {
+						"type": "string",
+						"description": "The color of the body text, specified as a string."
+					},
+					"colorPickerFavorite1": {
+						"type": "string",
+						"description": "A favorite color option in the color picker, specified as a string."
+					},
+					"colorPickerFavorite2": {
+						"type": "string",
+						"description": "A second favorite color option in the color picker, specified as a string."
+					},
+					"colorPickerFavorite3": {
+						"type": "string",
+						"description": "A third favorite color option in the color picker, specified as a string."
+					},
+					"colorPickerFavorite4": {
+						"type": "string",
+						"description": "A fourth favorite color option in the color picker, specified as a string."
+					},
+					"colorPickerFavorite5": {
+						"type": "string",
+						"description": "A fifth favorite color option in the color picker, specified as a string."
+					},
+					"colorPickerFavorite6": {
+						"type": "string",
+						"description": "A sixth favorite color option in the color picker, specified as a string."
+					},
+					"companyCanSpamInfo": {
+						"type": "string",
+						"description": "Information related to CAN-SPAM compliance for the company, specified as a string."
+					},
+					"companyCity": {
+						"type": "string",
+						"description": "The city where the company is located, specified as a string."
+					},
+					"companyCountry": {
+						"type": "string",
+						"description": "The country where the company is located, specified as a string."
+					},
+					"companyDomain": {
+						"type": "string",
+						"description": "The domain of the company, specified as a string."
+					},
+					"companyName": {
+						"type": "string",
+						"description": "The name of the company, specified as a string."
+					},
+					"companyPhone": {
+						"type": "string",
+						"description": "The phone number of the company, specified as a string."
+					},
+					"companyState": {
+						"type": "string",
+						"description": "The state where the company is located, specified as a string."
+					},
+					"companyStreetAddress1": {
+						"type": "string",
+						"description": "The first line of the company's street address, specified as a string."
+					},
+					"companyStreetAddress2": {
+						"type": "string",
+						"description": "The second line of the company's street address, specified as a string."
+					},
+					"companyZip": {
+						"type": "string",
+						"description": "The ZIP code of the company's location, specified as a string."
+					},
+					"contentLanguage": {
+						"type": "string",
+						"description": "The language of the content, specified as a string."
+					},
+					"contentSearchResultsPagePath": {
+						"type": "string",
+						"description": "The path to the content search results page, specified as a string."
+					},
+					"contentSearchResultsTemplatePath": {
+						"type": "string",
+						"description": "The path to the content search results template, specified as a string."
+					},
+					"custom404": {
+						"type": "string",
+						"description": "The path to the custom 404 error page, specified as a string."
+					},
+					"custom500": {
+						"type": "string",
+						"description": "The path to the custom 500 error page, specified as a string."
+					},
+					"customFromNames": {
+						"type": "array",
+						"description": "An array of custom 'from' names for emails, each specified as a string.",
+						"items": {
+							"type": "string"
+						}
+					},
+					"customPasswordTemplatePath": {
+						"type": "string",
+						"description": "The path to the custom password template, specified as a string."
+					},
+					"customReplyToEmails": {
+						"type": "array",
+						"description": "An array of custom reply-to email addresses, each specified as a string.",
+						"items": {
+							"type": "string"
+						}
+					},
+					"customSubscriptionConfirmation": {
+						"type": "string",
+						"description": "Custom subscription confirmation message, specified as a string."
+					},
+					"customSubscriptionPreferences": {
+						"type": "string",
+						"description": "Custom subscription preferences, specified as a string."
+					},
+					"customUnsubscribeSimple": {
+						"type": "string",
+						"description": "Custom simple unsubscribe message, specified as a string."
+					},
+					"defaultFileHostingDomain": {
+						"type": "string",
+						"description": "The default domain for file hosting, specified as a string."
+					},
+					"defaultPageStyleId": {
+						"type": "string",
+						"description": "The ID of the default page style, specified as a string."
+					},
+					"emailBodyPadding": {
+						"type": "string",
+						"description": "The padding of the email body, specified as a string."
+					},
+					"emailBodyWidth": {
+						"type": "string",
+						"description": "The width of the email body, specified as a string."
+					},
+					"emailOpenTrackingAnonymizationEnabled": {
+						"type": "boolean",
+						"description": "A boolean indicating whether email open tracking anonymization is enabled."
+					},
+					"emailOptinConfirmationPageId": {
+						"type": "string",
+						"description": "The page ID for email opt-in confirmation, specified as a string."
+					},
+					"emailOptinContentId": {
+						"type": "string",
+						"description": "The content ID for email opt-in, specified as a string."
+					},
+					"emailOptinEnabled": {
+						"type": "boolean",
+						"description": "A boolean indicating whether email opt-in is enabled."
+					},
+					"emailOptinFollowupContentId": {
+						"type": "string",
+						"description": "The content ID for email opt-in follow-up, specified as a string."
+					},
+					"emailOptinFollowupEnabled": {
+						"type": "boolean",
+						"description": "A boolean indicating whether email opt-in follow-up is enabled."
+					},
+					"emailPublishers": {
+						"type": "array",
+						"description": "An array of email publishers, each specified as a string.",
+						"items": {
+							"type": "string"
+						}
+					},
+					"emailResubscribeContentId": {
+						"type": "string",
+						"description": "The content ID for email resubscription, specified as a string."
+					},
+					"emailResubscribeEnabled": {
+						"type": "boolean",
+						"description": "A boolean indicating whether email resubscription is enabled."
+					},
+					"emailRssDateFormat": {
+						"type": "string",
+						"description": "The format used for RSS dates in emails, specified as a string."
+					},
+					"emailRssDateLanguage": {
+						"type": "string",
+						"description": "The language used for RSS dates in emails, specified as a string."
+					},
+					"enableDomainStylesheets": {
+						"type": "boolean",
+						"description": "A boolean indicating whether domain-specific stylesheets are enabled."
+					},
+					"enableLanguageSpecificRedirects": {
+						"type": "boolean",
+						"description": "A boolean indicating whether language-specific redirects are enabled."
+					},
+					"faviconAlt": {
+						"type": "string",
+						"description": "The alternative text for the site's favicon, specified as a string."
+					},
+					"faviconHeight": {
+						"type": "string",
+						"description": "The height of the favicon, specified as a string."
+					},
+					"faviconSrc": {
+						"type": "string",
+						"description": "The source URL for the site's favicon, specified as a string."
+					},
+					"faviconUrl": {
+						"type": "string",
+						"description": "The URL for the site's favicon, specified as a string."
+					},
+					"faviconWidth": {
+						"type": "string",
+						"description": "The width of the favicon, specified as a string."
+					},
+					"footerHtml": {
+						"type": "string",
+						"description": "Custom HTML to be included in the footer section of the site, specified as a string."
+					},
+					"fromAddressProperties": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "An object containing properties for 'from' addresses in emails, with additional properties as strings."
+					},
+					"fromNameProperties": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "An object containing properties for 'from' names in emails, with additional properties as strings."
+					},
+					"googleAnalyticsAccount": {
+						"type": "string",
+						"description": "The Google Analytics account ID, specified as a string."
+					},
+					"graymailSuppressionEnabledByDefault": {
+						"type": "boolean",
+						"description": "A boolean indicating whether graymail suppression is enabled by default."
+					},
+					"graymailSuppressionListId": {
+						"type": "string",
+						"description": "The list ID for graymail suppression, specified as a string."
+					},
+					"hasHubspotEmailFooter": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the HubSpot email footer is included."
+					},
+					"headHtml": {
+						"type": "string",
+						"description": "Custom HTML to be included in the head section of the site, specified as a string."
+					},
+					"id": {
+						"type": "string",
+						"description": "The unique identifier for the site settings, specified as a string."
+					},
+					"includeDefaultCustomCss": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the default custom CSS is included."
+					},
+					"includeJquery": {
+						"type": "boolean",
+						"description": "A boolean indicating whether jQuery is included."
+					},
+					"includeJqueryInFooter": {
+						"type": "boolean",
+						"description": "A boolean indicating whether jQuery is included in the footer."
+					},
+					"includeJqueryMigrate": {
+						"type": "boolean",
+						"description": "A boolean indicating whether jQuery Migrate is included."
+					},
+					"isEnrolledForAutoCookieBlocking": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the site is enrolled for automatic cookie blocking."
+					},
+					"jqueryVersion": {
+						"type": "string",
+						"description": "The version of jQuery to be used, specified as a string."
+					},
+					"logoAlt": {
+						"type": "string",
+						"description": "The alternative text for the site's logo, specified as a string."
+					},
+					"logoHeight": {
+						"type": "integer",
+						"description": "The height of the logo, specified as an integer.",
+						"format": "int32"
+					},
+					"logoSrc": {
+						"type": "string",
+						"description": "The source URL for the site's logo, specified as a string."
+					},
+					"logoWidth": {
+						"type": "integer",
+						"description": "The width of the logo, specified as an integer.",
+						"format": "int32"
+					},
+					"membershipAccessDeniedTemplatePath": {
+						"type": "string",
+						"description": "The path to the membership access denied template, specified as a string."
+					},
+					"membershipCompanyName": {
+						"type": "string",
+						"description": "The name of the company for membership purposes, specified as a string."
+					},
+					"membershipConfirmRegistrationTemplatePath": {
+						"type": "string",
+						"description": "The path to the membership confirmation registration template, specified as a string."
+					},
+					"membershipConfirmationEmailTemplateId": {
+						"type": "string",
+						"description": "The ID of the membership confirmation email template, specified as a string."
+					},
+					"membershipJwtEnabled": {
+						"type": "boolean",
+						"description": "A boolean indicating whether JSON Web Token (JWT) is enabled for membership."
+					},
+					"membershipLoginRedirectId": {
+						"type": "string",
+						"description": "The ID for the membership login redirect, specified as a string."
+					},
+					"membershipLoginTemplatePath": {
+						"type": "string",
+						"description": "The path to the membership login template, specified as a string."
+					},
+					"membershipLogoutRedirectId": {
+						"type": "string",
+						"description": "The ID for the membership logout redirect, specified as a string."
+					},
+					"membershipLogoutTemplatePath": {
+						"type": "string",
+						"description": "The path to the membership logout template, specified as a string."
+					},
+					"membershipMagicLinkInterstitialTemplatePath": {
+						"type": "string",
+						"description": "The path to the membership magic link interstitial template, specified as a string."
+					},
+					"membershipMfaChallengeTemplatePath": {
+						"type": "string",
+						"description": "The path to the membership MFA challenge template, specified as a string."
+					},
+					"membershipMfaMode": {
+						"type": "string",
+						"description": "The mode of multi-factor authentication (MFA) for membership, with valid values including 'DISABLED', 'OPTIONAL', and 'MANDATORY'.",
+						"enum": ["DISABLED", "MANDATORY", "OPTIONAL"]
+					},
+					"membershipMfaSettingsTemplatePath": {
+						"type": "string",
+						"description": "The path to the membership MFA settings template, specified as a string."
+					},
+					"membershipMfaSetupTemplatePath": {
+						"type": "string",
+						"description": "The path to the membership MFA setup template, specified as a string."
+					},
+					"membershipPasswordResetEmailTemplateId": {
+						"type": "string",
+						"description": "The ID of the membership password reset email template, specified as a string."
+					},
+					"membershipPasswordResetEmailTemplatePath": {
+						"type": "string",
+						"description": "The path to the membership password reset email template, specified as a string."
+					},
+					"membershipPasswordResetRequestTemplatePath": {
+						"type": "string",
+						"description": "The path to the membership password reset request template, specified as a string."
+					},
+					"membershipPasswordResetTemplatePath": {
+						"type": "string",
+						"description": "The path to the membership password reset template, specified as a string."
+					},
+					"membershipPasswordSavedEmailTemplateId": {
+						"type": "string",
+						"description": "The ID of the membership password saved email template, specified as a string."
+					},
+					"membershipPasswordSavedEmailTemplatePath": {
+						"type": "string",
+						"description": "The path to the membership password saved email template, specified as a string."
+					},
+					"membershipPasswordlessAuthConfirmationTemplatePath": {
+						"type": "string",
+						"description": "The path to the membership passwordless authentication confirmation template, specified as a string."
+					},
+					"membershipPasswordlessAuthEmailTemplateId": {
+						"type": "string",
+						"description": "The ID of the membership passwordless authentication email template, specified as a string."
+					},
+					"membershipPasswordlessAuthEnabled": {
+						"type": "boolean",
+						"description": "A boolean indicating whether passwordless authentication is enabled for membership."
+					},
+					"membershipRegistrationEmailTemplateId": {
+						"type": "string",
+						"description": "The ID of the membership registration email template, specified as a string."
+					},
+					"membershipRegistrationEmailTemplatePath": {
+						"type": "string",
+						"description": "The path to the membership registration email template, specified as a string."
+					},
+					"membershipRegistrationFollowUpSettings": {
+						"$ref": "#/components/schemas/MembershipRegistrationFollowUpSettings"
+					},
+					"membershipRegistrationRedirectId": {
+						"type": "string",
+						"description": "The ID for the membership registration redirect, specified as a string."
+					},
+					"membershipRegistrationTemplatePath": {
+						"type": "string",
+						"description": "The path to the membership registration template, specified as a string."
+					},
+					"membershipSelfRegistrationEnabled": {
+						"type": "boolean",
+						"description": "A boolean indicating whether self-registration is enabled for membership."
+					},
+					"membershipSessionTimeoutDurationSeconds": {
+						"type": "integer",
+						"description": "The duration of the membership session timeout in seconds, specified as an integer.",
+						"format": "int64"
+					},
+					"membershipSocialAuthConfigured": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "boolean"
+						},
+						"description": "An object indicating whether social authentication is configured for membership, with additional properties as booleans."
+					},
+					"membershipSocialAuthEnabled": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "boolean"
+						},
+						"description": "An object indicating whether social authentication is enabled for membership, with additional properties as booleans."
+					},
+					"membershipSsoEnabled": {
+						"type": "boolean",
+						"description": "A boolean indicating whether single sign-on (SSO) is enabled for membership."
+					},
+					"membershipVerifyRegistrationTemplatePath": {
+						"type": "string",
+						"description": "The path to the membership verification registration template, specified as a string."
+					},
+					"membershipWebsiteAdmin": {
+						"type": "string",
+						"description": "The website admin for membership purposes, specified as a string."
+					},
+					"mergeTagDefaults": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "An object containing default values for merge tags, with additional properties as strings."
+					},
+					"officeLocationName": {
+						"type": "string",
+						"description": "The name of the office location, specified as a string."
+					},
+					"ownerMergeTagDefaults": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "An object containing default values for owner merge tags, with additional properties as strings."
+					},
+					"pageAccountMergeTagDefaults": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "An object containing default values for page account merge tags, with additional properties as strings."
+					},
+					"pageMergeTagDefaults": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "An object containing default values for page merge tags, with additional properties as strings."
+					},
+					"pageOwnerMergeTagDefaults": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "An object containing default values for page owner merge tags, with additional properties as strings."
+					},
+					"primaryAccentColor": {
+						"type": "string",
+						"description": "The primary accent color for the site, specified as a string."
+					},
+					"primaryFont": {
+						"type": "string",
+						"description": "The primary font used for the site, specified as a string."
+					},
+					"primaryFontColor": {
+						"type": "string",
+						"description": "The color of the primary font, specified as a string."
+					},
+					"primaryFontSize": {
+						"type": "string",
+						"description": "The size of the primary font, specified as a string."
+					},
+					"robotsTxt": {
+						"type": "string",
+						"description": "The content of the robots.txt file, specified as a string."
+					},
+					"secondaryAccentColor": {
+						"type": "string",
+						"description": "The secondary accent color for the site, specified as a string."
+					},
+					"secondaryFont": {
+						"type": "string",
+						"description": "The secondary font used for the site, specified as a string."
+					},
+					"secondaryFontColor": {
+						"type": "string",
+						"description": "The color of the secondary font, specified as a string."
+					},
+					"secondaryFontSize": {
+						"type": "string",
+						"description": "The size of the secondary font, specified as a string."
+					},
+					"selfLinkRelCanonicalizeBlogListingPages": {
+						"type": "boolean",
+						"description": "A boolean indicating whether self-link rel canonicalization is applied to blog listing pages."
+					},
+					"selfLinkRelCanonicalizePagesAndBlogPosts": {
+						"type": "boolean",
+						"description": "A boolean indicating whether self-link rel canonicalization is applied to pages and blog posts."
+					},
+					"siteMapIncludes": {
+						"type": "array",
+						"description": "An array of strings representing the items included in the site map.",
+						"items": {
+							"type": "string"
+						}
+					},
+					"themeNumber": {
+						"type": "integer",
+						"description": "The theme number for the site, specified as an integer.",
+						"format": "int32"
+					},
+					"updatedAt": {
+						"type": "string",
+						"description": "The date and time when the site settings were last updated, in ISO 8601 format.",
+						"format": "date-time"
+					},
+					"utmAutomaticPlainTextTracking": {
+						"type": "boolean",
+						"description": "A boolean indicating whether automatic plain text UTM tracking is enabled."
+					},
+					"utmAutomaticTracking": {
+						"type": "boolean",
+						"description": "A boolean indicating whether automatic UTM tracking is enabled."
+					},
+					"utmIdentityTracking": {
+						"type": "boolean",
+						"description": "A boolean indicating whether UTM identity tracking is enabled."
+					},
+					"utmSourceTracking": {
+						"type": "string",
+						"description": "The UTM source tracking parameter, specified as a string."
+					}
+				}
+			},
+			"SiteSettingsPatch": {
+				"required": [
+					"accountMergeTagDefaults",
+					"fromAddressProperties",
+					"fromNameProperties",
+					"membershipRegistrationFollowUpSettings",
+					"membershipSocialAuthEnabled",
+					"mergeTagDefaults",
+					"ownerMergeTagDefaults",
+					"pageAccountMergeTagDefaults",
+					"pageMergeTagDefaults",
+					"pageOwnerMergeTagDefaults"
+				],
+				"type": "object",
+				"properties": {
+					"accountMergeTagDefaults": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "An object representing default merge tags for accounts."
+					},
+					"addDomainLangToSlug": {
+						"type": "boolean",
+						"description": "An object indicating whether the domain language is added to the URL slug."
+					},
+					"attachedAmpStylesheet": {
+						"type": "string",
+						"description": "An object representing the AMP stylesheet attached to the site."
+					},
+					"attachedStylesheets": {
+						"type": "array",
+						"description": "An object representing the stylesheets attached to the site.",
+						"items": {
+							"$ref": "#/components/schemas/AttachedStylesheet"
+						}
+					},
+					"backgroundColor": {
+						"type": "string",
+						"description": "An object representing the background color settings for the site."
+					},
+					"bodyBorderColor": {
+						"type": "string",
+						"description": "An object representing the body border color settings for the site."
+					},
+					"bodyBorderColorChoice": {
+						"type": "string",
+						"description": "An object representing the choice of body border color for the site."
+					},
+					"bodyColor": {
+						"type": "string",
+						"description": "An object representing the body color settings for the site."
+					},
+					"colorPickerFavorite1": {
+						"type": "string",
+						"description": "An object representing the first favorite color in the color picker."
+					},
+					"colorPickerFavorite2": {
+						"type": "string",
+						"description": "An object representing the second favorite color in the color picker."
+					},
+					"colorPickerFavorite3": {
+						"type": "string",
+						"description": "An object representing the third favorite color in the color picker."
+					},
+					"colorPickerFavorite4": {
+						"type": "string",
+						"description": "An object representing the fourth favorite color in the color picker."
+					},
+					"colorPickerFavorite5": {
+						"type": "string",
+						"description": "An object representing the fifth favorite color in the color picker."
+					},
+					"colorPickerFavorite6": {
+						"type": "string",
+						"description": "An object representing the sixth favorite color in the color picker."
+					},
+					"companyCity": {
+						"type": "string",
+						"description": "An object representing the city where the company is located."
+					},
+					"companyCountry": {
+						"type": "string",
+						"description": "An object representing the country where the company is located."
+					},
+					"companyDomain": {
+						"type": "string",
+						"description": "An object representing the company's domain."
+					},
+					"companyName": {
+						"type": "string",
+						"description": "An object representing the name of the company."
+					},
+					"companyPhone": {
+						"type": "string",
+						"description": "An object representing the phone number of the company."
+					},
+					"companyState": {
+						"type": "string",
+						"description": "An object representing the state where the company is located."
+					},
+					"companyStreetAddress1": {
+						"type": "string",
+						"description": "An object representing the first line of the company's street address."
+					},
+					"companyStreetAddress2": {
+						"type": "string",
+						"description": "An object representing the second line of the company's street address."
+					},
+					"companyZip": {
+						"type": "string",
+						"description": "An object representing the ZIP code of the company's location."
+					},
+					"contentLanguage": {
+						"type": "string",
+						"description": "An object representing the language setting for the site's content."
+					},
+					"contentSearchResultsPagePath": {
+						"type": "string",
+						"description": "An object representing the path to the content search results page."
+					},
+					"contentSearchResultsTemplatePath": {
+						"type": "string",
+						"description": "An object representing the path to the content search results template."
+					},
+					"custom404": {
+						"type": "string",
+						"description": "An object representing the path to the custom 404 error page."
+					},
+					"custom500": {
+						"type": "string",
+						"description": "An object representing the path to the custom 500 error page."
+					},
+					"customFromNames": {
+						"type": "array",
+						"description": "An object representing custom from names for emails.",
+						"items": {
+							"type": "string"
+						}
+					},
+					"customPasswordTemplatePath": {
+						"type": "string",
+						"description": "An object representing the path to the custom password template."
+					},
+					"customReplyToEmails": {
+						"type": "array",
+						"description": "An object representing custom reply-to emails.",
+						"items": {
+							"type": "string"
+						}
+					},
+					"customSubscriptionConfirmation": {
+						"type": "string",
+						"description": "An object representing the custom subscription confirmation."
+					},
+					"customSubscriptionPreferences": {
+						"type": "string",
+						"description": "An object representing custom subscription preferences."
+					},
+					"customUnsubscribeSimple": {
+						"type": "string",
+						"description": "An object representing the custom simple unsubscribe option."
+					},
+					"defaultFileHostingDomain": {
+						"type": "string",
+						"description": "An object representing the default domain for file hosting."
+					},
+					"emailBodyPadding": {
+						"type": "string",
+						"description": "An object representing the padding of the email body."
+					},
+					"emailBodyWidth": {
+						"type": "string",
+						"description": "An object representing the width of the email body."
+					},
+					"emailOpenTrackingAnonymizationEnabled": {
+						"type": "boolean",
+						"description": "An object indicating whether email open tracking anonymization is enabled."
+					},
+					"emailOptinConfirmationPageId": {
+						"type": "string",
+						"description": "An object representing the page ID for email opt-in confirmation."
+					},
+					"emailOptinContentId": {
+						"type": "string",
+						"description": "An object representing the content ID for email opt-in."
+					},
+					"emailOptinEnabled": {
+						"type": "boolean",
+						"description": "An object indicating whether email opt-in is enabled."
+					},
+					"emailOptinFollowupContentId": {
+						"type": "string",
+						"description": "An object representing the content ID for email opt-in follow-up."
+					},
+					"emailOptinFollowupEnabled": {
+						"type": "boolean",
+						"description": "An object indicating whether email opt-in follow-up is enabled."
+					},
+					"emailPublishers": {
+						"type": "array",
+						"description": "An object representing the publishers of emails.",
+						"items": {
+							"type": "string"
+						}
+					},
+					"emailResubscribeContentId": {
+						"type": "string",
+						"description": "An object representing the content ID for email resubscribe."
+					},
+					"emailResubscribeEnabled": {
+						"type": "boolean",
+						"description": "An object indicating whether email resubscribe is enabled."
+					},
+					"emailRssDateFormat": {
+						"type": "string",
+						"description": "An object representing the format for RSS dates in emails."
+					},
+					"emailRssDateLanguage": {
+						"type": "string",
+						"description": "An object representing the language for RSS dates in emails."
+					},
+					"enableDomainStylesheets": {
+						"type": "boolean",
+						"description": "An object indicating whether domain-specific stylesheets are enabled."
+					},
+					"enableLanguageSpecificRedirects": {
+						"type": "boolean",
+						"description": "An object indicating whether language-specific redirects are enabled."
+					},
+					"faviconAlt": {
+						"type": "string",
+						"description": "An object representing the alt text for the site's favicon."
+					},
+					"faviconHeight": {
+						"type": "string",
+						"description": "An object representing the height of the site's favicon."
+					},
+					"faviconSrc": {
+						"type": "string",
+						"description": "An object representing the source URL for the site's favicon."
+					},
+					"faviconUrl": {
+						"type": "string",
+						"description": "An object representing the URL for the site's favicon."
+					},
+					"faviconWidth": {
+						"type": "string",
+						"description": "An object representing the width of the site's favicon."
+					},
+					"footerHtml": {
+						"type": "string",
+						"description": "An object representing custom HTML to be included in the footer of the site's pages."
+					},
+					"fromAddressProperties": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "An object representing properties of the from address for emails."
+					},
+					"fromNameProperties": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "An object representing properties of the from name for emails."
+					},
+					"googleAnalyticsAccount": {
+						"type": "string",
+						"description": "An object representing the Google Analytics account associated with the site."
+					},
+					"graymailSuppressionEnabledByDefault": {
+						"type": "boolean",
+						"description": "An object indicating whether graymail suppression is enabled by default."
+					},
+					"graymailSuppressionListId": {
+						"type": "string",
+						"description": "An object representing the list ID for graymail suppression."
+					},
+					"hasHubspotEmailFooter": {
+						"type": "boolean",
+						"description": "An object indicating whether the HubSpot email footer is included."
+					},
+					"headHtml": {
+						"type": "string",
+						"description": "An object representing custom HTML to be included in the head of the site's pages."
+					},
+					"includeDefaultCustomCss": {
+						"type": "boolean",
+						"description": "An object indicating whether default custom CSS is included."
+					},
+					"includeJquery": {
+						"type": "boolean",
+						"description": "An object indicating whether jQuery is included on the site."
+					},
+					"includeJqueryInFooter": {
+						"type": "boolean",
+						"description": "An object indicating whether jQuery is included in the footer of the site."
+					},
+					"includeJqueryMigrate": {
+						"type": "boolean",
+						"description": "An object indicating whether jQuery Migrate is included on the site."
+					},
+					"isEnrolledForAutoCookieBlocking": {
+						"type": "boolean",
+						"description": "An object indicating whether the site is enrolled for automatic cookie blocking."
+					},
+					"jqueryVersion": {
+						"type": "string",
+						"description": "An object representing the version of jQuery to be used on the site."
+					},
+					"logoAlt": {
+						"type": "string",
+						"description": "An object representing the alt text for the site's logo."
+					},
+					"logoHeight": {
+						"type": "integer",
+						"description": "An object representing the height of the site's logo.",
+						"format": "int32"
+					},
+					"logoSrc": {
+						"type": "string",
+						"description": "An object representing the source URL for the site's logo."
+					},
+					"logoWidth": {
+						"type": "integer",
+						"description": "An object representing the width of the site's logo.",
+						"format": "int32"
+					},
+					"membershipAccessDeniedTemplatePath": {
+						"type": "string",
+						"description": "An object representing the path to the membership access denied template."
+					},
+					"membershipCompanyName": {
+						"type": "string",
+						"description": "An object representing the name of the company for membership purposes."
+					},
+					"membershipConfirmRegistrationTemplatePath": {
+						"type": "string",
+						"description": "An object representing the path to the membership confirmation registration template."
+					},
+					"membershipConfirmationEmailTemplateId": {
+						"type": "string",
+						"description": "An object representing the ID of the membership confirmation email template."
+					},
+					"membershipJwtEnabled": {
+						"type": "boolean",
+						"description": "An object indicating whether JWT is enabled for membership."
+					},
+					"membershipLoginRedirectId": {
+						"type": "string",
+						"description": "An object representing the ID of the membership login redirect."
+					},
+					"membershipLoginTemplatePath": {
+						"type": "string",
+						"description": "An object representing the path to the membership login template."
+					},
+					"membershipLogoutRedirectId": {
+						"type": "string",
+						"description": "An object representing the ID of the membership logout redirect."
+					},
+					"membershipLogoutTemplatePath": {
+						"type": "string",
+						"description": "An object representing the path to the membership logout template."
+					},
+					"membershipMagicLinkInterstitialTemplatePath": {
+						"type": "string",
+						"description": "An object representing the path to the membership magic link interstitial template."
+					},
+					"membershipMfaChallengeTemplatePath": {
+						"type": "string",
+						"description": "An object representing the path to the membership multi-factor authentication challenge template."
+					},
+					"membershipMfaMode": {
+						"type": "string",
+						"description": "An object representing the mode of multi-factor authentication for membership.",
+						"enum": ["DISABLED", "MANDATORY", "OPTIONAL"]
+					},
+					"membershipMfaSettingsTemplatePath": {
+						"type": "string",
+						"description": "An object representing the path to the membership multi-factor authentication settings template."
+					},
+					"membershipMfaSetupTemplatePath": {
+						"type": "string",
+						"description": "An object representing the path to the membership multi-factor authentication setup template."
+					},
+					"membershipPasswordResetEmailTemplateId": {
+						"type": "string",
+						"description": "An object representing the ID of the membership password reset email template."
+					},
+					"membershipPasswordResetEmailTemplatePath": {
+						"type": "string",
+						"description": "An object representing the path to the membership password reset email template."
+					},
+					"membershipPasswordResetRequestTemplatePath": {
+						"type": "string",
+						"description": "An object representing the path to the membership password reset request template."
+					},
+					"membershipPasswordResetTemplatePath": {
+						"type": "string",
+						"description": "An object representing the path to the membership password reset template."
+					},
+					"membershipPasswordSavedEmailTemplateId": {
+						"type": "string",
+						"description": "An object representing the ID of the membership password saved email template."
+					},
+					"membershipPasswordSavedEmailTemplatePath": {
+						"type": "string",
+						"description": "An object representing the path to the membership password saved email template."
+					},
+					"membershipPasswordlessAuthConfirmationTemplatePath": {
+						"type": "string",
+						"description": "An object representing the path to the membership passwordless authentication confirmation template."
+					},
+					"membershipPasswordlessAuthEmailTemplateId": {
+						"type": "string",
+						"description": "An object representing the ID of the membership passwordless authentication email template."
+					},
+					"membershipPasswordlessAuthEnabled": {
+						"type": "boolean",
+						"description": "An object indicating whether passwordless authentication is enabled for membership."
+					},
+					"membershipRegistrationEmailTemplateId": {
+						"type": "string",
+						"description": "An object representing the ID of the membership registration email template."
+					},
+					"membershipRegistrationEmailTemplatePath": {
+						"type": "string",
+						"description": "An object representing the path to the membership registration email template."
+					},
+					"membershipRegistrationFollowUpSettings": {
+						"$ref": "#/components/schemas/MembershipRegistrationFollowUpSettingsPatch"
+					},
+					"membershipRegistrationRedirectId": {
+						"type": "string",
+						"description": "An object representing the ID of the membership registration redirect."
+					},
+					"membershipRegistrationTemplatePath": {
+						"type": "string",
+						"description": "An object representing the path to the membership registration template."
+					},
+					"membershipSelfRegistrationEnabled": {
+						"type": "boolean",
+						"description": "An object indicating whether self-registration is enabled for membership."
+					},
+					"membershipSessionTimeoutDurationSeconds": {
+						"type": "integer",
+						"description": "An object representing the duration of the membership session timeout in seconds.",
+						"format": "int64"
+					},
+					"membershipSocialAuthEnabled": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "boolean"
+						},
+						"description": "An object indicating whether social authentication is enabled for membership."
+					},
+					"membershipSsoEnabled": {
+						"type": "boolean",
+						"description": "An object indicating whether single sign-on is enabled for membership."
+					},
+					"membershipVerifyRegistrationTemplatePath": {
+						"type": "string",
+						"description": "An object representing the path to the membership verification registration template."
+					},
+					"membershipWebsiteAdmin": {
+						"type": "string",
+						"description": "An object representing the website administrator for membership purposes."
+					},
+					"mergeTagDefaults": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "An object representing default merge tags."
+					},
+					"officeLocationName": {
+						"type": "string",
+						"description": "An object representing the name of the office location."
+					},
+					"ownerMergeTagDefaults": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "An object representing default merge tags for owners."
+					},
+					"pageAccountMergeTagDefaults": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "An object representing default merge tags for page accounts."
+					},
+					"pageMergeTagDefaults": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "An object representing default merge tags for pages."
+					},
+					"pageOwnerMergeTagDefaults": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "An object representing default merge tags for page owners."
+					},
+					"primaryAccentColor": {
+						"type": "string",
+						"description": "An object representing the primary accent color settings for the site."
+					},
+					"primaryFont": {
+						"type": "string",
+						"description": "An object representing the primary font settings for the site."
+					},
+					"primaryFontColor": {
+						"type": "string",
+						"description": "An object representing the primary font color settings for the site."
+					},
+					"primaryFontSize": {
+						"type": "string",
+						"description": "An object representing the primary font size settings for the site."
+					},
+					"robotsTxt": {
+						"type": "string",
+						"description": "An object representing the contents of the robots.txt file for the site."
+					},
+					"secondaryAccentColor": {
+						"type": "string",
+						"description": "An object representing the secondary accent color settings for the site."
+					},
+					"secondaryFont": {
+						"type": "string",
+						"description": "An object representing the secondary font settings for the site."
+					},
+					"secondaryFontColor": {
+						"type": "string",
+						"description": "An object representing the secondary font color settings for the site."
+					},
+					"secondaryFontSize": {
+						"type": "string",
+						"description": "An object representing the secondary font size settings for the site."
+					},
+					"selfLinkRelCanonicalizeBlogListingPages": {
+						"type": "boolean",
+						"description": "An object indicating whether self-referential canonical links are used for blog listing pages."
+					},
+					"selfLinkRelCanonicalizePagesAndBlogPosts": {
+						"type": "boolean",
+						"description": "An object indicating whether self-referential canonical links are used for pages and blog posts."
+					},
+					"siteMapIncludes": {
+						"type": "array",
+						"description": "An object representing the items included in the site's sitemap.",
+						"items": {
+							"type": "string"
+						}
+					},
+					"themeNumber": {
+						"type": "integer",
+						"description": "An object representing the theme number for the site.",
+						"format": "int32"
+					},
+					"utmAutomaticPlainTextTracking": {
+						"type": "boolean",
+						"description": "An object indicating whether UTM automatic plain text tracking is enabled."
+					},
+					"utmAutomaticTracking": {
+						"type": "boolean",
+						"description": "An object indicating whether UTM automatic tracking is enabled."
+					},
+					"utmIdentityTracking": {
+						"type": "boolean",
+						"description": "An object indicating whether UTM identity tracking is enabled."
+					},
+					"utmSourceTracking": {
+						"type": "string",
+						"description": "An object representing the UTM source tracking settings."
+					}
+				}
+			},
+			"SiteSettingsRevision": {
+				"required": ["createdAt", "id", "revisionId", "snapshot"],
+				"type": "object",
+				"properties": {
+					"createdAt": {
+						"type": "string",
+						"description": "The date and time when this revision was created, in ISO 8601 format.",
+						"format": "date-time"
+					},
+					"createdBy": {
+						"type": "string",
+						"description": "The identifier of the user who created this revision."
+					},
+					"id": {
+						"type": "string",
+						"description": "The unique identifier for this site settings revision."
+					},
+					"revisionId": {
+						"type": "string",
+						"description": "The identifier for the specific revision of the site settings."
+					},
+					"snapshot": {
+						"$ref": "#/components/schemas/SiteSettings"
+					}
+				}
+			},
+			"SiteSettingsRevisionSummary": {
+				"required": ["createdAt", "revisionId"],
+				"type": "object",
+				"properties": {
+					"createdAt": {
+						"type": "string",
+						"description": "The date and time when the revision was created, in ISO 8601 format.",
+						"format": "date-time"
+					},
+					"createdBy": {
+						"type": "string",
+						"description": "The identifier of the user who created the revision."
+					},
+					"revisionId": {
+						"type": "string",
+						"description": "The unique identifier for the site settings revision."
+					}
+				}
+			}
+		},
+		"responses": {
+			"Error": {
+				"description": "An error occurred.",
+				"content": {
+					"*/*": {
+						"schema": {
+							"$ref": "#/components/schemas/Error"
+						}
+					}
+				}
+			}
+		},
+		"securitySchemes": {
+			"developer_hapikey": {
+				"type": "apiKey",
+				"name": "hapikey",
+				"in": "query"
+			},
+			"oauth2": {
+				"type": "oauth2",
+				"flows": {
+					"authorizationCode": {
+						"authorizationUrl": "https://app.hubspot.com/oauth/authorize",
+						"tokenUrl": "https://api.hubapi.com/oauth/v1/token",
+						"scopes": {
+							"cms.app_integrations.settings.read": "",
+							"cms.app_integrations.settings.write": "",
+							"cms.site_settings.settings.read": "",
+							"cms.site_settings.settings.write": ""
+						}
+					}
+				},
+				"x-hubspot-app-availability": {
+					"cms.app_integrations.settings.read": {
+						"portal": ["public", "private"],
+						"developer": false
+					},
+					"cms.app_integrations.settings.write": {
+						"portal": ["public", "private"],
+						"developer": false
+					},
+					"cms.site_settings.settings.read": {
+						"portal": ["public", "private"],
+						"developer": false
+					},
+					"cms.site_settings.settings.write": {
+						"portal": ["public", "private"],
+						"developer": false
+					}
+				}
+			}
+		}
+	},
+	"x-hubspot-product-tier-requirements": {
+		"marketing": "FREE",
+		"sales": "FREE",
+		"service": "FREE",
+		"cms": "FREE",
+		"commerce": "FREE",
+		"crmHub": "FREE",
+		"dataHub": "FREE"
+	}
+}

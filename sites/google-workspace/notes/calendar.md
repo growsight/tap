@@ -1,0 +1,3 @@
+- `calendarId: 'primary'` is the subject's main calendar.
+- For a time window use `singleEvents: true, orderBy: 'startTime'` with RFC 3339 `timeMin` / `timeMax`; without `singleEvents` recurring events come back as one master event.
+- `freebusyQuery` (read) checks availability across calendars: `{ timeMin, timeMax, items: [{ id: 'alice@example.com' }] }`.

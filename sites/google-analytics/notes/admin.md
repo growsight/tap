@@ -1,0 +1,3 @@
+- Start with `google/analytics/admin/accountSummariesList` to discover accessible GA4 accounts and `properties/<id>` names.
+- Direct property operations take `property` as `"properties/<numeric_id>"` or a bare numeric ID like `"123456789"` (auto-filled when the project pins one GA4 property).
+- Read-only access is enforced by the credential: grant the service account the GA4 **Viewer** role. (OAuth scopes are not a reliable read-only switch: refresh-token credentials keep their originally granted scopes.)

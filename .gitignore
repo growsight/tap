@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.scratch/
+.fallow/
+*.tsbuildinfo
+*.log
+.DS_Store
+.test-tmp/
+sites/*/gen/
+sites/*/.gen-tmp-*
+docs/internal/

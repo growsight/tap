@@ -1,0 +1,2249 @@
+{
+	"openapi": "3.0.1",
+	"info": {
+		"title": "Forms",
+		"description": "Basepom for all HubSpot Projects",
+		"version": "v3",
+		"x-hubspot-product-tier-requirements": {
+			"marketing": "FREE",
+			"sales": "FREE",
+			"service": "FREE",
+			"cms": "FREE",
+			"commerce": "FREE",
+			"crmHub": "FREE",
+			"dataHub": "FREE"
+		},
+		"x-hubspot-api-use-case": "Programmatically change certain parts of a HubSpot form based on more complex use-cases or data from a third-party service (displaying a field dynamically based on data you're querying from an external source).",
+		"x-hubspot-related-documentation": [
+			{
+				"name": "Forms Guide",
+				"url": "https://developers.hubspot.com/docs/guides/api/marketing/forms"
+			}
+		],
+		"x-hubspot-introduction": "Use the forms API to create and manage forms in your HubSpot account, which you can then embed on your website to collect form submissions from website visitors."
+	},
+	"servers": [
+		{
+			"url": "https://api.hubapi.com"
+		}
+	],
+	"tags": [
+		{
+			"name": "Basic"
+		}
+	],
+	"paths": {
+		"/marketing/v3/forms": {
+			"get": {
+				"tags": ["Basic"],
+				"summary": "Retrieve all forms",
+				"description": "Retrieve all form definitions.",
+				"operationId": "get-/marketing/v3/forms_/marketing/v3/forms",
+				"parameters": [
+					{
+						"name": "after",
+						"in": "query",
+						"description": "The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.",
+						"required": false,
+						"style": "form",
+						"explode": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "archived",
+						"in": "query",
+						"description": "Whether to return only results that have been archived.",
+						"required": false,
+						"style": "form",
+						"explode": true,
+						"schema": {
+							"type": "boolean"
+						}
+					},
+					{
+						"name": "formTypes",
+						"in": "query",
+						"description": "The types of forms to retrieve. Valid types include: `hubspot` (default), `captured`, `flow`, `blog_comment`, `all`. Include separate parameters to filter by multiple (e.g., `?formTypes=hubspot&formTypes=flow`). Learn more in the [forms API guide](/api-reference/legacy/marketing/forms/guide).",
+						"required": false,
+						"style": "form",
+						"explode": true,
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string",
+								"enum": ["hubspot", "captured", "flow", "blog_comment", "all"]
+							}
+						}
+					},
+					{
+						"name": "limit",
+						"in": "query",
+						"description": "The maximum number of results to display per page.",
+						"required": false,
+						"style": "form",
+						"explode": true,
+						"schema": {
+							"type": "integer",
+							"format": "int32"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CollectionResponseFormDefinitionBaseForwardPaging"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["forms"]
+					}
+				]
+			},
+			"post": {
+				"tags": ["Basic"],
+				"summary": "Create a form",
+				"description": "Create a new form",
+				"operationId": "post-/marketing/v3/forms_/marketing/v3/forms",
+				"parameters": [],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/FormDefinitionCreateRequestBase"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"201": {
+						"description": "successful operation",
+						"headers": {
+							"Location": {
+								"description": "URL of the newly created resource",
+								"style": "simple",
+								"explode": false,
+								"schema": {
+									"type": "string"
+								}
+							}
+						},
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/FormDefinitionBase"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["forms"]
+					}
+				]
+			}
+		},
+		"/marketing/v3/forms/{formId}": {
+			"get": {
+				"tags": ["Basic"],
+				"summary": "Retrieve a form",
+				"description": "Returns a form based on the form ID provided.",
+				"operationId": "get-/marketing/v3/forms/{formId}_getById",
+				"parameters": [
+					{
+						"name": "formId",
+						"in": "path",
+						"description": "The ID of the form.",
+						"required": true,
+						"style": "simple",
+						"explode": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "archived",
+						"in": "query",
+						"description": "Whether to return only results that have been archived.",
+						"required": false,
+						"style": "form",
+						"explode": true,
+						"schema": {
+							"type": "boolean"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/FormDefinitionBase"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["forms"]
+					}
+				]
+			},
+			"put": {
+				"tags": ["Basic"],
+				"summary": "Update a form",
+				"description": "Update all fields of a hubspot form definition.",
+				"operationId": "put-/marketing/v3/forms/{formId}_replace",
+				"parameters": [
+					{
+						"name": "formId",
+						"in": "path",
+						"description": "The ID of the form.",
+						"required": true,
+						"style": "simple",
+						"explode": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/HubSpotFormDefinition"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/FormDefinitionBase"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["forms"]
+					}
+				]
+			},
+			"delete": {
+				"tags": ["Basic"],
+				"summary": "Delete a form",
+				"description": "Archive a form definition. New submissions will not be accepted and the form definition will be permanently deleted after 3 months.",
+				"operationId": "delete-/marketing/v3/forms/{formId}_archive",
+				"parameters": [
+					{
+						"name": "formId",
+						"in": "path",
+						"description": "The ID of the form.",
+						"required": true,
+						"style": "simple",
+						"explode": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"204": {
+						"description": "No content",
+						"content": {}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["forms"]
+					}
+				]
+			},
+			"patch": {
+				"tags": ["Basic"],
+				"summary": "Partially update a form",
+				"description": "Update some of the form definition components.",
+				"operationId": "patch-/marketing/v3/forms/{formId}_update",
+				"parameters": [
+					{
+						"name": "formId",
+						"in": "path",
+						"description": "The ID of the form.",
+						"required": true,
+						"style": "simple",
+						"explode": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/HubSpotFormDefinitionPatchRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/FormDefinitionBase"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["forms"]
+					}
+				]
+			}
+		}
+	},
+	"components": {
+		"schemas": {
+			"CollectionResponseFormDefinitionBaseForwardPaging": {
+				"required": ["results"],
+				"type": "object",
+				"properties": {
+					"paging": {
+						"$ref": "#/components/schemas/ForwardPaging"
+					},
+					"results": {
+						"type": "array",
+						"description": "An array of form definitions, where each item represents a form and its associated details.",
+						"items": {
+							"oneOf": [
+								{
+									"$ref": "#/components/schemas/HubSpotFormDefinition"
+								}
+							]
+						}
+					}
+				}
+			},
+			"DatepickerField": {
+				"title": "datepicker",
+				"required": [
+					"dependentFields",
+					"fieldType",
+					"hidden",
+					"label",
+					"name",
+					"objectTypeId",
+					"required"
+				],
+				"type": "object",
+				"properties": {
+					"defaultValue": {
+						"type": "string",
+						"description": "A string representing the default value of the field."
+					},
+					"dependentFields": {
+						"type": "array",
+						"description": "An array of dependent fields that are conditionally displayed based on this field's value.",
+						"items": {
+							"$ref": "#/components/schemas/DependentField"
+						}
+					},
+					"description": {
+						"type": "string",
+						"description": "A string providing a description of the field."
+					},
+					"fieldType": {
+						"type": "string",
+						"description": "A string that specifies the type of the field, which is 'datepicker' by default.",
+						"default": "datepicker",
+						"enum": ["datepicker"]
+					},
+					"hidden": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the field is hidden from the user."
+					},
+					"label": {
+						"type": "string",
+						"description": "A string used as the label for the field, displayed to users."
+					},
+					"name": {
+						"type": "string",
+						"description": "A string that denotes the name of the field."
+					},
+					"objectTypeId": {
+						"type": "string",
+						"description": "A string representing the unique identifier for the object type associated with this field."
+					},
+					"placeholder": {
+						"type": "string",
+						"description": "A string that provides placeholder text for the field, guiding users on what to enter."
+					},
+					"required": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the field is mandatory."
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"DependentField": {
+				"required": ["dependentCondition", "dependentField"],
+				"type": "object",
+				"properties": {
+					"dependentCondition": {
+						"$ref": "#/components/schemas/DependentFieldFilter"
+					},
+					"dependentField": {
+						"description": "Defines the field that is dependent on the specified condition. This can be one of several field types, such as EmailField, PhoneField, or DropdownField, among others.",
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/EmailField"
+							},
+							{
+								"$ref": "#/components/schemas/PhoneField"
+							},
+							{
+								"$ref": "#/components/schemas/MobilePhoneField"
+							},
+							{
+								"$ref": "#/components/schemas/SingleLineTextField"
+							},
+							{
+								"$ref": "#/components/schemas/MultiLineTextField"
+							},
+							{
+								"$ref": "#/components/schemas/NumberField"
+							},
+							{
+								"$ref": "#/components/schemas/SingleCheckboxField"
+							},
+							{
+								"$ref": "#/components/schemas/MultipleCheckboxesField"
+							},
+							{
+								"$ref": "#/components/schemas/DropdownField"
+							},
+							{
+								"$ref": "#/components/schemas/RadioField"
+							},
+							{
+								"$ref": "#/components/schemas/DatepickerField"
+							},
+							{
+								"$ref": "#/components/schemas/FileField"
+							},
+							{
+								"$ref": "#/components/schemas/PaymentLinkRadioField"
+							}
+						]
+					}
+				}
+			},
+			"DependentFieldFilter": {
+				"required": ["operator", "rangeEnd", "rangeStart", "value", "values"],
+				"type": "object",
+				"properties": {
+					"operator": {
+						"type": "string",
+						"description": "A string representing the operation to be performed for the filter condition. Valid values include 'eq', 'neq', 'contains', 'doesnt_contain', 'str_starts_with', 'str_ends_with', 'lt', 'lte', 'gt', 'gte', 'between', 'not_between', 'within_time_reverse', 'within_time', 'set_any', 'set_not_any', 'set_all', 'set_not_all', 'set_eq', 'set_neq', 'is_not_empty'.",
+						"enum": [
+							"between",
+							"contains",
+							"doesnt_contain",
+							"eq",
+							"gt",
+							"gte",
+							"is_not_empty",
+							"lt",
+							"lte",
+							"neq",
+							"not_between",
+							"set_all",
+							"set_any",
+							"set_eq",
+							"set_neq",
+							"set_not_all",
+							"set_not_any",
+							"str_ends_with",
+							"str_starts_with",
+							"within_time",
+							"within_time_reverse"
+						]
+					},
+					"rangeEnd": {
+						"type": "string",
+						"description": "A string representing the end of a range for range-based filter conditions."
+					},
+					"rangeStart": {
+						"type": "string",
+						"description": "A string representing the start of a range for range-based filter conditions."
+					},
+					"value": {
+						"type": "string",
+						"description": "A string representing the value to be compared against in the filter condition."
+					},
+					"values": {
+						"type": "array",
+						"description": "An array of strings representing multiple values to be used in the filter condition.",
+						"items": {
+							"type": "string"
+						}
+					}
+				}
+			},
+			"DropdownField": {
+				"title": "dropdown",
+				"required": [
+					"defaultValues",
+					"dependentFields",
+					"fieldType",
+					"hidden",
+					"label",
+					"name",
+					"objectTypeId",
+					"options",
+					"required"
+				],
+				"type": "object",
+				"properties": {
+					"defaultValues": {
+						"type": "array",
+						"description": "An array of strings representing the default selected values for the dropdown field.",
+						"items": {
+							"type": "string"
+						}
+					},
+					"dependentFields": {
+						"type": "array",
+						"description": "An array of dependent fields that are conditionally displayed based on this field's value.",
+						"items": {
+							"$ref": "#/components/schemas/DependentField"
+						}
+					},
+					"description": {
+						"type": "string",
+						"description": "A string providing a description of the field."
+					},
+					"fieldType": {
+						"type": "string",
+						"description": "A string indicating the type of field, which is 'dropdown' by default.",
+						"default": "dropdown",
+						"enum": ["dropdown"]
+					},
+					"hidden": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the field is hidden from the user."
+					},
+					"label": {
+						"type": "string",
+						"description": "A string used as the display label for the field."
+					},
+					"name": {
+						"type": "string",
+						"description": "A string representing the name of the field."
+					},
+					"objectTypeId": {
+						"type": "string",
+						"description": "A string representing the unique identifier for the object type associated with this field."
+					},
+					"options": {
+						"type": "array",
+						"description": "An array of options available in the dropdown, each defined by an EnumeratedFieldOption object.",
+						"items": {
+							"$ref": "#/components/schemas/EnumeratedFieldOption"
+						}
+					},
+					"placeholder": {
+						"type": "string",
+						"description": "A string that provides placeholder text for the dropdown field."
+					},
+					"required": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the field is mandatory."
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"EmailField": {
+				"title": "email",
+				"required": [
+					"dependentFields",
+					"fieldType",
+					"hidden",
+					"label",
+					"name",
+					"objectTypeId",
+					"required",
+					"validation"
+				],
+				"type": "object",
+				"properties": {
+					"defaultValue": {
+						"type": "string",
+						"description": "A string that specifies the default value of the field when the form is loaded."
+					},
+					"dependentFields": {
+						"type": "array",
+						"description": "An array of dependent fields that are conditionally displayed based on this field's value.",
+						"items": {
+							"$ref": "#/components/schemas/DependentField"
+						}
+					},
+					"description": {
+						"type": "string",
+						"description": "A string providing a description of the field's purpose or usage."
+					},
+					"fieldType": {
+						"type": "string",
+						"description": "A string indicating the type of field, which is 'email' for this component.",
+						"default": "email",
+						"enum": ["email"]
+					},
+					"hidden": {
+						"type": "boolean",
+						"description": "A boolean that determines if the field is hidden from the user interface."
+					},
+					"label": {
+						"type": "string",
+						"description": "A string that serves as the label for the field, displayed to users."
+					},
+					"name": {
+						"type": "string",
+						"description": "A string specifying the name of the field."
+					},
+					"objectTypeId": {
+						"type": "string",
+						"description": "A string representing the object type identifier associated with this field."
+					},
+					"placeholder": {
+						"type": "string",
+						"description": "A string used as placeholder text within the field input area."
+					},
+					"required": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the field is mandatory for form submission."
+					},
+					"validation": {
+						"$ref": "#/components/schemas/EmailFieldValidation"
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"EmailFieldValidation": {
+				"required": ["blockedEmailDomains", "useDefaultBlockList"],
+				"type": "object",
+				"properties": {
+					"blockedEmailDomains": {
+						"type": "array",
+						"description": "An array of strings representing the email domains that are explicitly blocked from being used in the email field.",
+						"items": {
+							"type": "string"
+						}
+					},
+					"useDefaultBlockList": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the default block list of email domains should be used for validation."
+					}
+				}
+			},
+			"EnumeratedFieldOption": {
+				"required": ["displayOrder", "label", "value"],
+				"type": "object",
+				"properties": {
+					"description": {
+						"type": "string",
+						"description": "A detailed explanation of the option, providing additional context or information."
+					},
+					"displayOrder": {
+						"type": "integer",
+						"description": "An integer representing the position of the option in the list, determining the order in which it appears.",
+						"format": "int32"
+					},
+					"label": {
+						"type": "string",
+						"description": "The display text for the option, shown to users in the form."
+					},
+					"value": {
+						"type": "string",
+						"description": "The underlying value associated with the option, used for data processing and storage."
+					}
+				}
+			},
+			"Error": {
+				"required": ["category", "correlationId", "message"],
+				"type": "object",
+				"properties": {
+					"category": {
+						"type": "string",
+						"description": "The error category."
+					},
+					"context": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Context about the error condition, represented as an object with additional properties that are arrays of strings.",
+						"example": "{invalidPropertyName=[propertyValue], missingScopes=[scope1, scope2]}"
+					},
+					"correlationId": {
+						"type": "string",
+						"description": "A unique identifier for the request. Include this value with any error reports or support tickets. It is formatted as a UUID.",
+						"format": "uuid",
+						"example": "aeb5f871-7f07-4993-9211-075dc63e7cbf"
+					},
+					"errors": {
+						"type": "array",
+						"description": "Further information about the error, represented as an array of ErrorDetail objects.",
+						"items": {
+							"$ref": "#/components/schemas/ErrorDetail"
+						}
+					},
+					"links": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "A map of link names to associated URIs containing documentation about the error or recommended remediation steps."
+					},
+					"message": {
+						"type": "string",
+						"description": "A human readable message describing the error along with remediation steps where appropriate.",
+						"example": "An error occurred"
+					},
+					"subCategory": {
+						"type": "string",
+						"description": "A specific category that contains more specific detail about the error."
+					}
+				},
+				"description": "Represents an error response returned by the API when an operation fails. This component is used in various endpoints to provide detailed information about the error encountered.",
+				"example": {
+					"message": "Invalid input (details will vary based on the error)",
+					"correlationId": "aeb5f871-7f07-4993-9211-075dc63e7cbf",
+					"category": "VALIDATION_ERROR",
+					"links": {
+						"knowledge-base": "https://www.hubspot.com/products/service/knowledge-base"
+					}
+				}
+			},
+			"ErrorDetail": {
+				"required": ["message"],
+				"type": "object",
+				"properties": {
+					"code": {
+						"type": "string",
+						"description": "The status code associated with the error detail."
+					},
+					"context": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Context about the error condition, represented as an object with additional properties that are arrays of strings.",
+						"example": "{missingScopes=[scope1, scope2]}"
+					},
+					"in": {
+						"type": "string",
+						"description": "The name of the field or parameter in which the error was found."
+					},
+					"message": {
+						"type": "string",
+						"description": "A human readable message describing the error along with remediation steps where appropriate."
+					},
+					"subCategory": {
+						"type": "string",
+						"description": "A specific category that contains more specific detail about the error."
+					}
+				},
+				"description": "Represents detailed information about an error that occurred in the API. This component is used to provide additional context and specifics about errors, typically as part of an error response."
+			},
+			"FieldGroup": {
+				"required": ["fields", "groupType", "richTextType"],
+				"type": "object",
+				"properties": {
+					"fields": {
+						"type": "array",
+						"description": "An array of fields included in the field group. Each field can be of various types such as email, phone, text, etc.",
+						"items": {
+							"oneOf": [
+								{
+									"$ref": "#/components/schemas/EmailField"
+								},
+								{
+									"$ref": "#/components/schemas/PhoneField"
+								},
+								{
+									"$ref": "#/components/schemas/MobilePhoneField"
+								},
+								{
+									"$ref": "#/components/schemas/SingleLineTextField"
+								},
+								{
+									"$ref": "#/components/schemas/MultiLineTextField"
+								},
+								{
+									"$ref": "#/components/schemas/NumberField"
+								},
+								{
+									"$ref": "#/components/schemas/SingleCheckboxField"
+								},
+								{
+									"$ref": "#/components/schemas/MultipleCheckboxesField"
+								},
+								{
+									"$ref": "#/components/schemas/DropdownField"
+								},
+								{
+									"$ref": "#/components/schemas/RadioField"
+								},
+								{
+									"$ref": "#/components/schemas/DatepickerField"
+								},
+								{
+									"$ref": "#/components/schemas/FileField"
+								},
+								{
+									"$ref": "#/components/schemas/PaymentLinkRadioField"
+								}
+							]
+						}
+					},
+					"groupType": {
+						"type": "string",
+						"description": "Specifies the type of the field group. Valid values include 'default_group', 'progressive', and 'queued'.",
+						"enum": ["default_group", "progressive", "queued"]
+					},
+					"richText": {
+						"type": "string",
+						"description": "A string containing the rich text content associated with the field group."
+					},
+					"richTextType": {
+						"type": "string",
+						"description": "Indicates the type of rich text content associated with the field group. Valid values are 'text' and 'image'.",
+						"enum": ["image", "text"]
+					}
+				}
+			},
+			"FileField": {
+				"title": "file",
+				"required": [
+					"allowMultipleFiles",
+					"dependentFields",
+					"fieldType",
+					"hidden",
+					"label",
+					"name",
+					"objectTypeId",
+					"required"
+				],
+				"type": "object",
+				"properties": {
+					"allowMultipleFiles": {
+						"type": "boolean",
+						"description": "A boolean indicating whether multiple files can be uploaded through this field."
+					},
+					"defaultValue": {
+						"type": "string",
+						"description": "The default value for the field, if any."
+					},
+					"dependentFields": {
+						"type": "array",
+						"description": "An array of fields that are conditionally displayed based on the value of this field.",
+						"items": {
+							"$ref": "#/components/schemas/DependentField"
+						}
+					},
+					"description": {
+						"type": "string",
+						"description": "A string providing additional information about the field."
+					},
+					"fieldType": {
+						"type": "string",
+						"description": "The type of field, which is 'file' for this component.",
+						"default": "file",
+						"enum": ["file"]
+					},
+					"hidden": {
+						"type": "boolean",
+						"description": "A boolean indicating whether this field is hidden from the user."
+					},
+					"label": {
+						"type": "string",
+						"description": "The label displayed to users for this field."
+					},
+					"name": {
+						"type": "string",
+						"description": "The name of the field, used as a unique identifier within the form."
+					},
+					"objectTypeId": {
+						"type": "string",
+						"description": "A string representing the object type identifier associated with this field."
+					},
+					"placeholder": {
+						"type": "string",
+						"description": "A string displayed in the field when it is empty, providing a hint to the user."
+					},
+					"required": {
+						"type": "boolean",
+						"description": "A boolean indicating whether this field is mandatory for form submission."
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"FormDefinitionBase": {
+				"properties": {},
+				"oneOf": [
+					{
+						"$ref": "#/components/schemas/HubSpotFormDefinition"
+					}
+				]
+			},
+			"FormDefinitionCreateRequestBase": {
+				"properties": {},
+				"oneOf": [
+					{
+						"$ref": "#/components/schemas/HubSpotFormDefinitionCreateRequest"
+					}
+				]
+			},
+			"FormDisplayOptions": {
+				"required": ["renderRawHtml", "style", "submitButtonText", "theme"],
+				"type": "object",
+				"properties": {
+					"cssClass": {
+						"type": "string",
+						"description": "A string representing the CSS class applied to the form for additional styling."
+					},
+					"renderRawHtml": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the form should be rendered using raw HTML."
+					},
+					"style": {
+						"$ref": "#/components/schemas/FormStyle"
+					},
+					"submitButtonText": {
+						"type": "string",
+						"description": "A string specifying the text displayed on the form's submit button."
+					},
+					"theme": {
+						"type": "string",
+						"description": "A string representing the theme of the form. Valid values include 'default_style', 'canvas', 'linear', 'round', 'sharp', and 'legacy'.",
+						"enum": [
+							"canvas",
+							"default_style",
+							"legacy",
+							"linear",
+							"round",
+							"sharp"
+						]
+					}
+				}
+			},
+			"FormPostSubmitAction": {
+				"required": ["type", "value"],
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"description": "A string indicating the type of post-submit action. Valid values include 'thank_you' for displaying a thank you message and 'redirect_url' for redirecting to a specified URL.",
+						"enum": ["redirect_url", "thank_you"]
+					},
+					"value": {
+						"type": "string",
+						"description": "A string representing the content or URL associated with the post-submit action, depending on the 'type' specified."
+					}
+				}
+			},
+			"FormStyle": {
+				"required": [
+					"backgroundWidth",
+					"fontFamily",
+					"helpTextColor",
+					"helpTextSize",
+					"labelTextColor",
+					"labelTextSize",
+					"legalConsentTextColor",
+					"legalConsentTextSize",
+					"submitAlignment",
+					"submitColor",
+					"submitFontColor",
+					"submitSize"
+				],
+				"type": "object",
+				"properties": {
+					"backgroundWidth": {
+						"type": "string",
+						"description": "The width of the form's background. This is a string value."
+					},
+					"fontFamily": {
+						"type": "string",
+						"description": "The font family to be used for the form text. This is a string value."
+					},
+					"helpTextColor": {
+						"type": "string",
+						"description": "The color of the help text in the form. This is a string value."
+					},
+					"helpTextSize": {
+						"type": "string",
+						"description": "The size of the help text in the form. This is a string value."
+					},
+					"labelTextColor": {
+						"type": "string",
+						"description": "The color of the text for form labels. This is a string value."
+					},
+					"labelTextSize": {
+						"type": "string",
+						"description": "The size of the text for form labels. This is a string value."
+					},
+					"legalConsentTextColor": {
+						"type": "string",
+						"description": "The color of the text for legal consent information. This is a string value."
+					},
+					"legalConsentTextSize": {
+						"type": "string",
+						"description": "The size of the text for legal consent information. This is a string value."
+					},
+					"submitAlignment": {
+						"type": "string",
+						"description": "The alignment of the submit button. Valid values include 'left', 'right', and 'center'.",
+						"enum": ["center", "left", "right"]
+					},
+					"submitColor": {
+						"type": "string",
+						"description": "The background color of the submit button. This is a string value."
+					},
+					"submitFontColor": {
+						"type": "string",
+						"description": "The color of the text on the submit button. This is a string value."
+					},
+					"submitSize": {
+						"type": "string",
+						"description": "The size of the submit button. This is a string value."
+					}
+				}
+			},
+			"ForwardPaging": {
+				"type": "object",
+				"properties": {
+					"next": {
+						"$ref": "#/components/schemas/NextPage"
+					}
+				},
+				"description": "Paging information for forward-only pagination. Contains the next page reference when more results are available; omitted or empty on the last page."
+			},
+			"HubSpotFormConfiguration": {
+				"required": [
+					"allowLinkToResetKnownValues",
+					"archivable",
+					"cloneable",
+					"createNewContactForNewEmail",
+					"editable",
+					"language",
+					"lifecycleStages",
+					"notifyContactOwner",
+					"notifyRecipients",
+					"postSubmitAction",
+					"prePopulateKnownValues",
+					"recaptchaEnabled"
+				],
+				"type": "object",
+				"properties": {
+					"allowLinkToResetKnownValues": {
+						"type": "boolean",
+						"description": "A boolean indicating whether a link should be provided to reset known values in the form."
+					},
+					"archivable": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the form can be archived."
+					},
+					"cloneable": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the form can be cloned."
+					},
+					"createNewContactForNewEmail": {
+						"type": "boolean",
+						"description": "A boolean indicating whether a new contact should be created for a new email address submitted through the form."
+					},
+					"editable": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the form can be edited after creation."
+					},
+					"embedType": {
+						"type": "string",
+						"description": "The type of embed used for the form. Valid values include 'V3' and 'V4'.",
+						"enum": ["V3", "V4"]
+					},
+					"language": {
+						"type": "string",
+						"description": "The language in which the form is presented. Valid values include language codes like 'en', 'fr', 'de', etc.",
+						"enum": [
+							"af",
+							"ar-eg",
+							"bg",
+							"bn",
+							"ca-es",
+							"cs",
+							"da",
+							"de",
+							"el",
+							"en",
+							"en-gb",
+							"es",
+							"es-mx",
+							"fi",
+							"fr",
+							"fr-ca",
+							"he-il",
+							"hr",
+							"hu",
+							"id",
+							"it",
+							"ja",
+							"ko",
+							"lt",
+							"ms",
+							"nl",
+							"no-no",
+							"pl",
+							"pt",
+							"pt-br",
+							"ro",
+							"ru",
+							"sk",
+							"sl",
+							"sv",
+							"th",
+							"tl",
+							"tr",
+							"uk",
+							"vi",
+							"zh-cn",
+							"zh-hk",
+							"zh-tw"
+						]
+					},
+					"lifecycleStages": {
+						"type": "array",
+						"description": "An array of lifecycle stages associated with the form.",
+						"items": {
+							"$ref": "#/components/schemas/LifecycleStage"
+						}
+					},
+					"notifyContactOwner": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the contact owner should be notified upon form submission."
+					},
+					"notifyRecipients": {
+						"type": "array",
+						"description": "An array of email addresses that will receive notifications when the form is submitted.",
+						"items": {
+							"type": "string"
+						}
+					},
+					"postSubmitAction": {
+						"$ref": "#/components/schemas/FormPostSubmitAction"
+					},
+					"prePopulateKnownValues": {
+						"type": "boolean",
+						"description": "A boolean indicating whether known values should be pre-populated in the form fields."
+					},
+					"recaptchaEnabled": {
+						"type": "boolean",
+						"description": "A boolean indicating whether reCAPTCHA is enabled for the form."
+					}
+				}
+			},
+			"HubSpotFormDefinition": {
+				"required": [
+					"archived",
+					"configuration",
+					"createdAt",
+					"displayOptions",
+					"fieldGroups",
+					"formType",
+					"id",
+					"legalConsentOptions",
+					"name",
+					"updatedAt"
+				],
+				"type": "object",
+				"properties": {
+					"archived": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the form is archived."
+					},
+					"archivedAt": {
+						"type": "string",
+						"description": "The date and time when the form was archived, in ISO 8601 format.",
+						"format": "date-time"
+					},
+					"configuration": {
+						"$ref": "#/components/schemas/HubSpotFormConfiguration"
+					},
+					"createdAt": {
+						"type": "string",
+						"description": "The date and time when the form was created, in ISO 8601 format.",
+						"format": "date-time"
+					},
+					"displayOptions": {
+						"$ref": "#/components/schemas/FormDisplayOptions"
+					},
+					"fieldGroups": {
+						"type": "array",
+						"description": "An array of field groups that define the fields included in the form.",
+						"items": {
+							"$ref": "#/components/schemas/FieldGroup"
+						}
+					},
+					"formType": {
+						"type": "string",
+						"description": "The type of form, which defaults to 'hubspot'.",
+						"default": "hubspot",
+						"enum": ["hubspot"]
+					},
+					"id": {
+						"type": "string",
+						"description": "The unique identifier for the form."
+					},
+					"legalConsentOptions": {
+						"description": "The legal consent options associated with the form, which can include different types of consent requirements.",
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/LegalConsentOptionsNone"
+							},
+							{
+								"$ref": "#/components/schemas/LegalConsentOptionsLegitimateInterest"
+							},
+							{
+								"$ref": "#/components/schemas/LegalConsentOptionsExplicitConsentToProcess"
+							},
+							{
+								"$ref": "#/components/schemas/LegalConsentOptionsImplicitConsentToProcess"
+							}
+						]
+					},
+					"name": {
+						"type": "string",
+						"description": "The name of the form."
+					},
+					"updatedAt": {
+						"type": "string",
+						"description": "The date and time when the form was last updated, in ISO 8601 format.",
+						"format": "date-time"
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"HubSpotFormDefinitionCreateRequest": {
+				"required": [
+					"archived",
+					"configuration",
+					"createdAt",
+					"displayOptions",
+					"fieldGroups",
+					"formType",
+					"legalConsentOptions",
+					"name",
+					"updatedAt"
+				],
+				"type": "object",
+				"properties": {
+					"archived": {
+						"type": "boolean",
+						"description": "Indicates whether the form is archived. A boolean value."
+					},
+					"archivedAt": {
+						"type": "string",
+						"description": "The date and time when the form was archived, in ISO 8601 format.",
+						"format": "date-time"
+					},
+					"configuration": {
+						"$ref": "#/components/schemas/HubSpotFormConfiguration"
+					},
+					"createdAt": {
+						"type": "string",
+						"description": "The date and time when the form was created, in ISO 8601 format.",
+						"format": "date-time"
+					},
+					"displayOptions": {
+						"$ref": "#/components/schemas/FormDisplayOptions"
+					},
+					"fieldGroups": {
+						"type": "array",
+						"description": "An array of field groups included in the form. Each field group contains fields and their configurations.",
+						"items": {
+							"$ref": "#/components/schemas/FieldGroup"
+						}
+					},
+					"formType": {
+						"type": "string",
+						"description": "The type of form being created. The default value is 'hubspot'.",
+						"default": "hubspot",
+						"enum": ["hubspot"]
+					},
+					"legalConsentOptions": {
+						"description": "The legal consent options for the form, which may include explicit or implicit consent settings.",
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/LegalConsentOptionsNone"
+							},
+							{
+								"$ref": "#/components/schemas/LegalConsentOptionsLegitimateInterest"
+							},
+							{
+								"$ref": "#/components/schemas/LegalConsentOptionsExplicitConsentToProcess"
+							},
+							{
+								"$ref": "#/components/schemas/LegalConsentOptionsImplicitConsentToProcess"
+							}
+						]
+					},
+					"name": {
+						"type": "string",
+						"description": "The name of the form."
+					},
+					"updatedAt": {
+						"type": "string",
+						"description": "The date and time when the form was last updated, in ISO 8601 format.",
+						"format": "date-time"
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"HubSpotFormDefinitionPatchRequest": {
+				"type": "object",
+				"properties": {
+					"archived": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the form is archived."
+					},
+					"configuration": {
+						"$ref": "#/components/schemas/HubSpotFormConfiguration"
+					},
+					"displayOptions": {
+						"$ref": "#/components/schemas/FormDisplayOptions"
+					},
+					"fieldGroups": {
+						"type": "array",
+						"description": "An array of field groups that define the structure and fields of the form.",
+						"items": {
+							"$ref": "#/components/schemas/FieldGroup"
+						}
+					},
+					"legalConsentOptions": {
+						"description": "Options related to legal consent, which can include different types of consent requirements.",
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/LegalConsentOptionsNone"
+							},
+							{
+								"$ref": "#/components/schemas/LegalConsentOptionsLegitimateInterest"
+							},
+							{
+								"$ref": "#/components/schemas/LegalConsentOptionsExplicitConsentToProcess"
+							},
+							{
+								"$ref": "#/components/schemas/LegalConsentOptionsImplicitConsentToProcess"
+							}
+						]
+					},
+					"name": {
+						"type": "string",
+						"description": "The name of the form, represented as a string."
+					}
+				}
+			},
+			"LegalConsentCheckbox": {
+				"required": ["label", "required", "subscriptionTypeId"],
+				"type": "object",
+				"properties": {
+					"label": {
+						"type": "string",
+						"description": "A string that provides the text label displayed next to the checkbox."
+					},
+					"required": {
+						"type": "boolean",
+						"description": "A boolean indicating whether this checkbox must be checked by the user to proceed."
+					},
+					"subscriptionTypeId": {
+						"type": "integer",
+						"description": "An integer representing the ID of the subscription type associated with this consent checkbox.",
+						"format": "int64"
+					}
+				}
+			},
+			"LegalConsentOptionsExplicitConsentToProcess": {
+				"title": "explicit_consent_to_process",
+				"required": ["communicationsCheckboxes", "privacyText", "type"],
+				"type": "object",
+				"properties": {
+					"communicationConsentText": {
+						"type": "string",
+						"description": "A string containing the text related to consent for communication."
+					},
+					"communicationsCheckboxes": {
+						"type": "array",
+						"description": "An array of checkboxes that represent different communication consent options.",
+						"items": {
+							"$ref": "#/components/schemas/LegalConsentCheckbox"
+						}
+					},
+					"consentToProcessCheckboxLabel": {
+						"type": "string",
+						"description": "A string that serves as the label for the checkbox related to consent to process data."
+					},
+					"consentToProcessFooterText": {
+						"type": "string",
+						"description": "A string containing additional text that appears in the footer related to consent to process data."
+					},
+					"consentToProcessText": {
+						"type": "string",
+						"description": "A string containing the text explaining the consent to process personal data."
+					},
+					"privacyText": {
+						"type": "string",
+						"description": "A string containing the privacy policy text."
+					},
+					"type": {
+						"type": "string",
+						"description": "A string indicating the type of consent, which is 'explicit_consent_to_process'.",
+						"default": "explicit_consent_to_process",
+						"enum": ["explicit_consent_to_process"]
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"LegalConsentOptionsImplicitConsentToProcess": {
+				"title": "implicit_consent_to_process",
+				"required": ["communicationsCheckboxes", "privacyText", "type"],
+				"type": "object",
+				"properties": {
+					"communicationConsentText": {
+						"type": "string",
+						"description": "A string containing the text related to communication consent."
+					},
+					"communicationsCheckboxes": {
+						"type": "array",
+						"description": "An array of LegalConsentCheckbox objects representing the checkboxes for communication consent.",
+						"items": {
+							"$ref": "#/components/schemas/LegalConsentCheckbox"
+						}
+					},
+					"consentToProcessText": {
+						"type": "string",
+						"description": "A string containing the text related to consent for processing personal data."
+					},
+					"privacyText": {
+						"type": "string",
+						"description": "A string containing the privacy policy text."
+					},
+					"type": {
+						"type": "string",
+						"description": "A string indicating the type of consent, which is 'implicit_consent_to_process' by default.",
+						"default": "implicit_consent_to_process",
+						"enum": ["implicit_consent_to_process"]
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"LegalConsentOptionsLegitimateInterest": {
+				"title": "legitimate_interest",
+				"required": [
+					"lawfulBasis",
+					"privacyText",
+					"subscriptionTypeIds",
+					"type"
+				],
+				"type": "object",
+				"properties": {
+					"lawfulBasis": {
+						"type": "string",
+						"description": "A string specifying the lawful basis for processing, with valid values including 'lead', 'client', and 'other'.",
+						"enum": ["client", "lead", "other"]
+					},
+					"privacyText": {
+						"type": "string",
+						"description": "A string containing the privacy text that explains how the data will be used."
+					},
+					"subscriptionTypeIds": {
+						"type": "array",
+						"description": "An array of integers representing the IDs of subscription types associated with this legal consent.",
+						"items": {
+							"type": "integer",
+							"format": "int64"
+						}
+					},
+					"type": {
+						"type": "string",
+						"description": "A string indicating the type of legal consent, which is 'legitimate_interest' for this component.",
+						"default": "legitimate_interest",
+						"enum": ["legitimate_interest"]
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"LegalConsentOptionsNone": {
+				"title": "none",
+				"required": ["type"],
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"description": "A string indicating the type of legal consent option. The default and only valid value is 'none'.",
+						"default": "none",
+						"enum": ["none"]
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"LifecycleStage": {
+				"required": ["objectTypeId", "value"],
+				"type": "object",
+				"properties": {
+					"objectTypeId": {
+						"type": "string",
+						"description": "A string representing the unique identifier for the type of object associated with this lifecycle stage."
+					},
+					"value": {
+						"type": "string",
+						"description": "A string indicating the specific lifecycle stage value assigned to the object."
+					}
+				}
+			},
+			"MobilePhoneField": {
+				"title": "mobile_phone",
+				"required": [
+					"dependentFields",
+					"fieldType",
+					"hidden",
+					"label",
+					"name",
+					"objectTypeId",
+					"required",
+					"validation"
+				],
+				"type": "object",
+				"properties": {
+					"defaultValue": {
+						"type": "string",
+						"description": "A string that specifies the default value of the field."
+					},
+					"dependentFields": {
+						"type": "array",
+						"description": "An array of dependent fields that are conditionally displayed based on the value of this field.",
+						"items": {
+							"$ref": "#/components/schemas/DependentField"
+						}
+					},
+					"description": {
+						"type": "string",
+						"description": "A string that describes the purpose or usage of the field."
+					},
+					"fieldType": {
+						"type": "string",
+						"description": "A string indicating the type of field, which is 'mobile_phone' for this component.",
+						"default": "mobile_phone",
+						"enum": ["mobile_phone"]
+					},
+					"hidden": {
+						"type": "boolean",
+						"description": "A boolean that specifies if the field should be hidden from the user."
+					},
+					"label": {
+						"type": "string",
+						"description": "A string that provides the label for the field, which is displayed to users."
+					},
+					"name": {
+						"type": "string",
+						"description": "A string that specifies the name of the field."
+					},
+					"objectTypeId": {
+						"type": "string",
+						"description": "A string representing the unique identifier for the object type this field belongs to."
+					},
+					"placeholder": {
+						"type": "string",
+						"description": "A string that provides a placeholder text shown in the field when it is empty."
+					},
+					"required": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the field is mandatory."
+					},
+					"validation": {
+						"$ref": "#/components/schemas/PhoneFieldValidation"
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"MultiLineTextField": {
+				"title": "multi_line_text",
+				"required": [
+					"dependentFields",
+					"fieldType",
+					"hidden",
+					"label",
+					"name",
+					"objectTypeId",
+					"required"
+				],
+				"type": "object",
+				"properties": {
+					"defaultValue": {
+						"type": "string",
+						"description": "A string representing the default value that is pre-filled in the field when the form is loaded."
+					},
+					"dependentFields": {
+						"type": "array",
+						"description": "An array of dependent fields that are conditionally shown or hidden based on the value of this field.",
+						"items": {
+							"$ref": "#/components/schemas/DependentField"
+						}
+					},
+					"description": {
+						"type": "string",
+						"description": "A string providing additional information about the field, typically used as help text."
+					},
+					"fieldType": {
+						"type": "string",
+						"description": "The type of the field, which is always 'multi_line_text' for this component.",
+						"default": "multi_line_text",
+						"enum": ["multi_line_text"]
+					},
+					"hidden": {
+						"type": "boolean",
+						"description": "A boolean indicating whether this field is hidden from the user when filling out the form."
+					},
+					"label": {
+						"type": "string",
+						"description": "The display label for the field, shown to users filling out the form."
+					},
+					"name": {
+						"type": "string",
+						"description": "The name of the field, used as a unique identifier within the form."
+					},
+					"objectTypeId": {
+						"type": "string",
+						"description": "A string representing the unique identifier for the object type this field belongs to."
+					},
+					"placeholder": {
+						"type": "string",
+						"description": "A string that is displayed as placeholder text within the field input area."
+					},
+					"required": {
+						"type": "boolean",
+						"description": "A boolean indicating whether this field must be filled out before the form can be submitted."
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"MultipleCheckboxesField": {
+				"title": "multiple_checkboxes",
+				"required": [
+					"defaultValues",
+					"dependentFields",
+					"fieldType",
+					"hidden",
+					"label",
+					"name",
+					"objectTypeId",
+					"options",
+					"required"
+				],
+				"type": "object",
+				"properties": {
+					"defaultValues": {
+						"type": "array",
+						"description": "An array of strings representing the default selected values for the field.",
+						"items": {
+							"type": "string"
+						}
+					},
+					"dependentFields": {
+						"type": "array",
+						"description": "An array of dependent fields that are conditionally shown based on the value of this field.",
+						"items": {
+							"$ref": "#/components/schemas/DependentField"
+						}
+					},
+					"description": {
+						"type": "string",
+						"description": "A string that describes the field, providing additional context or instructions."
+					},
+					"fieldType": {
+						"type": "string",
+						"description": "A string indicating the type of field, which is 'multiple_checkboxes' for this component.",
+						"default": "multiple_checkboxes",
+						"enum": ["multiple_checkboxes"]
+					},
+					"hidden": {
+						"type": "boolean",
+						"description": "A boolean specifying whether this field is hidden from the user."
+					},
+					"label": {
+						"type": "string",
+						"description": "A string that provides the label displayed for the field in the form."
+					},
+					"name": {
+						"type": "string",
+						"description": "A string that specifies the name of the field."
+					},
+					"objectTypeId": {
+						"type": "string",
+						"description": "A string representing the unique identifier for the object type associated with this field."
+					},
+					"options": {
+						"type": "array",
+						"description": "An array of enumerated field options that define the possible choices available for selection in this field.",
+						"items": {
+							"$ref": "#/components/schemas/EnumeratedFieldOption"
+						}
+					},
+					"required": {
+						"type": "boolean",
+						"description": "A boolean indicating whether this field is mandatory to fill out."
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"NextPage": {
+				"required": ["after"],
+				"type": "object",
+				"properties": {
+					"after": {
+						"type": "string",
+						"description": "A string token that indicates the position after which the next set of results should be fetched."
+					},
+					"link": {
+						"type": "string",
+						"description": "A string URL that provides the link to access the next page of results."
+					}
+				},
+				"description": "Specifies the paging information needed to retrieve the next set of results in a paginated API response"
+			},
+			"NumberField": {
+				"title": "number",
+				"required": [
+					"dependentFields",
+					"fieldType",
+					"hidden",
+					"label",
+					"name",
+					"objectTypeId",
+					"required"
+				],
+				"type": "object",
+				"properties": {
+					"defaultValue": {
+						"type": "string",
+						"description": "The default value for the field, pre-filled when the form is loaded."
+					},
+					"dependentFields": {
+						"type": "array",
+						"description": "An array of fields that are conditionally displayed based on this field's value.",
+						"items": {
+							"$ref": "#/components/schemas/DependentField"
+						}
+					},
+					"description": {
+						"type": "string",
+						"description": "A description of the field, providing additional information about its purpose or usage."
+					},
+					"fieldType": {
+						"type": "string",
+						"description": "The type of the field, which is 'number' for this component.",
+						"default": "number",
+						"enum": ["number"]
+					},
+					"hidden": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the field is hidden from the user interface."
+					},
+					"label": {
+						"type": "string",
+						"description": "The label of the field, displayed to users as the field's title or prompt."
+					},
+					"name": {
+						"type": "string",
+						"description": "The name of the field, used as a unique identifier within the form."
+					},
+					"objectTypeId": {
+						"type": "string",
+						"description": "A string identifier for the object type to which this field belongs."
+					},
+					"placeholder": {
+						"type": "string",
+						"description": "A string that provides a hint to the user about what to enter in the field."
+					},
+					"required": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the field is mandatory for form submission."
+					},
+					"validation": {
+						"$ref": "#/components/schemas/NumberFieldValidation"
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"NumberFieldValidation": {
+				"required": ["maxAllowedDigits", "minAllowedDigits"],
+				"type": "object",
+				"properties": {
+					"maxAllowedDigits": {
+						"type": "integer",
+						"description": "An integer specifying the maximum number of digits that the number field can contain.",
+						"format": "int32"
+					},
+					"minAllowedDigits": {
+						"type": "integer",
+						"description": "An integer specifying the minimum number of digits that the number field must contain.",
+						"format": "int32"
+					}
+				}
+			},
+			"PaymentLinkRadioField": {
+				"title": "payment_link_radio",
+				"required": [
+					"defaultValues",
+					"dependentFields",
+					"fieldType",
+					"hidden",
+					"label",
+					"name",
+					"objectTypeId",
+					"options",
+					"required"
+				],
+				"type": "object",
+				"properties": {
+					"defaultValues": {
+						"type": "array",
+						"description": "An array of strings representing the default values selected for this field.",
+						"items": {
+							"type": "string"
+						}
+					},
+					"dependentFields": {
+						"type": "array",
+						"description": "An array of dependent fields that are conditionally shown based on this field's value.",
+						"items": {
+							"$ref": "#/components/schemas/DependentField"
+						}
+					},
+					"description": {
+						"type": "string",
+						"description": "A string that describes the purpose or usage of the field."
+					},
+					"fieldType": {
+						"type": "string",
+						"description": "A string indicating the type of field, which is 'payment_link_radio' for this component.",
+						"default": "payment_link_radio",
+						"enum": ["payment_link_radio"]
+					},
+					"hidden": {
+						"type": "boolean",
+						"description": "A boolean that determines if the field is hidden from the user."
+					},
+					"label": {
+						"type": "string",
+						"description": "A string that provides the label for the field, which is displayed to users."
+					},
+					"name": {
+						"type": "string",
+						"description": "A string that specifies the name of the field."
+					},
+					"objectTypeId": {
+						"type": "string",
+						"description": "A string representing the unique identifier for the object type associated with this field."
+					},
+					"options": {
+						"type": "array",
+						"description": "An array of enumerated field options that define the possible choices available in this radio field.",
+						"items": {
+							"$ref": "#/components/schemas/EnumeratedFieldOption"
+						}
+					},
+					"required": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the field is mandatory for form submission."
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"PhoneField": {
+				"title": "phone",
+				"required": [
+					"dependentFields",
+					"fieldType",
+					"hidden",
+					"label",
+					"name",
+					"objectTypeId",
+					"required",
+					"useCountryCodeSelect",
+					"validation"
+				],
+				"type": "object",
+				"properties": {
+					"defaultValue": {
+						"type": "string",
+						"description": "The default value for the field, pre-populated when the form is loaded."
+					},
+					"dependentFields": {
+						"type": "array",
+						"description": "An array of fields that are conditionally shown based on the value of this field.",
+						"items": {
+							"$ref": "#/components/schemas/DependentField"
+						}
+					},
+					"description": {
+						"type": "string",
+						"description": "A description of the field, providing additional context or instructions."
+					},
+					"fieldType": {
+						"type": "string",
+						"description": "The type of field, which is 'phone' for this component.",
+						"default": "phone",
+						"enum": ["phone"]
+					},
+					"hidden": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the field is hidden from the user interface."
+					},
+					"label": {
+						"type": "string",
+						"description": "The display label for the field, shown to users filling out the form."
+					},
+					"name": {
+						"type": "string",
+						"description": "The internal name of the field, used to reference it programmatically."
+					},
+					"objectTypeId": {
+						"type": "string",
+						"description": "A string that identifies the object type associated with this field."
+					},
+					"placeholder": {
+						"type": "string",
+						"description": "A string that provides a placeholder text shown in the input field when it is empty."
+					},
+					"required": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the field is mandatory for form submission."
+					},
+					"useCountryCodeSelect": {
+						"type": "boolean",
+						"description": "A boolean indicating whether a country code selector should be included with the phone field."
+					},
+					"validation": {
+						"$ref": "#/components/schemas/PhoneFieldValidation"
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"PhoneFieldValidation": {
+				"required": ["maxAllowedDigits", "minAllowedDigits"],
+				"type": "object",
+				"properties": {
+					"maxAllowedDigits": {
+						"type": "integer",
+						"description": "The maximum number of digits allowed for the phone number. It is an integer value.",
+						"format": "int32"
+					},
+					"minAllowedDigits": {
+						"type": "integer",
+						"description": "The minimum number of digits required for the phone number. It is an integer value.",
+						"format": "int32"
+					}
+				}
+			},
+			"RadioField": {
+				"title": "radio",
+				"required": [
+					"defaultValues",
+					"dependentFields",
+					"fieldType",
+					"hidden",
+					"label",
+					"name",
+					"objectTypeId",
+					"options",
+					"required"
+				],
+				"type": "object",
+				"properties": {
+					"defaultValues": {
+						"type": "array",
+						"description": "An array of default values for the field, typically used to pre-select an option.",
+						"items": {
+							"type": "string"
+						}
+					},
+					"dependentFields": {
+						"type": "array",
+						"description": "An array of dependent fields that are conditionally shown based on the value of this field.",
+						"items": {
+							"$ref": "#/components/schemas/DependentField"
+						}
+					},
+					"description": {
+						"type": "string",
+						"description": "A string providing additional information about the field, often used to give context or instructions to the user."
+					},
+					"fieldType": {
+						"type": "string",
+						"description": "The type of the field, which is 'radio' for this component.",
+						"default": "radio",
+						"enum": ["radio"]
+					},
+					"hidden": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the field is hidden from the user."
+					},
+					"label": {
+						"type": "string",
+						"description": "The label displayed to users for this field, providing a description of the field's purpose."
+					},
+					"name": {
+						"type": "string",
+						"description": "The name of the field, used as a key to identify it within the form."
+					},
+					"objectTypeId": {
+						"type": "string",
+						"description": "A string representing the unique identifier for the object type this field is associated with."
+					},
+					"options": {
+						"type": "array",
+						"description": "An array of options available for selection in the radio field, each represented by an EnumeratedFieldOption object.",
+						"items": {
+							"$ref": "#/components/schemas/EnumeratedFieldOption"
+						}
+					},
+					"placeholder": {
+						"type": "string",
+						"description": "A string that provides a short hint to the user about what is expected in the field, displayed in the field before the user enters a value."
+					},
+					"required": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the field must be filled out before the form can be submitted."
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"SingleCheckboxField": {
+				"title": "single_checkbox",
+				"required": [
+					"dependentFields",
+					"fieldType",
+					"hidden",
+					"label",
+					"name",
+					"objectTypeId",
+					"required"
+				],
+				"type": "object",
+				"properties": {
+					"defaultValue": {
+						"type": "string",
+						"description": "The default value for the checkbox, typically 'true' or 'false'."
+					},
+					"dependentFields": {
+						"type": "array",
+						"description": "An array of dependent fields that are conditionally displayed based on the value of this checkbox field.",
+						"items": {
+							"$ref": "#/components/schemas/DependentField"
+						}
+					},
+					"description": {
+						"type": "string",
+						"description": "A string providing additional information or instructions about the field."
+					},
+					"fieldType": {
+						"type": "string",
+						"description": "The type of field, which is 'single_checkbox' for this component.",
+						"default": "single_checkbox",
+						"enum": ["single_checkbox"]
+					},
+					"hidden": {
+						"type": "boolean",
+						"description": "A boolean indicating whether this field is hidden from the user."
+					},
+					"label": {
+						"type": "string",
+						"description": "The label displayed to users for this checkbox field."
+					},
+					"name": {
+						"type": "string",
+						"description": "The name of the field, used as a unique identifier within the form."
+					},
+					"objectTypeId": {
+						"type": "string",
+						"description": "A string representing the unique identifier for the object type this field is associated with."
+					},
+					"required": {
+						"type": "boolean",
+						"description": "A boolean indicating whether this checkbox field must be checked by the user to submit the form."
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"SingleLineTextField": {
+				"title": "single_line_text",
+				"required": [
+					"dependentFields",
+					"fieldType",
+					"hidden",
+					"label",
+					"name",
+					"objectTypeId",
+					"required"
+				],
+				"type": "object",
+				"properties": {
+					"defaultValue": {
+						"type": "string",
+						"description": "The default value for the field, pre-filled when the form is loaded."
+					},
+					"dependentFields": {
+						"type": "array",
+						"description": "An array of dependent fields that are conditionally shown based on the value of this field.",
+						"items": {
+							"$ref": "#/components/schemas/DependentField"
+						}
+					},
+					"description": {
+						"type": "string",
+						"description": "A text description of the field, providing additional information about its purpose."
+					},
+					"fieldType": {
+						"type": "string",
+						"description": "The type of field, which is always 'single_line_text' for this component.",
+						"default": "single_line_text",
+						"enum": ["single_line_text"]
+					},
+					"hidden": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the field is hidden from the user in the form."
+					},
+					"label": {
+						"type": "string",
+						"description": "The display label for the field, shown to users in the form."
+					},
+					"name": {
+						"type": "string",
+						"description": "The internal name of the field, used to reference it programmatically."
+					},
+					"objectTypeId": {
+						"type": "string",
+						"description": "A string representing the unique identifier for the object type associated with this field."
+					},
+					"placeholder": {
+						"type": "string",
+						"description": "A string that provides a placeholder text shown inside the field when it is empty."
+					},
+					"required": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the field is mandatory for form submission."
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			}
+		},
+		"responses": {
+			"Error": {
+				"description": "An error occurred.",
+				"content": {
+					"*/*": {
+						"schema": {
+							"$ref": "#/components/schemas/Error"
+						}
+					}
+				}
+			}
+		},
+		"securitySchemes": {
+			"developer_hapikey": {
+				"type": "apiKey",
+				"name": "hapikey",
+				"in": "query"
+			},
+			"oauth2": {
+				"type": "oauth2",
+				"flows": {
+					"authorizationCode": {
+						"authorizationUrl": "https://app.hubspot.com/oauth/authorize",
+						"tokenUrl": "https://api.hubapi.com/oauth/v1/token",
+						"scopes": {
+							"forms": ""
+						}
+					}
+				},
+				"x-hubspot-app-availability": {
+					"forms": {
+						"portal": ["public", "private"],
+						"developer": false
+					}
+				}
+			}
+		}
+	},
+	"x-hubspot-available-client-libraries": ["Node", "Python", "Ruby", "PHP"],
+	"x-hubspot-product-tier-requirements": {
+		"marketing": "FREE",
+		"sales": "FREE",
+		"service": "FREE",
+		"cms": "FREE",
+		"commerce": "FREE",
+		"crmHub": "FREE",
+		"dataHub": "FREE"
+	}
+}

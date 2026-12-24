@@ -1,0 +1,2 @@
+- Conversions API (`POST /{id}/events`) is exposed as `meta/graph/adsPixel/createEvents` (`@effect write`) with surface parameter `pixelId` (auto-filled when the project pins one pixel).
+- Pass an array of server event objects in `data` (at most 1,000 events per request) and optional `test_event_code` for Events Manager testing.

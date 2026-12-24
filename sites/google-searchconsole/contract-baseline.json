@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"lib": "google/searchconsole",
+	"version": "0.3.0",
+	"baseUrl": "https://searchconsole.googleapis.com",
+	"discoveryAbiVersion": 2,
+	"executeAbiVersion": 2,
+	"requiredCredentials": ["serviceAccount"],
+	"pins": {"siteUrl":{"codec":"siteUrl","unpinned":"require-explicit","discover":"google/searchconsole/sites/list"}},
+	"operationsCount": 11,
+	"readCount": 7,
+	"writeCount": 4,
+	"domainsCount": 5,
+	"operations": [
+		{"path":"google/searchconsole/searchAnalytics/query","effect":"r","billable":false,"baseUrl":"https://searchconsole.googleapis.com","summary":"Query your data with filters and parameters that you define. Returns zero or more rows grouped by the row keys that you define. You must define a date range of one or more days. When date is one of the group by values, any days without data are omitted from the result list. If you need to know which days have data, issue a broad date range query grouped by date for any metric, and see which day rows are returned.","in_depth":3,"in_types":3,"out_depth":2,"out_types":3,"response_kind":"json","paramsHash":"f6423bf12d4a3667","responseHash":"2a07fc4da0b13c28","lensHash":"6aa631abeedf37c2"},
+		{"path":"google/searchconsole/sitemaps/delete","effect":"w","billable":false,"baseUrl":"https://searchconsole.googleapis.com","summary":"Deletes a sitemap from the Sitemaps report. Does not stop Google from crawling this sitemap or the URLs that were previously crawled in the deleted sitemap.","in_depth":1,"in_types":0,"out_depth":0,"out_types":0,"response_kind":"json","paramsHash":"c1b2d0eba3e01a98","responseHash":"c95c8c3ef1a56e40","lensHash":"629bc79ac0c3b52e"},
+		{"path":"google/searchconsole/sitemaps/get","effect":"r","billable":false,"baseUrl":"https://searchconsole.googleapis.com","summary":"Retrieves information about a specific sitemap.","in_depth":1,"in_types":0,"out_depth":2,"out_types":2,"response_kind":"json","paramsHash":"f2dda199b919b6d5","responseHash":"689343f1c30f7a5b","lensHash":"095e731d97b12a94"},
+		{"path":"google/searchconsole/sitemaps/list","effect":"r","billable":false,"baseUrl":"https://searchconsole.googleapis.com","summary":"Lists the [sitemaps-entries](/webmaster-tools/v3/sitemaps) submitted for this site, or included in the sitemap index file (if `sitemapIndex` is specified in the request).","in_depth":1,"in_types":0,"out_depth":3,"out_types":3,"response_kind":"json","paramsHash":"bfaa620c19707cae","responseHash":"565158fa4ff2139c","lensHash":"b672b0e57966ca20"},
+		{"path":"google/searchconsole/sitemaps/submit","effect":"w","billable":false,"baseUrl":"https://searchconsole.googleapis.com","summary":"Submits a sitemap for a site.","in_depth":1,"in_types":0,"out_depth":0,"out_types":0,"response_kind":"json","paramsHash":"2718ab1720869c34","responseHash":"c95c8c3ef1a56e40","lensHash":"629bc79ac0c3b52e"},
+		{"path":"google/searchconsole/sites/add","effect":"w","billable":false,"baseUrl":"https://searchconsole.googleapis.com","summary":"Adds a site to the set of the user's sites in Search Console.","in_depth":1,"in_types":0,"out_depth":0,"out_types":0,"response_kind":"json","paramsHash":"ff05e3cbcfe3c6e6","responseHash":"c95c8c3ef1a56e40","lensHash":"3568b11ffaa4de4e"},
+		{"path":"google/searchconsole/sites/delete","effect":"w","billable":false,"baseUrl":"https://searchconsole.googleapis.com","summary":"Removes a site from the set of the user's Search Console sites.","in_depth":1,"in_types":0,"out_depth":0,"out_types":0,"response_kind":"json","paramsHash":"7bb04c52eae7f9ff","responseHash":"c95c8c3ef1a56e40","lensHash":"3568b11ffaa4de4e"},
+		{"path":"google/searchconsole/sites/get","effect":"r","billable":false,"baseUrl":"https://searchconsole.googleapis.com","summary":"Retrieves information about specific site.","in_depth":1,"in_types":0,"out_depth":2,"out_types":2,"response_kind":"json","paramsHash":"cdde11f436305cc9","responseHash":"6630556541f39aef","lensHash":"a94a54d92bec4e0f"},
+		{"path":"google/searchconsole/sites/list","effect":"r","billable":false,"baseUrl":"https://searchconsole.googleapis.com","summary":"Lists the user's Search Console sites.","in_depth":1,"in_types":0,"out_depth":3,"out_types":3,"response_kind":"json","paramsHash":"ce209a3620e2fce7","responseHash":"83bd85e8c5490efe"},
+		{"path":"google/searchconsole/urlInspection/indexInspect","effect":"r","billable":false,"baseUrl":"https://searchconsole.googleapis.com","summary":"Index inspection.","in_depth":1,"in_types":0,"out_depth":6,"out_types":11,"response_kind":"json","paramsHash":"b254ef4b9cc98a5d","responseHash":"6fab4d54d479bdf5","lensHash":"991eee1891835fab"},
+		{"path":"google/searchconsole/urlTestingTools/mobileFriendlyTestRun","effect":"r","billable":false,"baseUrl":"https://searchconsole.googleapis.com","summary":"Runs Mobile-Friendly Test for a given URL.","in_depth":1,"in_types":0,"out_depth":3,"out_types":6,"response_kind":"json","paramsHash":"7013b2194b4c6065","responseHash":"4b1a38283b888365"}
+	]
+}

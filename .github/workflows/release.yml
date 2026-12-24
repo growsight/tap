@@ -1,0 +1,88 @@
+# Releases the tap CLI when packages/cli/package.json "version" has no
+# complete release on main: tags v<version> and attaches the Bun bundle `tap`
+# (one file that runs on every OS/arch with Bun) with its checksum.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  detect-version-bump:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      should_release: ${{ steps.version.outputs.should_release }}
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          version=$(jq -r '.version' packages/cli/package.json)
+          tag="v$version"
+          complete=$(gh release view "$tag" --json isDraft,assets \
+            --jq '(.isDraft | not) and ((["tap", "tap.sha256"] - [.assets[] | select(.state == "uploaded" and .size > 0) | .name]) == [])' \
+            2>/dev/null || echo false)
+          if [ "$complete" = "true" ]; then should_release=false; else should_release=true; fi
+          echo "version $version, tag $tag, complete: $complete, release: $should_release"
+          {
+            echo "should_release=$should_release"
+            echo "version=$version"
+            echo "tag=$tag"
+          } >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: detect-version-bump
+    if: needs.detect-version-bump.outputs.should_release == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      # Scoped @celados packages install anonymously via bunfig.toml.
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: bun run codegen:check
+      - run: bun run build:cli
+      - name: Verify built CLI version
+        env:
+          VERSION: ${{ needs.detect-version-bump.outputs.version }}
+        run: test "$(packages/cli/dist/tap --version)" = "$VERSION"
+      - run: (cd packages/cli/dist && sha256sum tap > tap.sha256)
+      - name: Tag and publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.detect-version-bump.outputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          assets=(packages/cli/dist/tap packages/cli/dist/tap.sha256)
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" "${assets[@]}" \
+              --generate-notes \
+              --target "$GITHUB_SHA" \
+              --title "$TAG"
+          else
+            gh release upload "$TAG" "${assets[@]}" --clobber
+            gh release edit "$TAG" --draft=false
+          fi
+          gh release view "$TAG" --json isDraft,assets \
+            --jq '(.isDraft | not) and ((["tap", "tap.sha256"] - [.assets[] | select(.state == "uploaded" and .size > 0) | .name]) == [])' \
+            | grep -qx true

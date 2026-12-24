@@ -1,0 +1,12 @@
+{
+	"name": "@celados/tap-core",
+	"version": "0.4.0",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"publishConfig": {
+		"access": "public",
+		"registry": "https://npm.celados.com"
+	}
+}

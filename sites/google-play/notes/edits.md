@@ -1,0 +1,2 @@
+- Most Play Console metadata mutations follow a transactional edit lifecycle: `edits.insert` -> mutate tracks/listings/details -> `edits.validate` -> `edits.commit` (or `edits.delete` to discard).
+- Every endpoint requires a `packageName` (Android application ID such as `"com.example.app"`).

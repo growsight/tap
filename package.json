@@ -1,0 +1,30 @@
+{
+	"name": "tap",
+	"private": true,
+	"workspaces": [
+		"packages/*",
+		"sites/*"
+	],
+	"type": "module",
+	"scripts": {
+		"codegen": "bun packages/codegen/src/cli.ts",
+		"codegen:ensure": "bun packages/codegen/src/cli.ts --ensure",
+		"codegen:baseline": "bun packages/codegen/src/cli.ts --update-baseline",
+		"codegen:check": "bun packages/codegen/src/cli.ts --check",
+		"build:cli": "bun run codegen:ensure && cd packages/cli && bun run build",
+		"install:local": "bun run build:cli && cp packages/cli/dist/tap ~/.local/bin/tap",
+		"check": "bun run codegen:ensure && vp check && harness typecheck && fallow dead-code && bun test",
+		"test": "bun run codegen:ensure && bun test",
+		"typecheck": "bun run codegen:ensure && harness typecheck",
+		"fmt": "vp fmt",
+		"prepare": "vp config && bun run codegen:ensure",
+		"publish:packages": "bun run codegen:ensure && bun scripts/publish-packages.ts"
+	},
+	"devDependencies": {
+		"@celados/harness": "^0.3.8",
+		"@types/bun": "^1.4.5",
+		"fallow": "^3.58.0",
+		"tsrs": "7.1.0-rc.5",
+		"vite-plus": "^1.11.0"
+	}
+}

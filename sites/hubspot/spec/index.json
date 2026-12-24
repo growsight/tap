@@ -1,0 +1,1130 @@
+[
+	{
+		"file": "spec/account-info.json",
+		"domain": "accountInfo",
+		"name": "Account Info",
+		"group": "Account",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/actions-v4.json",
+		"domain": "actionsV4",
+		"name": "Actions V4",
+		"group": "Automation",
+		"version": "4",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/activity-auto-associations.json",
+		"domain": "activityAutoAssociations",
+		"name": "Activity Auto Associations",
+		"group": "CRM",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/aeo.json",
+		"domain": "aeo",
+		"name": "Aeo",
+		"group": "Marketing",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/agentic-workflows-api.json",
+		"domain": "agenticWorkflowsApi",
+		"name": "Agentic Workflows Api",
+		"group": "Automation",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/appointments.json",
+		"domain": "appointments",
+		"name": "Appointments",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/app-uninstalls.json",
+		"domain": "appUninstalls",
+		"name": "App Uninstalls",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/associations.json",
+		"domain": "associations",
+		"name": "Associations",
+		"group": "CRM",
+		"version": "4",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/associations-schema.json",
+		"domain": "associationsSchema",
+		"name": "Associations Schema",
+		"group": "CRM",
+		"version": "4",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/at-debug.json",
+		"domain": "atDebug",
+		"name": "At Debug",
+		"group": "Test",
+		"version": "3",
+		"stage": "DEVELOPER_PREVIEW"
+	},
+	{
+		"file": "spec/audit-logs.json",
+		"domain": "auditLogs",
+		"name": "Audit Logs",
+		"group": "Account",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/authors.json",
+		"domain": "authors",
+		"name": "Authors",
+		"group": "CMS",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/automation-v4.json",
+		"domain": "automationV4",
+		"name": "Automation V4",
+		"group": "Automation",
+		"version": "4",
+		"stage": "DEVELOPER_PREVIEW"
+	},
+	{
+		"file": "spec/blog-settings.json",
+		"domain": "blogSettings",
+		"name": "Blog Settings",
+		"group": "CMS",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/business-units.json",
+		"domain": "businessUnits",
+		"name": "Business Units",
+		"group": "Business Units",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/calling-extensions.json",
+		"domain": "callingExtensions",
+		"name": "Calling Extensions",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/calls.json",
+		"domain": "calls",
+		"name": "Calls",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/campaigns.json",
+		"domain": "campaigns",
+		"name": "Campaigns Public Api",
+		"group": "Marketing",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/carts.json",
+		"domain": "carts",
+		"name": "Carts",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/cms-content-audit.json",
+		"domain": "cmsContentAudit",
+		"name": "Cms Content Audit",
+		"group": "CMS",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/comments-public-api-dbv.json",
+		"domain": "commentsPublicApiDbv",
+		"name": "Comments Public Api (dbv)",
+		"group": "CMS",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/commerce-contracts.json",
+		"domain": "commerceContracts",
+		"name": "Contracts",
+		"group": "Commerce",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/commerce-payments.json",
+		"domain": "commercePayments",
+		"name": "Commerce Payments",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/commerce-subscriptions.json",
+		"domain": "commerceSubscriptions",
+		"name": "Commerce Subscriptions",
+		"group": "CRM",
+		"version": "3",
+		"stage": "DEVELOPER_PREVIEW"
+	},
+	{
+		"file": "spec/communications.json",
+		"domain": "communications",
+		"name": "Communications",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/companies.json",
+		"domain": "companies",
+		"name": "Companies",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/connected-email-inbox-status.json",
+		"domain": "connectedEmailInboxStatus",
+		"name": "Connected Email Inbox Status",
+		"group": "Account",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/contacts.json",
+		"domain": "contacts",
+		"name": "Contacts",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/content-blogs.json",
+		"domain": "contentBlogs",
+		"name": "Content Blogs",
+		"group": "CMS",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/contentsettings.json",
+		"domain": "contentsettings",
+		"name": "Contentsettings",
+		"group": "CMS",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/contracts.json",
+		"domain": "contracts",
+		"name": "Contracts",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/conversations.json",
+		"domain": "conversations",
+		"name": "Conversations",
+		"group": "Conversations",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/courses.json",
+		"domain": "courses",
+		"name": "Courses",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/custom-channels.json",
+		"domain": "customChannels",
+		"name": "Custom Channels",
+		"group": "Conversations",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/custom-objects.json",
+		"domain": "customObjects",
+		"name": "Custom Objects",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/data-quality.json",
+		"domain": "dataQuality",
+		"name": "Data Quality",
+		"group": "CRM",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/datasource-ingestion.json",
+		"domain": "datasourceIngestion",
+		"name": "Datasource Ingestion",
+		"group": "Data Studio",
+		"version": "2026-09",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/data-sync.json",
+		"domain": "dataSync",
+		"name": "Data Sync",
+		"group": "Developers",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/deals.json",
+		"domain": "deals",
+		"name": "Deals",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/deal-splits.json",
+		"domain": "dealSplits",
+		"name": "Deal Splits",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/developer-logs.json",
+		"domain": "developerLogs",
+		"name": "Developer Logs",
+		"group": "Developers",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/developer-secrets.json",
+		"domain": "developerSecrets",
+		"name": "Developer Secrets",
+		"group": "Developers",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/discounts.json",
+		"domain": "discounts",
+		"name": "Discounts",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/domains.json",
+		"domain": "domains",
+		"name": "Domains",
+		"group": "CMS",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/email-events.json",
+		"domain": "emailEvents",
+		"name": "Email Events",
+		"group": "Marketing",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/emails.json",
+		"domain": "emails",
+		"name": "Emails",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/email-templates.json",
+		"domain": "emailTemplates",
+		"name": "Email Templates",
+		"group": "Automation",
+		"version": "2026-09",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/events.json",
+		"domain": "events",
+		"name": "Events",
+		"group": "Events",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/exports.json",
+		"domain": "exports",
+		"name": "Exports",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/feedback-submissions.json",
+		"domain": "feedbackSubmissions",
+		"name": "Feedback Submissions",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/fees.json",
+		"domain": "fees",
+		"name": "Fees",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/files.json",
+		"domain": "files",
+		"name": "Files",
+		"group": "Files",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/folders.json",
+		"domain": "folders",
+		"name": "Folders",
+		"group": "CMS",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/forecasts.json",
+		"domain": "forecasts",
+		"name": "Forecasts",
+		"group": "CRM",
+		"version": "3",
+		"stage": "DEVELOPER_PREVIEW"
+	},
+	{
+		"file": "spec/forecast-submissions.json",
+		"domain": "forecastSubmissions",
+		"name": "Forecast Submissions",
+		"group": "CRM",
+		"version": "2027-03-beta",
+		"stage": "DEVELOPER_PREVIEW"
+	},
+	{
+		"file": "spec/forecast-types.json",
+		"domain": "forecastTypes",
+		"name": "Forecast Types",
+		"group": "CRM",
+		"version": "3",
+		"stage": "DEVELOPER_PREVIEW"
+	},
+	{
+		"file": "spec/forms.json",
+		"domain": "forms",
+		"name": "Forms",
+		"group": "Marketing",
+		"version": "3",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/goal-targets.json",
+		"domain": "goalTargets",
+		"name": "Goal Targets",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/graphql.json",
+		"domain": "graphql",
+		"name": "Graphql",
+		"group": "CMS",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/hubdb.json",
+		"domain": "hubdb",
+		"name": "Hubdb",
+		"group": "CMS",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/imports.json",
+		"domain": "imports",
+		"name": "Imports",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/invoices.json",
+		"domain": "invoices",
+		"name": "Invoices",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/knowledge-base.json",
+		"domain": "knowledgeBase",
+		"name": "Knowledge Base",
+		"group": "CMS",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/leads.json",
+		"domain": "leads",
+		"name": "Leads",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/lead-scoring.json",
+		"domain": "leadScoring",
+		"name": "Lead Scoring",
+		"group": "Marketing",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/limits-tracking.json",
+		"domain": "limitsTracking",
+		"name": "Limits Tracking",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/line-items.json",
+		"domain": "lineItems",
+		"name": "Line Items",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/listings.json",
+		"domain": "listings",
+		"name": "Listings",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/lists.json",
+		"domain": "lists",
+		"name": "Lists",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/manage-event-definitions.json",
+		"domain": "manageEventDefinitions",
+		"name": "Manage Event Definitions",
+		"group": "Events",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/marketing-emails.json",
+		"domain": "marketingEmails",
+		"name": "Marketing Emails",
+		"group": "Marketing",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/marketing-events.json",
+		"domain": "marketingEvents",
+		"name": "Marketing Events",
+		"group": "Marketing",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/media-bridge.json",
+		"domain": "mediaBridge",
+		"name": "Media Bridge",
+		"group": "CMS",
+		"version": "1",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/meetings.json",
+		"domain": "meetings",
+		"name": "Meetings",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/menus.json",
+		"domain": "menus",
+		"name": "Menus",
+		"group": "CMS",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/multicurrency.json",
+		"domain": "multicurrency",
+		"name": "Multicurrency",
+		"group": "Settings",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/notes.json",
+		"domain": "notes",
+		"name": "Notes",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/notetaker-conversation-recap.json",
+		"domain": "notetakerConversationRecap",
+		"name": "Notetaker Conversation Recap",
+		"group": "CRM",
+		"version": "2026-09",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/oauth.json",
+		"domain": "oauth",
+		"name": "Oauth",
+		"group": "Auth",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/object-library.json",
+		"domain": "objectLibrary",
+		"name": "Object Library",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/object-tags.json",
+		"domain": "objectTags",
+		"name": "Object Tags",
+		"group": "CRM",
+		"version": "2026-09",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/orders.json",
+		"domain": "orders",
+		"name": "Orders",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/origins.json",
+		"domain": "origins",
+		"name": "Origins",
+		"group": "Meta",
+		"version": "1",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/owners.json",
+		"domain": "owners",
+		"name": "Crm Owners",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/pages.json",
+		"domain": "pages",
+		"name": "Pages",
+		"group": "CMS",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/partner-clients.json",
+		"domain": "partnerClients",
+		"name": "Partner Clients",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/partner-services.json",
+		"domain": "partnerServices",
+		"name": "Partner Services",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/payment-links.json",
+		"domain": "paymentLinks",
+		"name": "Payment Links",
+		"group": "Commerce",
+		"version": "2026-09",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/payment-methods.json",
+		"domain": "paymentMethods",
+		"name": "Payment Methods",
+		"group": "Commerce",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/payments.json",
+		"domain": "payments",
+		"name": "Payments",
+		"group": "Commerce",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/paymentsaccounts.json",
+		"domain": "paymentsaccounts",
+		"name": "Paymentsaccounts",
+		"group": "Commerce",
+		"version": "2026-09",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/payments-settings.json",
+		"domain": "paymentsSettings",
+		"name": "Payments Settings",
+		"group": "Commerce",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/pipeline-governance.json",
+		"domain": "pipelineGovernance",
+		"name": "Pipeline Governance",
+		"group": "CRM",
+		"version": "2026-09",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/pipelines.json",
+		"domain": "pipelines",
+		"name": "Pipelines",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/postal-mail.json",
+		"domain": "postalMail",
+		"name": "Postal Mail",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/posts.json",
+		"domain": "posts",
+		"name": "Posts",
+		"group": "CMS",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/price-book-items-crm-reads-api.json",
+		"domain": "priceBookItemsCrmReadsApi",
+		"name": "Price Book Items Crm Reads Api",
+		"group": "CRM",
+		"version": "2026-09",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/price-books.json",
+		"domain": "priceBooks",
+		"name": "Price Books",
+		"group": "Commerce",
+		"version": "2026-09",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/price-books-crm-reads-api.json",
+		"domain": "priceBooksCrmReadsApi",
+		"name": "Price Books Crm Reads Api",
+		"group": "CRM",
+		"version": "2026-09",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/products.json",
+		"domain": "products",
+		"name": "Products",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/projects.json",
+		"domain": "projects",
+		"name": "Projects",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/properties.json",
+		"domain": "properties",
+		"name": "Properties",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/property-validations.json",
+		"domain": "propertyValidations",
+		"name": "Property Validations",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/public-app-crm-cards.json",
+		"domain": "publicAppCrmCards",
+		"name": "Public App Crm Cards",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/public-app-feature-flags-v3.json",
+		"domain": "publicAppFeatureFlagsV3",
+		"name": "Public App Feature Flags V3",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/quotes.json",
+		"domain": "quotes",
+		"name": "Quotes",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/record-objects.json",
+		"domain": "recordObjects",
+		"name": "Record Objects",
+		"group": "CRM",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/reporting.json",
+		"domain": "reporting",
+		"name": "Reporting",
+		"group": "Analytics",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/resource-permissions.json",
+		"domain": "resourcePermissions",
+		"name": "Resource Permissions",
+		"group": "Settings",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/scheduler-meetings.json",
+		"domain": "schedulerMeetings",
+		"name": "Meetings",
+		"group": "Scheduler",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/schemas.json",
+		"domain": "schemas",
+		"name": "Schemas",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/send-event-completions.json",
+		"domain": "sendEventCompletions",
+		"name": "Send Event Completions",
+		"group": "Events",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/sequences.json",
+		"domain": "sequences",
+		"name": "Sequences",
+		"group": "Automation",
+		"version": "4",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/services.json",
+		"domain": "services",
+		"name": "Services",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/single-send.json",
+		"domain": "singleSend",
+		"name": "Single-send",
+		"group": "Marketing",
+		"version": "4",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/site-search.json",
+		"domain": "siteSearch",
+		"name": "Site Search",
+		"group": "CMS",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/smart-transfer.json",
+		"domain": "smartTransfer",
+		"name": "Smart Transfer",
+		"group": "CRM",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/source-code.json",
+		"domain": "sourceCode",
+		"name": "Source Code",
+		"group": "CMS",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/subscription-lifecycle.json",
+		"domain": "subscriptionLifecycle",
+		"name": "Subscription Lifecycle",
+		"group": "CRM",
+		"version": "1",
+		"stage": "DEVELOPER_PREVIEW"
+	},
+	{
+		"file": "spec/subscriptions.json",
+		"domain": "subscriptions",
+		"name": "Subscriptions",
+		"group": "Communication Preferences",
+		"version": "4",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/tags.json",
+		"domain": "tags",
+		"name": "Tags",
+		"group": "CMS",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/tasks.json",
+		"domain": "tasks",
+		"name": "Tasks",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/tasks-series.json",
+		"domain": "tasksSeries",
+		"name": "Tasks Series",
+		"group": "CRM",
+		"version": "2026-09",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/taxes.json",
+		"domain": "taxes",
+		"name": "Taxes",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/tax-rates.json",
+		"domain": "taxRates",
+		"name": "Tax Rates",
+		"group": "Settings",
+		"version": "1",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/teams.json",
+		"domain": "teams",
+		"name": "Teams",
+		"group": "Settings",
+		"version": "2026-09",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/tickets.json",
+		"domain": "tickets",
+		"name": "Tickets",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/timeline.json",
+		"domain": "timeline",
+		"name": "Timeline",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/transactional-single-send.json",
+		"domain": "transactionalSingleSend",
+		"name": "Transactional Single Send",
+		"group": "Marketing",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/transcriptions.json",
+		"domain": "transcriptions",
+		"name": "Transcriptions",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/unified-schemas.json",
+		"domain": "unifiedSchemas",
+		"name": "Unified Schemas",
+		"group": "CRM",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/url-mappings.json",
+		"domain": "urlMappings",
+		"name": "Url Mappings",
+		"group": "CMS",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/url-redirects.json",
+		"domain": "urlRedirects",
+		"name": "Url Redirects",
+		"group": "CMS",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/user-provisioning.json",
+		"domain": "userProvisioning",
+		"name": "User Provisioning",
+		"group": "Settings",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/users.json",
+		"domain": "users",
+		"name": "Users",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/video-conferencing-extension.json",
+		"domain": "videoConferencingExtension",
+		"name": "Video Conferencing Extension",
+		"group": "CRM",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/visitor-identification.json",
+		"domain": "visitorIdentification",
+		"name": "Visitor Identification",
+		"group": "Conversations",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/webhooks.json",
+		"domain": "webhooks",
+		"name": "Webhooks",
+		"group": "Webhooks",
+		"version": "3",
+		"stage": "STABLE"
+	},
+	{
+		"file": "spec/webhooks-journal.json",
+		"domain": "webhooksJournal",
+		"name": "Webhooks Journal",
+		"group": "Webhooks Journal",
+		"version": "2026-09",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/workflow-runs.json",
+		"domain": "workflowRuns",
+		"name": "Workflow Runs",
+		"group": "Automation",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	},
+	{
+		"file": "spec/workflows-reporting.json",
+		"domain": "workflowsReporting",
+		"name": "Workflows Reporting",
+		"group": "Automation",
+		"version": "2027-03-beta",
+		"stage": "LATEST"
+	}
+]

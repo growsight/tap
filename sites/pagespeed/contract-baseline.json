@@ -1,0 +1,17 @@
+{
+	"schemaVersion": 1,
+	"lib": "pagespeed",
+	"version": "0.3.0",
+	"baseUrl": "https://pagespeedonline.googleapis.com",
+	"discoveryAbiVersion": 2,
+	"executeAbiVersion": 2,
+	"requiredCredentials": [],
+	"optionalCredentials": ["apiKey"],
+	"operationsCount": 1,
+	"readCount": 1,
+	"writeCount": 0,
+	"domainsCount": 1,
+	"operations": [
+		{"path":"pagespeed/pagespeedapi/runpagespeed","effect":"r","billable":false,"baseUrl":"https://pagespeedonline.googleapis.com","summary":"Runs PageSpeed analysis on the page at the specified URL, and returns PageSpeed scores, a list of suggestions to make that page faster, and other information.","in_depth":1,"in_types":0,"out_depth":5,"out_types":20,"response_kind":"json","paramsHash":"98f52263f81ee6a8","responseHash":"524dfc6e1f819fb3"}
+	]
+}

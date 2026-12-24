@@ -1,0 +1,11 @@
+{
+	"tools": [
+		{
+			"name": "tap",
+			"method": "gh-release",
+			"repo": "growsight/tap",
+			"verify": "tap --version",
+			"note": "Unified API data CLI + sandboxed REPL for ads/analytics/SEO sites (Ahrefs, Bing, DataForSEO, Google Ads/GA4/GSC/Play, Meta Graph, HubSpot, PageSpeed, PostHog). Replaces the ahrefs/bing/google/dataforseo CLIs."
+		}
+	]
+}

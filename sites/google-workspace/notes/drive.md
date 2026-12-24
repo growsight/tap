@@ -1,0 +1,5 @@
+- Set `fields` to keep responses small: `fields: 'nextPageToken, files(id,name,mimeType,modifiedTime)'`. Without it Drive returns only a few default fields.
+- `filesGet` returns metadata; `filesGetMedia` downloads a binary file's content. Google Docs/Sheets/Slides have no content to download: use `filesExport({ fileId, mimeType })` (e.g. `text/markdown`, `text/csv`, `application/pdf`; 10 MB limit).
+- Shared drives: pass `supportsAllDrives: true` and, for listing, `includeItemsFromAllDrives: true` with `corpora: 'allDrives'`.
+- `q` syntax: `name contains 'x'`, `mimeType = 'application/vnd.google-apps.folder'`, `'<folderId>' in parents`, `trashed = false`.
+- `teamdrives*` are deprecated aliases of `drives*`.

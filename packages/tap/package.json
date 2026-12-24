@@ -1,0 +1,24 @@
+{
+	"name": "@celados/tap",
+	"version": "0.1.0",
+	"description": "Project picked tap operations into local typed clients and Valibot schemas (codegen, Vite plugin, tap-sdk CLI).",
+	"bin": {
+		"tap-sdk": "./src/cli.ts"
+	},
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		"./codegen": "./src/codegen/index.ts",
+		"./vite": "./src/vite.ts"
+	},
+	"publishConfig": {
+		"access": "public",
+		"registry": "https://npm.celados.com"
+	},
+	"dependencies": {
+		"@celados/tap-core": "workspace:*"
+	},
+	"devDependencies": {
+		"valibot": "^1.6.0"
+	}
+}

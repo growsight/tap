@@ -1,0 +1,901 @@
+{
+	"openapi": "3.0.1",
+	"info": {
+		"title": "Commerce Payments Settings",
+		"description": "Basepom for all HubSpot Projects",
+		"version": "2027-03-beta",
+		"x-hubspot-product-tier-requirements": {
+			"marketing": "FREE",
+			"sales": "FREE",
+			"service": "FREE",
+			"cms": "FREE",
+			"commerce": "FREE",
+			"crmHub": "FREE",
+			"dataHub": "FREE"
+		}
+	},
+	"servers": [
+		{
+			"url": "https://api.hubapi.com"
+		}
+	],
+	"tags": [
+		{
+			"name": "Basic"
+		}
+	],
+	"paths": {
+		"/commerce/payments-settings/2027-03-beta/payments-settings/billing": {
+			"get": {
+				"tags": ["Basic"],
+				"summary": "Retrieve billing settings",
+				"description": "Retrieve the current billing settings for your HubSpot account's payment settings. This endpoint allows you to access billing configurations, which can be useful for managing and reviewing your account's payment setup.",
+				"operationId": "get-/commerce/payments-settings/2027-03-beta/payments-settings/billing",
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetBillingSettingsPublicResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["crm.schemas.contracts.read"]
+					},
+					{
+						"oauth2": ["crm.objects.contracts.read"]
+					},
+					{
+						"oauth2": ["revenue.contracts.read"]
+					},
+					{
+						"oauth2": ["crm.objects.invoices.read"]
+					},
+					{
+						"oauth2": ["crm.schemas.invoices.read"]
+					},
+					{
+						"oauth2": ["commerce.payment_links.read"]
+					},
+					{
+						"oauth2": ["cpq.quotes.write"]
+					},
+					{
+						"oauth2": ["commerce.payment_accounts.read"]
+					},
+					{
+						"oauth2": ["crm.objects.quotes.read"]
+					},
+					{
+						"oauth2": ["crm.schemas.quotes.read"]
+					},
+					{
+						"oauth2": ["crm.objects.subscriptions.read"]
+					},
+					{
+						"oauth2": ["crm.schemas.subscriptions.read"]
+					}
+				]
+			},
+			"patch": {
+				"tags": ["Basic"],
+				"summary": "Update billing settings",
+				"description": "Update the billing settings for your HubSpot account's payment settings. This endpoint allows you to modify the billing configurations, which can be essential for managing how payments are processed and billed. Ensure you have the necessary permissions to write payment checkout settings before making changes.",
+				"operationId": "patch-/commerce/payments-settings/2027-03-beta/payments-settings/billing",
+				"parameters": [],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UpdateBillingSettingsPublicRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetBillingSettingsPublicResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": []
+			}
+		},
+		"/commerce/payments-settings/2027-03-beta/payments-settings/checkout-fees": {
+			"get": {
+				"tags": ["Basic"],
+				"summary": "Retrieve checkout fees",
+				"description": "Retrieve the current checkout fee settings for your HubSpot account. This endpoint provides information about any fees applied during the checkout process, which can be useful for understanding transaction costs and configuring payment settings.",
+				"operationId": "get-/commerce/payments-settings/2027-03-beta/payments-settings/checkout-fees",
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetCheckoutFeesPublicResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["crm.schemas.contracts.read"]
+					},
+					{
+						"oauth2": ["crm.objects.contracts.read"]
+					},
+					{
+						"oauth2": ["revenue.contracts.read"]
+					},
+					{
+						"oauth2": ["crm.objects.invoices.read"]
+					},
+					{
+						"oauth2": ["crm.schemas.invoices.read"]
+					},
+					{
+						"oauth2": ["commerce.payment_links.read"]
+					},
+					{
+						"oauth2": ["cpq.quotes.write"]
+					},
+					{
+						"oauth2": ["commerce.payment_accounts.read"]
+					},
+					{
+						"oauth2": ["crm.objects.quotes.read"]
+					},
+					{
+						"oauth2": ["crm.schemas.quotes.read"]
+					},
+					{
+						"oauth2": ["crm.objects.subscriptions.read"]
+					},
+					{
+						"oauth2": ["crm.schemas.subscriptions.read"]
+					}
+				]
+			},
+			"patch": {
+				"tags": ["Basic"],
+				"summary": "Update checkout fees",
+				"description": "Update the checkout fees settings in your HubSpot account. This endpoint allows you to modify the configuration of checkout fees, which can be useful for adjusting fee structures or implementing new pricing strategies. Ensure that the request body contains the necessary details for the update.",
+				"operationId": "patch-/commerce/payments-settings/2027-03-beta/payments-settings/checkout-fees",
+				"parameters": [],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UpdateCheckoutFeesPublicRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetCheckoutFeesPublicResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": []
+			}
+		},
+		"/commerce/payments-settings/2027-03-beta/payments-settings/checkout-fees/{checkoutFeeId}": {
+			"delete": {
+				"tags": ["Basic"],
+				"summary": "Delete checkout fee",
+				"description": "Remove a specific checkout fee from the payments settings in your HubSpot account. This operation is useful for managing and updating the fees associated with checkout processes. Ensure you have the necessary permissions to perform this action.",
+				"operationId": "delete-/commerce/payments-settings/2027-03-beta/payments-settings/checkout-fees/{checkoutFeeId}",
+				"parameters": [
+					{
+						"name": "checkoutFeeId",
+						"in": "path",
+						"description": "The unique identifier of the checkout fee to delete.",
+						"required": true,
+						"style": "simple",
+						"explode": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"204": {
+						"description": "No content",
+						"content": {}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": []
+			}
+		},
+		"/commerce/payments-settings/2027-03-beta/payments-settings/policy": {
+			"get": {
+				"tags": ["Basic"],
+				"summary": "Retrieve policy settings",
+				"description": "Retrieve the current payment policy settings for your HubSpot account. This endpoint provides access to the policy configurations related to payment settings, allowing you to review the existing setup. It is useful for ensuring compliance with organizational or regulatory requirements by reviewing the policy settings in place.",
+				"operationId": "get-/commerce/payments-settings/2027-03-beta/payments-settings/policy",
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetPolicySettingsPublicResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["crm.schemas.contracts.read"]
+					},
+					{
+						"oauth2": ["crm.objects.contracts.read"]
+					},
+					{
+						"oauth2": ["revenue.contracts.read"]
+					},
+					{
+						"oauth2": ["crm.objects.invoices.read"]
+					},
+					{
+						"oauth2": ["crm.schemas.invoices.read"]
+					},
+					{
+						"oauth2": ["commerce.payment_links.read"]
+					},
+					{
+						"oauth2": ["cpq.quotes.write"]
+					},
+					{
+						"oauth2": ["commerce.payment_accounts.read"]
+					},
+					{
+						"oauth2": ["crm.objects.quotes.read"]
+					},
+					{
+						"oauth2": ["crm.schemas.quotes.read"]
+					},
+					{
+						"oauth2": ["crm.objects.subscriptions.read"]
+					},
+					{
+						"oauth2": ["crm.schemas.subscriptions.read"]
+					}
+				]
+			},
+			"patch": {
+				"tags": ["Basic"],
+				"summary": "Update policy settings",
+				"description": "Update the payment policy settings for your HubSpot account. This endpoint allows you to modify existing policy configurations, which can include terms and conditions related to payments. Ensure that you have the necessary permissions to write payment checkout settings before making changes.",
+				"operationId": "patch-/commerce/payments-settings/2027-03-beta/payments-settings/policy",
+				"parameters": [],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UpdatePolicySettingsPublicRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetPolicySettingsPublicResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": []
+			}
+		},
+		"/commerce/payments-settings/2027-03-beta/payments-settings/shipping": {
+			"get": {
+				"tags": ["Basic"],
+				"summary": "Retrieve shipping settings",
+				"description": "Retrieve the current shipping settings for your HubSpot account. This endpoint provides information about the configured shipping options, which can be useful for managing and reviewing your shipping policies and configurations.",
+				"operationId": "get-/commerce/payments-settings/2027-03-beta/payments-settings/shipping",
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetShippingSettingsPublicResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["crm.schemas.contracts.read"]
+					},
+					{
+						"oauth2": ["crm.objects.contracts.read"]
+					},
+					{
+						"oauth2": ["revenue.contracts.read"]
+					},
+					{
+						"oauth2": ["crm.objects.invoices.read"]
+					},
+					{
+						"oauth2": ["crm.schemas.invoices.read"]
+					},
+					{
+						"oauth2": ["commerce.payment_links.read"]
+					},
+					{
+						"oauth2": ["cpq.quotes.write"]
+					},
+					{
+						"oauth2": ["commerce.payment_accounts.read"]
+					},
+					{
+						"oauth2": ["crm.objects.quotes.read"]
+					},
+					{
+						"oauth2": ["crm.schemas.quotes.read"]
+					},
+					{
+						"oauth2": ["crm.objects.subscriptions.read"]
+					},
+					{
+						"oauth2": ["crm.schemas.subscriptions.read"]
+					}
+				]
+			},
+			"patch": {
+				"tags": ["Basic"],
+				"summary": "Update shipping settings",
+				"description": "Update the shipping settings for your HubSpot account. This endpoint allows you to modify existing shipping configurations to better suit your business needs. Ensure that the request body contains the necessary fields as defined in the UpdateShippingSettingsPublicRequest schema.",
+				"operationId": "patch-/commerce/payments-settings/2027-03-beta/payments-settings/shipping",
+				"parameters": [],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UpdateShippingSettingsPublicRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetShippingSettingsPublicResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": []
+			}
+		}
+	},
+	"components": {
+		"schemas": {
+			"CheckoutFeePublic": {
+				"required": [
+					"appliesToPaymentType",
+					"feeValue",
+					"feeValueType",
+					"id",
+					"name"
+				],
+				"type": "object",
+				"properties": {
+					"appliesToPaymentType": {
+						"type": "string",
+						"description": "The type of payment to which this fee applies, represented as a string."
+					},
+					"feeValue": {
+						"type": "number",
+						"description": "The numerical value of the fee, indicating the amount to be charged."
+					},
+					"feeValueType": {
+						"type": "string",
+						"description": "The type of the fee value, represented as a string, which defines how the fee value is interpreted (e.g., as a percentage or a fixed amount)."
+					},
+					"id": {
+						"type": "string",
+						"description": "The unique identifier for this checkout fee configuration."
+					},
+					"name": {
+						"type": "string",
+						"description": "The name of the checkout fee, used for identification and display purposes."
+					}
+				}
+			},
+			"CheckoutFeePublicUpdateRequest": {
+				"required": [
+					"appliesToPaymentType",
+					"feeValue",
+					"feeValueType",
+					"name"
+				],
+				"type": "object",
+				"properties": {
+					"appliesToPaymentType": {
+						"type": "string",
+						"description": "The type of payment to which the checkout fee applies, represented as a string."
+					},
+					"feeValue": {
+						"type": "number",
+						"description": "The value of the checkout fee. This is a numeric value."
+					},
+					"feeValueType": {
+						"type": "string",
+						"description": "The type of the fee value, represented as a string."
+					},
+					"id": {
+						"type": "string",
+						"description": "The unique identifier for the checkout fee. This is a string value."
+					},
+					"name": {
+						"type": "string",
+						"description": "The name of the checkout fee. This is a string value."
+					}
+				}
+			},
+			"Error": {
+				"required": ["category", "correlationId", "message"],
+				"type": "object",
+				"properties": {
+					"category": {
+						"type": "string",
+						"description": "The error category."
+					},
+					"context": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Context about the error condition, represented as an object with additional properties.",
+						"example": "{invalidPropertyName=[propertyValue], missingScopes=[scope1, scope2]}"
+					},
+					"correlationId": {
+						"type": "string",
+						"description": "A unique identifier for the request. Include this value with any error reports or support tickets. Format: UUID.",
+						"format": "uuid",
+						"example": "aeb5f871-7f07-4993-9211-075dc63e7cbf"
+					},
+					"errors": {
+						"type": "array",
+						"description": "Further information about the error, represented as an array of ErrorDetail objects.",
+						"items": {
+							"$ref": "#/components/schemas/ErrorDetail"
+						}
+					},
+					"links": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "A map of link names to associated URIs containing documentation about the error or recommended remediation steps."
+					},
+					"message": {
+						"type": "string",
+						"description": "A human readable message describing the error along with remediation steps where appropriate.",
+						"example": "An error occurred"
+					},
+					"subCategory": {
+						"type": "string",
+						"description": "A specific category that contains more specific detail about the error."
+					}
+				},
+				"description": "Represents an error response returned by the API when an operation fails. This component is used in various endpoints to provide detailed information about the error encountered.",
+				"example": {
+					"message": "Invalid input (details will vary based on the error)",
+					"correlationId": "aeb5f871-7f07-4993-9211-075dc63e7cbf",
+					"category": "VALIDATION_ERROR",
+					"links": {
+						"knowledge-base": "https://www.hubspot.com/products/service/knowledge-base"
+					}
+				}
+			},
+			"ErrorDetail": {
+				"required": ["message"],
+				"type": "object",
+				"properties": {
+					"code": {
+						"type": "string",
+						"description": "The status code associated with the error detail, represented as a string."
+					},
+					"context": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Context about the error condition, represented as an object. It may include additional properties, each containing an array of strings, to provide more detailed information about the error.",
+						"example": "{missingScopes=[scope1, scope2]}"
+					},
+					"in": {
+						"type": "string",
+						"description": "The name of the field or parameter in which the error was found. It is a string that helps identify the source of the error."
+					},
+					"message": {
+						"type": "string",
+						"description": "A human readable message describing the error along with remediation steps where appropriate. This is a required field."
+					},
+					"subCategory": {
+						"type": "string",
+						"description": "A specific category that contains more specific detail about the error, providing further classification."
+					}
+				},
+				"description": "Represents detailed information about an error that occurred in the API. This component is used to provide additional context and specifics about errors, typically as part of an error response."
+			},
+			"GetBillingSettingsPublicResponse": {
+				"required": [
+					"checkoutPrefillEnabled",
+					"collectFullBillingAddress",
+					"collectPaymentMethodOnFile",
+					"defaultFromEmailAddress",
+					"paymentsGoogleAnalyticsEnabled",
+					"recaptchaEnabled"
+				],
+				"type": "object",
+				"properties": {
+					"accountGoogleAnalyticsEnabled": {
+						"type": "boolean",
+						"description": "Indicates whether Google Analytics tracking is enabled for the account. A boolean value."
+					},
+					"checkoutPrefillEnabled": {
+						"type": "boolean",
+						"description": "Indicates whether checkout fields should be prefilled. A boolean value."
+					},
+					"collectFullBillingAddress": {
+						"type": "boolean",
+						"description": "Indicates whether the full billing address should be collected. A boolean value."
+					},
+					"collectPaymentMethodOnFile": {
+						"type": "boolean",
+						"description": "Indicates whether a payment method should be kept on file. A boolean value."
+					},
+					"defaultFromEmailAddress": {
+						"type": "string",
+						"description": "The default email address used for sending communications. A string value.",
+						"example": "testData@email.com"
+					},
+					"paymentsGoogleAnalyticsEnabled": {
+						"type": "boolean",
+						"description": "Indicates whether Google Analytics tracking is enabled for payments. A boolean value."
+					},
+					"recaptchaEnabled": {
+						"type": "boolean",
+						"description": "Indicates whether reCAPTCHA is enabled for additional security. A boolean value."
+					}
+				}
+			},
+			"GetCheckoutFeesPublicResponse": {
+				"required": ["checkoutFees"],
+				"type": "object",
+				"properties": {
+					"checkoutFees": {
+						"type": "array",
+						"description": "An array of CheckoutFeePublic objects, each representing a specific fee applied during the checkout process.",
+						"items": {
+							"$ref": "#/components/schemas/CheckoutFeePublic"
+						}
+					}
+				}
+			},
+			"GetPolicySettingsPublicResponse": {
+				"required": ["acknowledgementRequired", "customPolicyEnabled"],
+				"type": "object",
+				"properties": {
+					"acknowledgementRequired": {
+						"type": "boolean",
+						"description": "A boolean indicating whether an acknowledgement is required for the policy."
+					},
+					"cancellationPolicyText": {
+						"type": "string",
+						"description": "A string containing the text of the cancellation policy."
+					},
+					"customPolicyEnabled": {
+						"type": "boolean",
+						"description": "A boolean indicating whether a custom policy is enabled."
+					},
+					"refundPolicyText": {
+						"type": "string",
+						"description": "A string containing the text of the refund policy."
+					},
+					"termsOfServiceUrl": {
+						"type": "string",
+						"description": "A string representing the URL of the terms of service."
+					}
+				}
+			},
+			"GetShippingSettingsPublicResponse": {
+				"required": ["collectShippingAddressByDefault", "countriesShippedTo"],
+				"type": "object",
+				"properties": {
+					"collectShippingAddressByDefault": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the shipping address is collected by default."
+					},
+					"countriesShippedTo": {
+						"type": "array",
+						"description": "An array of strings representing the list of countries to which shipping is available. Two digit ISO country codes are used.",
+						"items": {
+							"type": "string"
+						}
+					}
+				}
+			},
+			"UpdateBillingSettingsPublicRequest": {
+				"type": "object",
+				"properties": {
+					"checkoutPrefillEnabled": {
+						"type": "boolean",
+						"description": "A boolean indicating whether checkout forms should be pre-filled with known customer information."
+					},
+					"collectFullBillingAddress": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the full billing address should be collected during the checkout process."
+					},
+					"collectPaymentMethodOnFile": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the payment method should be stored on file for future transactions."
+					},
+					"defaultFromEmailAddress": {
+						"type": "string",
+						"description": "An object representing the default email address used for sending communications related to billing."
+					},
+					"paymentsGoogleAnalyticsEnabled": {
+						"type": "boolean",
+						"description": "A boolean indicating whether Google Analytics tracking is enabled for payment transactions."
+					},
+					"recaptchaEnabled": {
+						"type": "boolean",
+						"description": "A boolean indicating whether reCAPTCHA is enabled during the checkout process to prevent fraudulent activities."
+					}
+				}
+			},
+			"UpdateCheckoutFeesPublicRequest": {
+				"required": ["checkoutFees"],
+				"type": "object",
+				"properties": {
+					"checkoutFees": {
+						"type": "array",
+						"description": "An array of checkout fee objects to be updated. Each object must conform to the CheckoutFeePublicUpdateRequest schema.",
+						"items": {
+							"$ref": "#/components/schemas/CheckoutFeePublicUpdateRequest"
+						}
+					}
+				}
+			},
+			"UpdatePolicySettingsPublicRequest": {
+				"type": "object",
+				"properties": {
+					"acknowledgementRequired": {
+						"type": "boolean",
+						"description": "A boolean that specifies if acknowledgement is required for the policy."
+					},
+					"cancellationPolicyText": {
+						"type": "string",
+						"description": "An object containing the text of the cancellation policy."
+					},
+					"customPolicyEnabled": {
+						"type": "boolean",
+						"description": "A boolean indicating whether a custom policy is enabled."
+					},
+					"refundPolicyText": {
+						"type": "string",
+						"description": "An object containing the text of the refund policy."
+					},
+					"termsOfServiceUrl": {
+						"type": "string",
+						"description": "An object representing the URL for the terms of service."
+					}
+				}
+			},
+			"UpdateShippingSettingsPublicRequest": {
+				"type": "object",
+				"properties": {
+					"collectShippingAddressByDefault": {
+						"type": "boolean",
+						"description": "A boolean indicating whether the shipping address should be collected by default."
+					},
+					"countriesShippedTo": {
+						"type": "array",
+						"description": "An object representing the countries to which shipments are allowed. The structure of this object is not detailed in the specification.",
+						"items": {
+							"type": "string"
+						}
+					}
+				}
+			}
+		},
+		"responses": {
+			"Error": {
+				"description": "An error occurred.",
+				"content": {
+					"*/*": {
+						"schema": {
+							"$ref": "#/components/schemas/Error"
+						}
+					}
+				}
+			}
+		},
+		"securitySchemes": {
+			"developer_hapikey": {
+				"type": "apiKey",
+				"name": "hapikey",
+				"in": "query"
+			},
+			"oauth2": {
+				"type": "oauth2",
+				"flows": {
+					"authorizationCode": {
+						"authorizationUrl": "https://app.hubspot.com/oauth/authorize",
+						"tokenUrl": "https://api.hubapi.com/oauth/v1/token",
+						"scopes": {
+							"commerce.payment_accounts.read": "",
+							"commerce.payment_links.read": "",
+							"cpq.quotes.write": "",
+							"crm.objects.contracts.read": "",
+							"crm.objects.invoices.read": "",
+							"crm.objects.quotes.read": "",
+							"crm.objects.subscriptions.read": "",
+							"crm.schemas.contracts.read": "",
+							"crm.schemas.invoices.read": "",
+							"crm.schemas.quotes.read": "",
+							"crm.schemas.subscriptions.read": "",
+							"revenue.contracts.read": ""
+						}
+					}
+				},
+				"x-hubspot-app-availability": {
+					"commerce.payment_accounts.read": {
+						"portal": ["public"],
+						"user": ["public"],
+						"developer": false
+					},
+					"commerce.payment_links.read": {
+						"portal": ["public", "private"],
+						"user": ["public", "private"],
+						"developer": false
+					},
+					"cpq.quotes.write": {
+						"portal": ["public"],
+						"user": ["public"],
+						"developer": false
+					},
+					"crm.objects.contracts.read": {
+						"portal": ["public", "private"],
+						"user": ["public", "private"],
+						"developer": false
+					},
+					"crm.objects.invoices.read": {
+						"portal": ["public", "private"],
+						"user": ["public", "private"],
+						"developer": false
+					},
+					"crm.objects.quotes.read": {
+						"portal": ["public", "private"],
+						"user": ["public", "private"],
+						"developer": false
+					},
+					"crm.objects.subscriptions.read": {
+						"portal": ["public", "private"],
+						"user": ["public", "private"],
+						"developer": false
+					},
+					"crm.schemas.contracts.read": {
+						"portal": ["public", "private"],
+						"user": ["public", "private"],
+						"developer": false
+					},
+					"crm.schemas.invoices.read": {
+						"portal": ["public", "private"],
+						"user": ["public", "private"],
+						"developer": false
+					},
+					"crm.schemas.quotes.read": {
+						"portal": ["public", "private"],
+						"user": ["public", "private"],
+						"developer": false
+					},
+					"crm.schemas.subscriptions.read": {
+						"portal": ["public", "private"],
+						"developer": false
+					},
+					"revenue.contracts.read": {
+						"portal": ["public", "private"],
+						"developer": false
+					}
+				}
+			}
+		}
+	},
+	"x-hubspot-product-tier-requirements": {
+		"marketing": "FREE",
+		"sales": "FREE",
+		"service": "FREE",
+		"cms": "FREE",
+		"commerce": "FREE",
+		"crmHub": "FREE",
+		"dataHub": "FREE"
+	}
+}

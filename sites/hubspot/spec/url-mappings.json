@@ -1,0 +1,502 @@
+{
+	"openapi": "3.0.1",
+	"info": {
+		"title": "Url Mappings",
+		"description": "Basepom for all HubSpot Projects",
+		"version": "v3",
+		"x-hubspot-product-tier-requirements": {
+			"marketing": "FREE",
+			"sales": "FREE",
+			"service": "FREE",
+			"cms": "FREE",
+			"commerce": "FREE",
+			"crmHub": "FREE",
+			"dataHub": "FREE"
+		}
+	},
+	"servers": [
+		{
+			"url": "https://api.hubapi.com"
+		}
+	],
+	"tags": [
+		{
+			"name": "Basic"
+		}
+	],
+	"paths": {
+		"/url-mappings/v3/url-mappings": {
+			"get": {
+				"tags": ["Basic"],
+				"operationId": "get-/url-mappings/v3/url-mappings_/url-mappings/v3/url-mappings",
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"$ref": "#/components/schemas/UrlMapping"
+									}
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["cms.url_redirects.read"]
+					}
+				]
+			},
+			"post": {
+				"tags": ["Basic"],
+				"operationId": "post-/url-mappings/v3/url-mappings_/url-mappings/v3/url-mappings",
+				"parameters": [],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UrlMapping"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["cms.url_redirects.write"]
+					}
+				]
+			}
+		},
+		"/url-mappings/v3/url-mappings/{id}": {
+			"get": {
+				"tags": ["Basic"],
+				"operationId": "get-/url-mappings/v3/url-mappings/{id}_/url-mappings/v3/url-mappings/{id}",
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"description": "",
+						"required": true,
+						"style": "simple",
+						"explode": false,
+						"schema": {
+							"pattern": "\\d+",
+							"type": "integer",
+							"format": "int64"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UrlMapping"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["cms.url_redirects.read"]
+					}
+				]
+			},
+			"delete": {
+				"tags": ["Basic"],
+				"operationId": "delete-/url-mappings/v3/url-mappings/{id}_/url-mappings/v3/url-mappings/{id}",
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"description": "",
+						"required": true,
+						"style": "simple",
+						"explode": false,
+						"schema": {
+							"pattern": "\\d+",
+							"type": "integer",
+							"format": "int64"
+						}
+					}
+				],
+				"responses": {
+					"204": {
+						"description": "No content",
+						"content": {}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["cms.url_redirects.write"]
+					}
+				]
+			}
+		}
+	},
+	"components": {
+		"schemas": {
+			"Error": {
+				"required": ["category", "correlationId", "message"],
+				"type": "object",
+				"properties": {
+					"category": {
+						"type": "string",
+						"description": "The error category"
+					},
+					"context": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Context about the error condition",
+						"example": "{invalidPropertyName=[propertyValue], missingScopes=[scope1, scope2]}"
+					},
+					"correlationId": {
+						"type": "string",
+						"description": "A unique identifier for the request. Include this value with any error reports or support tickets",
+						"format": "uuid",
+						"example": "aeb5f871-7f07-4993-9211-075dc63e7cbf"
+					},
+					"errors": {
+						"type": "array",
+						"description": "further information about the error",
+						"items": {
+							"$ref": "#/components/schemas/ErrorDetail"
+						}
+					},
+					"links": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "A map of link names to associated URIs containing documentation about the error or recommended remediation steps"
+					},
+					"message": {
+						"type": "string",
+						"description": "A human readable message describing the error along with remediation steps where appropriate",
+						"example": "An error occurred"
+					},
+					"subCategory": {
+						"type": "string",
+						"description": "A specific category that contains more specific detail about the error"
+					}
+				},
+				"description": "Represents an error response returned by the API when an operation fails. This component is used in various endpoints to provide detailed information about the error encountered.",
+				"example": {
+					"message": "Invalid input (details will vary based on the error)",
+					"correlationId": "aeb5f871-7f07-4993-9211-075dc63e7cbf",
+					"category": "VALIDATION_ERROR",
+					"links": {
+						"knowledge-base": "https://www.hubspot.com/products/service/knowledge-base"
+					}
+				}
+			},
+			"ErrorDetail": {
+				"required": ["message"],
+				"type": "object",
+				"properties": {
+					"code": {
+						"type": "string",
+						"description": "The status code associated with the error detail"
+					},
+					"context": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Context about the error condition",
+						"example": "{missingScopes=[scope1, scope2]}"
+					},
+					"in": {
+						"type": "string",
+						"description": "The name of the field or parameter in which the error was found."
+					},
+					"message": {
+						"type": "string",
+						"description": "A human readable message describing the error along with remediation steps where appropriate"
+					},
+					"subCategory": {
+						"type": "string",
+						"description": "A specific category that contains more specific detail about the error"
+					}
+				},
+				"description": "Represents detailed information about an error that occurred in the API. This component is used to provide additional context and specifics about errors, typically as part of an error response."
+			},
+			"UrlMapping": {
+				"required": [
+					"cdnPurgeEmbargoTime",
+					"contentGroupId",
+					"cosObjectType",
+					"created",
+					"createdById",
+					"deletedAt",
+					"destination",
+					"id",
+					"internallyCreated",
+					"isActive",
+					"isMatchFullUrl",
+					"isMatchQueryString",
+					"isOnlyAfterNotFound",
+					"isPattern",
+					"isProtocolAgnostic",
+					"isRegex",
+					"isTrailingSlashOptional",
+					"label",
+					"lastUsedAt",
+					"name",
+					"note",
+					"portalId",
+					"precedence",
+					"redirectStyle",
+					"routePrefix",
+					"updated",
+					"updatedById"
+				],
+				"type": "object",
+				"properties": {
+					"cdnPurgeEmbargoTime": {
+						"type": "integer",
+						"format": "int64"
+					},
+					"contentGroupId": {
+						"type": "integer",
+						"format": "int64"
+					},
+					"cosObjectType": {
+						"type": "string",
+						"enum": [
+							"ACCESS_GROUP_MEMBERSHIP",
+							"APP_PAGE",
+							"BLOCK",
+							"BLOG",
+							"BLOG_AUTHOR",
+							"BRAND_BUSINESS_UNIT",
+							"BRAND_SETTINGS",
+							"CONTACT_MEMBERSHIP",
+							"CONTENT",
+							"CONTENT_EMBED",
+							"CONTENT_FOLDER",
+							"CONTENT_GROUP",
+							"CRM_OBJECT",
+							"CRM_OBJECT_TYPE",
+							"CUSTOM_WIDGET",
+							"CUSTOMER_PORTAL",
+							"DATA_QUERY",
+							"DESIGN_FOLDER",
+							"DOMAIN",
+							"DOMAIN_SETTINGS",
+							"EMAIL_ADDRESS",
+							"EXTENSION_RESOURCE",
+							"FILE",
+							"FOLDER",
+							"FOLLOW_ME",
+							"FORM",
+							"GLOBAL_CONTENT",
+							"GLOBAL_STYLES_THEME",
+							"HUBDB_TABLE",
+							"HUBDB_TABLE_ROW",
+							"IMAGE",
+							"JS_PROJECT_COMPONENT",
+							"KNOWLEDGE_BASE",
+							"KNOWLEDGE_CATEGORY",
+							"KNOWLEDGE_CATEGORY_TRANSLATION",
+							"KNOWLEDGE_HOMEPAGE_CATEGORY",
+							"LAYOUT",
+							"LAYOUT_SECTION",
+							"LIST_MEMBERSHIP",
+							"MARKETPLACE_LISTING",
+							"PASSWORD_PROTECTED",
+							"PAYMENT",
+							"PERSONALIZATION_TOKEN",
+							"PLACEMENT",
+							"PROJECT",
+							"QUOTE_TEMPLATE",
+							"RAW_ASSET",
+							"REDIRECT_URL",
+							"SECTION",
+							"SERVERLESS_FUNCTION",
+							"SITE_MAP",
+							"SITE_MENU",
+							"SITE_SETTINGS",
+							"STAGED_CONTENT",
+							"SUBSCRIPTIONS_SETTINGS",
+							"TAG",
+							"THEME",
+							"THEME_SETTINGS",
+							"UNRESTRICTED_ACCESS",
+							"URL_MAPPING",
+							"VIDEO_PLAYER",
+							"WIDGET",
+							"WORKFLOW"
+						]
+					},
+					"created": {
+						"type": "integer",
+						"format": "int64"
+					},
+					"createdById": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"deletedAt": {
+						"type": "integer",
+						"format": "int64"
+					},
+					"destination": {
+						"type": "string"
+					},
+					"id": {
+						"type": "integer",
+						"format": "int64"
+					},
+					"internallyCreated": {
+						"type": "boolean"
+					},
+					"isActive": {
+						"type": "boolean"
+					},
+					"isMatchFullUrl": {
+						"type": "boolean"
+					},
+					"isMatchQueryString": {
+						"type": "boolean"
+					},
+					"isOnlyAfterNotFound": {
+						"type": "boolean"
+					},
+					"isPattern": {
+						"type": "boolean"
+					},
+					"isProtocolAgnostic": {
+						"type": "boolean"
+					},
+					"isRegex": {
+						"type": "boolean"
+					},
+					"isTrailingSlashOptional": {
+						"type": "boolean"
+					},
+					"label": {
+						"type": "string"
+					},
+					"lastUsedAt": {
+						"type": "integer",
+						"format": "int64"
+					},
+					"name": {
+						"type": "string"
+					},
+					"note": {
+						"type": "string"
+					},
+					"portalId": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"precedence": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"redirectStyle": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"routePrefix": {
+						"type": "string"
+					},
+					"updated": {
+						"type": "integer",
+						"format": "int64"
+					},
+					"updatedById": {
+						"type": "integer",
+						"format": "int32"
+					}
+				}
+			}
+		},
+		"responses": {
+			"Error": {
+				"description": "An error occurred.",
+				"content": {
+					"*/*": {
+						"schema": {
+							"$ref": "#/components/schemas/Error"
+						}
+					}
+				}
+			}
+		},
+		"securitySchemes": {
+			"developer_hapikey": {
+				"type": "apiKey",
+				"name": "hapikey",
+				"in": "query"
+			},
+			"oauth2": {
+				"type": "oauth2",
+				"flows": {
+					"authorizationCode": {
+						"authorizationUrl": "https://app.hubspot.com/oauth/authorize",
+						"tokenUrl": "https://api.hubapi.com/oauth/v1/token",
+						"scopes": {
+							"cms.url_redirects.read": "",
+							"cms.url_redirects.write": ""
+						}
+					}
+				},
+				"x-hubspot-app-availability": {
+					"cms.url_redirects.read": {
+						"portal": ["public", "private"],
+						"developer": false
+					},
+					"cms.url_redirects.write": {
+						"portal": ["public", "private"],
+						"developer": false
+					}
+				}
+			}
+		}
+	},
+	"x-hubspot-product-tier-requirements": {
+		"marketing": "FREE",
+		"sales": "FREE",
+		"service": "FREE",
+		"cms": "FREE",
+		"commerce": "FREE",
+		"crmHub": "FREE",
+		"dataHub": "FREE"
+	}
+}

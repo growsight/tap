@@ -1,0 +1,2 @@
+- `reviews.list({ packageName })` returns user reviews from the last 7 days (free read-only check once the Service Account is granted Play Console app access).
+- Note: Android Publisher v3 has no parameter-free global probe endpoint; verify access with `reviews.list({ packageName })` or `users.list({ parent: 'developers/<developerId>' })`.

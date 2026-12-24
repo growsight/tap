@@ -1,0 +1,27 @@
+{
+	"$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
+	"entry": [
+		// Harness & Vite+ config entry points.
+		"harness.config.ts",
+		"vite.config.ts",
+		"packages/cli/vite.config.ts",
+		// Root codegen CLI runner invoked via `bun run codegen`.
+		"packages/codegen/src/cli.ts",
+		// Release packer run via `bun run publish:packages` and CI.
+		"scripts/publish-packages.ts",
+		// Declarative build-time site configs loaded dynamically by codegen.
+		"sites/*/site.ts",
+		// Spec snapshot sync scripts run manually via `bun sites/<name>/scripts/*.ts`.
+		"sites/*/scripts/*.ts",
+	],
+	// Published library packages whose exported APIs are consumed externally (e.g. plumb, Workers).
+	"publicPackages": ["@celados/tap-core", "@celados/tap"],
+	"ignorePatterns": ["**/.test-tmp/**"],
+	"ignoreExports": [
+		// `controls.create` is read by argc-repl's repl.create.
+		{
+			"file": "packages/cli/src/repl/controls.ts",
+			"exports": ["*"],
+		},
+	],
+}

@@ -1,0 +1,1 @@
+- HubSpot v4 Associations batch read accepts up to 1,000 record IDs per request (`fromObjectType`, `toObjectType`, `inputs: [{ id }]`).

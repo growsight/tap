@@ -1,0 +1,3 @@
+- `range` is A1 notation (`Sheet1!A1:D20`); `valuesGet` returns `values` as rows, omitting trailing empty cells and rows.
+- Writes (`valuesUpdate`, `valuesAppend`) need `valueInputOption: 'USER_ENTERED'` (parse like the UI) or `'RAW'`.
+- `get` returns the whole spreadsheet structure; pass `ranges` and `includeGridData: false` unless you need cell formatting.

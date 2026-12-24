@@ -1,0 +1,405 @@
+{
+	"openapi": "3.0.1",
+	"info": {
+		"title": "CMS Graphql",
+		"description": "Basepom for all HubSpot Projects",
+		"version": "2027-03-beta",
+		"x-hubspot-product-tier-requirements": {
+			"marketing": "FREE",
+			"sales": "FREE",
+			"service": "FREE",
+			"cms": "FREE",
+			"commerce": "FREE",
+			"crmHub": "FREE",
+			"dataHub": "FREE"
+		}
+	},
+	"servers": [
+		{
+			"url": "https://api.hubapi.com"
+		}
+	],
+	"tags": [
+		{
+			"name": "Advanced"
+		}
+	],
+	"paths": {
+		"/collector/graphql/2027-03-beta": {
+			"post": {
+				"tags": ["Advanced"],
+				"summary": "Execute GraphQL",
+				"description": "Execute a GraphQL query using the CollectorGraphQLService. This endpoint allows you to send a GraphQL query and receive a structured response. It supports various authentication methods, including OAuth2 and API keys. The response includes data, errors, and extensions related to query complexity and rate limits. This service is useful for advanced data retrieval scenarios.",
+				"operationId": "post-/collector/graphql/2027-03-beta",
+				"parameters": [],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/PublicGraphQLQuery"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PublicGraphQLResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["collector.graphql_query.execute"]
+					}
+				],
+				"x-hubspot-rate-limit-exemptions": ["ten-secondly"]
+			}
+		}
+	},
+	"components": {
+		"schemas": {
+			"Error": {
+				"required": ["category", "correlationId", "message"],
+				"type": "object",
+				"properties": {
+					"category": {
+						"type": "string",
+						"description": "The error category, represented as a string."
+					},
+					"context": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Context about the error condition, represented as an object with additional properties that are arrays of strings.",
+						"example": "{invalidPropertyName=[propertyValue], missingScopes=[scope1, scope2]}"
+					},
+					"correlationId": {
+						"type": "string",
+						"description": "A unique identifier for the request. Include this value with any error reports or support tickets. It is a string in UUID format.",
+						"format": "uuid",
+						"example": "aeb5f871-7f07-4993-9211-075dc63e7cbf"
+					},
+					"errors": {
+						"type": "array",
+						"description": "Further information about the error, provided as an array of ErrorDetail objects.",
+						"items": {
+							"$ref": "#/components/schemas/ErrorDetail"
+						}
+					},
+					"links": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "A map of link names to associated URIs containing documentation about the error or recommended remediation steps, represented as an object with additional properties that are strings."
+					},
+					"message": {
+						"type": "string",
+						"description": "A human readable message describing the error along with remediation steps where appropriate. It is a string.",
+						"example": "An error occurred"
+					},
+					"subCategory": {
+						"type": "string",
+						"description": "A specific category that contains more specific detail about the error, represented as a string."
+					}
+				},
+				"example": {
+					"message": "Invalid input (details will vary based on the error)",
+					"correlationId": "aeb5f871-7f07-4993-9211-075dc63e7cbf",
+					"category": "VALIDATION_ERROR",
+					"links": {
+						"knowledge-base": "https://www.hubspot.com/products/service/knowledge-base"
+					}
+				}
+			},
+			"ErrorDetail": {
+				"required": ["message"],
+				"type": "object",
+				"properties": {
+					"code": {
+						"type": "string",
+						"description": "The status code associated with the error detail."
+					},
+					"context": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Context about the error condition, represented as an object with additional properties that are arrays of strings.",
+						"example": "{missingScopes=[scope1, scope2]}"
+					},
+					"in": {
+						"type": "string",
+						"description": "The name of the field or parameter in which the error was found."
+					},
+					"message": {
+						"type": "string",
+						"description": "A human-readable message describing the error along with remediation steps where appropriate. This is a required property."
+					},
+					"subCategory": {
+						"type": "string",
+						"description": "A specific category that contains more specific detail about the error."
+					}
+				}
+			},
+			"PublicGraphQLError": {
+				"required": ["message"],
+				"type": "object",
+				"properties": {
+					"errorType": {
+						"type": "string",
+						"description": "A string indicating the type of error encountered."
+					},
+					"extensions": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "An object containing additional error-specific information, with string values for each key."
+					},
+					"locations": {
+						"type": "array",
+						"description": "An array of objects indicating the locations in the GraphQL query where the error occurred, each defined by line and column numbers.",
+						"items": {
+							"$ref": "#/components/schemas/PublicGraphQLErrorLocation"
+						}
+					},
+					"message": {
+						"type": "string",
+						"description": "A string containing a description of the error."
+					},
+					"path": {
+						"type": "array",
+						"description": "An array of strings representing the path to the field in the GraphQL query where the error occurred.",
+						"items": {
+							"type": "string"
+						}
+					}
+				}
+			},
+			"PublicGraphQLErrorLocation": {
+				"required": ["column", "line"],
+				"type": "object",
+				"properties": {
+					"column": {
+						"type": "integer",
+						"description": "The column number in the GraphQL query where the error occurred. It is an integer value.",
+						"format": "int32"
+					},
+					"line": {
+						"type": "integer",
+						"description": "The line number in the GraphQL query where the error occurred. It is an integer value.",
+						"format": "int32"
+					}
+				}
+			},
+			"PublicGraphQLExtensions": {
+				"type": "object",
+				"properties": {
+					"queryComplexity": {
+						"$ref": "#/components/schemas/PublicGraphQLQueryComplexity"
+					},
+					"rateLimitInfo": {
+						"type": "array",
+						"description": "An array of objects that provide information about the rate limits applied to the GraphQL query, including the maximum points allowed and the remaining points within a specified interval.",
+						"items": {
+							"$ref": "#/components/schemas/PublicGraphQLRateLimitInfo"
+						}
+					}
+				}
+			},
+			"PublicGraphQLQuery": {
+				"required": ["query", "variables"],
+				"type": "object",
+				"properties": {
+					"operationName": {
+						"type": "string",
+						"description": "An optional string specifying the name of the operation to execute if the query contains multiple operations."
+					},
+					"query": {
+						"type": "string",
+						"description": "A string representing the GraphQL query to be executed."
+					},
+					"variables": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "object",
+							"properties": {}
+						},
+						"description": "An object containing key-value pairs of variables used in the GraphQL query. Each key is a variable name, and its value is an object representing the variable's data."
+					}
+				}
+			},
+			"PublicGraphQLQueryComplexity": {
+				"required": [
+					"maxPoints",
+					"pointsForInternalApiRequests",
+					"pointsForObjectsRetrieved",
+					"pointsForPropertiesWithValue",
+					"pointsForPropertiesWithoutValue",
+					"usedPoints"
+				],
+				"type": "object",
+				"properties": {
+					"maxPoints": {
+						"type": "integer",
+						"description": "The maximum number of points allowed for the query. It is an integer value.",
+						"format": "int32"
+					},
+					"pointsForInternalApiRequests": {
+						"$ref": "#/components/schemas/PublicGraphQLQueryComplexitySplit"
+					},
+					"pointsForObjectsRetrieved": {
+						"$ref": "#/components/schemas/PublicGraphQLQueryComplexitySplit"
+					},
+					"pointsForPropertiesWithValue": {
+						"$ref": "#/components/schemas/PublicGraphQLQueryComplexitySplit"
+					},
+					"pointsForPropertiesWithoutValue": {
+						"$ref": "#/components/schemas/PublicGraphQLQueryComplexitySplit"
+					},
+					"usedPoints": {
+						"type": "integer",
+						"description": "The total number of points used by the query. It is an integer value.",
+						"format": "int32"
+					}
+				}
+			},
+			"PublicGraphQLQueryComplexitySplit": {
+				"required": ["count", "usedPoints", "weight"],
+				"type": "object",
+				"properties": {
+					"count": {
+						"type": "integer",
+						"description": "An integer representing the number of occurrences or instances contributing to the query complexity.",
+						"format": "int32"
+					},
+					"usedPoints": {
+						"type": "integer",
+						"description": "An integer denoting the number of points used by this particular contributing factor in the query complexity calculation.",
+						"format": "int32"
+					},
+					"weight": {
+						"type": "integer",
+						"description": "An integer indicating the weight or significance of the contributing factor in the overall query complexity.",
+						"format": "int32"
+					}
+				}
+			},
+			"PublicGraphQLRateLimitInfo": {
+				"required": [
+					"interval",
+					"intervalUnit",
+					"maxPoints",
+					"remainingPoints"
+				],
+				"type": "object",
+				"properties": {
+					"interval": {
+						"type": "integer",
+						"description": "An integer representing the duration of the rate limit interval.",
+						"format": "int32"
+					},
+					"intervalUnit": {
+						"type": "string",
+						"description": "A string indicating the unit of time for the interval, such as seconds, minutes, or hours."
+					},
+					"maxPoints": {
+						"type": "integer",
+						"description": "An integer specifying the maximum number of points that can be used within the interval.",
+						"format": "int32"
+					},
+					"remainingPoints": {
+						"type": "integer",
+						"description": "An integer indicating the number of points still available for use within the current interval.",
+						"format": "int32"
+					}
+				}
+			},
+			"PublicGraphQLResponse": {
+				"type": "object",
+				"properties": {
+					"data": {
+						"type": "object",
+						"properties": {},
+						"description": "An object containing the data returned by the GraphQL query. This object holds the results of the query execution."
+					},
+					"errors": {
+						"type": "array",
+						"description": "An array of errors that occurred during the execution of the GraphQL query. Each error is represented by a PublicGraphQLError object.",
+						"items": {
+							"$ref": "#/components/schemas/PublicGraphQLError"
+						}
+					},
+					"extensions": {
+						"$ref": "#/components/schemas/PublicGraphQLExtensions"
+					}
+				}
+			}
+		},
+		"responses": {
+			"Error": {
+				"description": "An error occurred.",
+				"content": {
+					"*/*": {
+						"schema": {
+							"$ref": "#/components/schemas/Error"
+						}
+					}
+				}
+			}
+		},
+		"securitySchemes": {
+			"developer_hapikey": {
+				"type": "apiKey",
+				"name": "hapikey",
+				"in": "query"
+			},
+			"oauth2": {
+				"type": "oauth2",
+				"flows": {
+					"authorizationCode": {
+						"authorizationUrl": "https://app.hubspot.com/oauth/authorize",
+						"tokenUrl": "https://api.hubapi.com/oauth/v1/token",
+						"scopes": {
+							"collector.graphql_query.execute": ""
+						}
+					}
+				},
+				"x-hubspot-app-availability": {
+					"collector.graphql_query.execute": {
+						"portal": ["public", "private"],
+						"developer": true
+					}
+				}
+			}
+		}
+	},
+	"x-hubspot-product-tier-requirements": {
+		"marketing": "FREE",
+		"sales": "FREE",
+		"service": "FREE",
+		"cms": "FREE",
+		"commerce": "FREE",
+		"crmHub": "FREE",
+		"dataHub": "FREE"
+	}
+}

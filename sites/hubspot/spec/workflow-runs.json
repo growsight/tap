@@ -1,0 +1,1062 @@
+{
+	"openapi": "3.0.1",
+	"info": {
+		"title": "Automation Workflow Runs",
+		"description": "Basepom for all HubSpot Projects",
+		"version": "2027-03-beta",
+		"x-hubspot-product-tier-requirements": {
+			"marketing": "FREE",
+			"sales": "FREE",
+			"service": "FREE",
+			"cms": "FREE",
+			"commerce": "FREE",
+			"crmHub": "FREE",
+			"dataHub": "FREE"
+		}
+	},
+	"servers": [
+		{
+			"url": "https://api.hubapi.com"
+		}
+	],
+	"tags": [
+		{
+			"name": "Advanced"
+		},
+		{
+			"name": "Basic"
+		},
+		{
+			"name": "Batch"
+		}
+	],
+	"paths": {
+		"/automation/workflows-runs/2027-03-beta/run": {
+			"post": {
+				"tags": ["Advanced"],
+				"summary": "Start Workflow Run",
+				"description": "Initiate a new run of a specified workflow in HubSpot. This endpoint is used to trigger workflows programmatically by providing necessary inputs such as the flow ID and run inputs. It requires authentication and returns the URL of the newly created resource upon successful execution.",
+				"operationId": "post-/automation/workflows-runs/2027-03-beta/run",
+				"parameters": [],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/PublicStartRunRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"201": {
+						"description": "successful operation",
+						"headers": {
+							"Location": {
+								"description": "URL of the newly created resource",
+								"style": "simple",
+								"explode": false,
+								"schema": {
+									"type": "string"
+								}
+							}
+						},
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PublicStartRunResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["workflows.all.read", "workflows.trigger"]
+					},
+					{
+						"oauth2": ["workflows.all.trigger", "workflows.read"]
+					},
+					{
+						"oauth2": ["workflows.read", "workflows.trigger"]
+					},
+					{
+						"oauth2": ["workflows.all.read", "workflows.all.trigger"]
+					}
+				],
+				"x-hubspot-user-level-auth": {
+					"internalOnly": false
+				}
+			}
+		},
+		"/automation/workflows-runs/2027-03-beta/run-inputs/{flowId}": {
+			"get": {
+				"tags": ["Basic"],
+				"summary": "Retrieve required workflow inputs",
+				"description": "Retrieve the required inputs for a specific workflow run using its flow ID. This endpoint is useful for understanding what inputs are necessary to initiate or manage a workflow run in your HubSpot account.",
+				"operationId": "get-/automation/workflows-runs/2027-03-beta/run-inputs/{flowId}_/automation/workflows-runs/2027-03-beta/run-inputs/{flowId}",
+				"parameters": [
+					{
+						"name": "flowId",
+						"in": "path",
+						"description": "The unique identifier of the workflow for which to retrieve required inputs.",
+						"required": true,
+						"style": "simple",
+						"explode": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PublicRequiredInputsResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["workflows.all.read"]
+					},
+					{
+						"oauth2": ["workflows.read"]
+					}
+				],
+				"x-hubspot-user-level-auth": {
+					"internalOnly": false
+				}
+			}
+		},
+		"/automation/workflows-runs/2027-03-beta/run/enroll/batch/create": {
+			"post": {
+				"tags": ["Batch"],
+				"operationId": "post-/automation/workflows-runs/2027-03-beta/run/enroll/batch/create_/automation/workflows-runs/2027-03-beta/run/enroll/batch/create",
+				"parameters": [],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/BatchInputPublicEnrollInput"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"201": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/BatchResponsePublicEnrollResult"
+								}
+							}
+						}
+					},
+					"207": {
+						"description": "multiple statuses",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/BatchResponsePublicEnrollResultWithErrors"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["workflows.trigger"]
+					},
+					{
+						"oauth2": ["workflows.all.trigger"]
+					}
+				],
+				"x-hubspot-user-level-auth": {
+					"internalOnly": false
+				}
+			}
+		},
+		"/automation/workflows-runs/2027-03-beta/run/unenroll": {
+			"post": {
+				"tags": ["Advanced"],
+				"summary": "Unenroll an object from a workflow",
+				"description": "Unenroll an object from a specific workflow run. This operation is useful for stopping an object from continuing through a workflow, which can be necessary if the object no longer meets the criteria for the workflow or if the workflow is no longer relevant to the object. The request requires specifying the workflow ID, object type ID, and object ID.",
+				"operationId": "post-/automation/workflows-runs/2027-03-beta/run/unenroll",
+				"parameters": [],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/PublicUnenrollRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"204": {
+						"description": "No content",
+						"content": {}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["workflows.trigger"]
+					},
+					{
+						"oauth2": ["workflows.all.trigger"]
+					}
+				],
+				"x-hubspot-user-level-auth": {
+					"internalOnly": false
+				}
+			}
+		},
+		"/automation/workflows-runs/2027-03-beta/run/{runId}": {
+			"get": {
+				"tags": ["Basic"],
+				"summary": "Retrieve the status of a workflow run",
+				"description": "Retrieve the status of a specific workflow run in your HubSpot account. This endpoint allows you to check the current state of a workflow run, such as whether it is running, completed, canceled, or failed. This can be useful for monitoring and managing your workflow processes.",
+				"operationId": "get-/automation/workflows-runs/2027-03-beta/run/{runId}_/automation/workflows-runs/2027-03-beta/run/{runId}",
+				"parameters": [
+					{
+						"name": "runId",
+						"in": "path",
+						"description": "The unique identifier of the workflow run to retrieve.",
+						"required": true,
+						"style": "simple",
+						"explode": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "successful operation",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PublicRunStatusResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "",
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"oauth2": ["workflows.all.read", "workflows.trigger"]
+					},
+					{
+						"oauth2": ["workflows.all.trigger", "workflows.read"]
+					},
+					{
+						"oauth2": ["workflows.all.read", "workflows.all.trigger"]
+					},
+					{
+						"oauth2": ["workflows.read", "workflows.trigger"]
+					}
+				],
+				"x-hubspot-user-level-auth": {
+					"internalOnly": false
+				}
+			}
+		}
+	},
+	"components": {
+		"schemas": {
+			"BatchInputPublicEnrollInput": {
+				"required": ["inputs"],
+				"type": "object",
+				"properties": {
+					"inputs": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/PublicEnrollInput"
+						}
+					}
+				}
+			},
+			"BatchResponsePublicEnrollResult": {
+				"required": ["completedAt", "results", "startedAt", "status"],
+				"type": "object",
+				"properties": {
+					"completedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"links": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						}
+					},
+					"requestedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/PublicEnrollResult"
+						}
+					},
+					"startedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"status": {
+						"type": "string",
+						"enum": ["CANCELED", "COMPLETE", "PENDING", "PROCESSING"]
+					}
+				}
+			},
+			"BatchResponsePublicEnrollResultWithErrors": {
+				"required": ["completedAt", "results", "startedAt", "status"],
+				"type": "object",
+				"properties": {
+					"completedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"errors": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/StandardError"
+						}
+					},
+					"links": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						}
+					},
+					"numErrors": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"requestedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/PublicEnrollResult"
+						}
+					},
+					"startedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"status": {
+						"type": "string",
+						"enum": ["CANCELED", "COMPLETE", "PENDING", "PROCESSING"]
+					}
+				}
+			},
+			"Error": {
+				"required": ["category", "correlationId", "message"],
+				"type": "object",
+				"properties": {
+					"category": {
+						"type": "string",
+						"description": "The error category, represented as a string."
+					},
+					"context": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "An object providing context about the error condition, where each property is an array of strings.",
+						"example": "{invalidPropertyName=[propertyValue], missingScopes=[scope1, scope2]}"
+					},
+					"correlationId": {
+						"type": "string",
+						"description": "A unique identifier for the request, represented as a UUID. Include this value with any error reports or support tickets.",
+						"format": "uuid",
+						"example": "aeb5f871-7f07-4993-9211-075dc63e7cbf"
+					},
+					"errors": {
+						"type": "array",
+						"description": "An array providing further information about the error, with each item being an ErrorDetail object.",
+						"items": {
+							"$ref": "#/components/schemas/ErrorDetail"
+						}
+					},
+					"links": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "An object mapping link names to associated URIs containing documentation about the error or recommended remediation steps."
+					},
+					"message": {
+						"type": "string",
+						"description": "A human-readable message describing the error along with remediation steps where appropriate. It is a string.",
+						"example": "An error occurred"
+					},
+					"subCategory": {
+						"type": "string",
+						"description": "A specific category that contains more specific detail about the error, represented as a string."
+					}
+				},
+				"example": {
+					"message": "Invalid input (details will vary based on the error)",
+					"correlationId": "aeb5f871-7f07-4993-9211-075dc63e7cbf",
+					"category": "VALIDATION_ERROR",
+					"links": {
+						"knowledge-base": "https://www.hubspot.com/products/service/knowledge-base"
+					}
+				}
+			},
+			"ErrorDetail": {
+				"required": ["message"],
+				"type": "object",
+				"properties": {
+					"code": {
+						"type": "string",
+						"description": "The status code associated with the error detail."
+					},
+					"context": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Context about the error condition, represented as an object with additional properties.",
+						"example": "{missingScopes=[scope1, scope2]}"
+					},
+					"in": {
+						"type": "string",
+						"description": "The name of the field or parameter in which the error was found."
+					},
+					"message": {
+						"type": "string",
+						"description": "A human readable message describing the error along with remediation steps where appropriate."
+					},
+					"subCategory": {
+						"type": "string",
+						"description": "A specific category that contains more specific detail about the error."
+					}
+				}
+			},
+			"PublicBooleanFieldValue": {
+				"title": "BOOLEAN",
+				"required": ["type", "value"],
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"description": "A string that indicates the type of field, which is always 'BOOLEAN' for this component.",
+						"default": "BOOLEAN",
+						"enum": ["BOOLEAN"]
+					},
+					"value": {
+						"type": "boolean",
+						"description": "A boolean value representing the actual data of the field."
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"PublicDoubleFieldValue": {
+				"title": "DOUBLE",
+				"required": ["type", "value"],
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"description": "A string that specifies the type of the field, which is always 'DOUBLE' for this component.",
+						"default": "DOUBLE",
+						"enum": ["DOUBLE"]
+					},
+					"value": {
+						"type": "number",
+						"description": "A numeric value representing the double field's data. This is a number type, allowing for decimal precision."
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"PublicEnrollInput": {
+				"required": ["flowId", "objectId"],
+				"type": "object",
+				"properties": {
+					"flowId": {
+						"type": "string"
+					},
+					"objectId": {
+						"type": "string"
+					}
+				}
+			},
+			"PublicEnrollResult": {
+				"required": ["createdAt", "flowId", "objectId", "runId"],
+				"type": "object",
+				"properties": {
+					"createdAt": {
+						"type": "integer",
+						"format": "int64"
+					},
+					"flowId": {
+						"type": "string"
+					},
+					"objectId": {
+						"type": "string"
+					},
+					"runId": {
+						"type": "string"
+					}
+				}
+			},
+			"PublicFieldTypeDefinition": {
+				"required": ["name", "type"],
+				"type": "object",
+				"properties": {
+					"description": {
+						"type": "string",
+						"description": "A description of the field, providing additional context or information, represented as a string."
+					},
+					"label": {
+						"type": "string",
+						"description": "A human-readable label for the field, represented as a string."
+					},
+					"name": {
+						"type": "string",
+						"description": "The name of the field, represented as a string."
+					},
+					"propertyFieldType": {
+						"type": "string",
+						"description": "The specific type of property field, which can be one of the following: 'booleancheckbox', 'checkbox', 'date', 'file', 'number', 'phonenumber', 'radio', 'select', 'text', 'textarea', 'calculation_equation', 'calculation_rollup', 'calculation_score', 'calculation_read_time', 'html', or 'unknown'.",
+						"enum": [
+							"booleancheckbox",
+							"calculation_equation",
+							"calculation_read_time",
+							"calculation_rollup",
+							"calculation_score",
+							"checkbox",
+							"date",
+							"file",
+							"html",
+							"number",
+							"phonenumber",
+							"radio",
+							"select",
+							"text",
+							"textarea",
+							"unknown"
+						]
+					},
+					"type": {
+						"type": "string",
+						"description": "The data type of the field, which can be one of the following: 'string', 'number', 'bool', 'datetime', 'enumeration', 'date', 'phone_number', 'currency_number', 'json', 'object_coordinates', 'time_range', or 'unknown'.",
+						"enum": [
+							"bool",
+							"currency_number",
+							"date",
+							"datetime",
+							"enumeration",
+							"json",
+							"number",
+							"object_coordinates",
+							"phone_number",
+							"string",
+							"time_range",
+							"unknown"
+						]
+					}
+				}
+			},
+			"PublicFloatFieldValue": {
+				"title": "FLOAT",
+				"required": ["type", "value"],
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"description": "A string indicating the type of the field, which is always 'FLOAT' for this component.",
+						"default": "FLOAT",
+						"enum": ["FLOAT"]
+					},
+					"value": {
+						"type": "number",
+						"description": "A number representing the floating-point value of the field."
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"PublicIntegerFieldValue": {
+				"title": "INTEGER",
+				"required": ["type", "value"],
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"description": "A string that indicates the type of the field, which is 'INTEGER' by default.",
+						"default": "INTEGER",
+						"enum": ["INTEGER"]
+					},
+					"value": {
+						"type": "integer",
+						"description": "An integer representing the value of the field.",
+						"format": "int32"
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"PublicListFieldValue": {
+				"title": "LIST",
+				"required": ["type", "value"],
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"description": "A string indicating the type of field value, which is always 'LIST' for this component.",
+						"default": "LIST",
+						"enum": ["LIST"]
+					},
+					"value": {
+						"type": "array",
+						"description": "An array containing the list of values. Each item in the array can be of various types, including null, string, boolean, integer, long, float, double, another list, or a map.",
+						"items": {
+							"oneOf": [
+								{
+									"$ref": "#/components/schemas/PublicNullFieldValue"
+								},
+								{
+									"$ref": "#/components/schemas/PublicStringFieldValue"
+								},
+								{
+									"$ref": "#/components/schemas/PublicBooleanFieldValue"
+								},
+								{
+									"$ref": "#/components/schemas/PublicIntegerFieldValue"
+								},
+								{
+									"$ref": "#/components/schemas/PublicLongFieldValue"
+								},
+								{
+									"$ref": "#/components/schemas/PublicFloatFieldValue"
+								},
+								{
+									"$ref": "#/components/schemas/PublicDoubleFieldValue"
+								},
+								{
+									"$ref": "#/components/schemas/PublicListFieldValue"
+								},
+								{
+									"$ref": "#/components/schemas/PublicMapFieldValue"
+								}
+							]
+						}
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"PublicLongFieldValue": {
+				"title": "LONG",
+				"required": ["type", "value"],
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"description": "A string indicating the type of field value, which is 'LONG' for this component.",
+						"default": "LONG",
+						"enum": ["LONG"]
+					},
+					"value": {
+						"type": "integer",
+						"description": "An integer representing the long field value, formatted as int64.",
+						"format": "int64"
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"PublicMapFieldValue": {
+				"title": "MAP",
+				"required": ["type", "value"],
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"description": "A string that specifies the type of field value, which is 'MAP' for this component.",
+						"default": "MAP",
+						"enum": ["MAP"]
+					},
+					"value": {
+						"type": "object",
+						"properties": {},
+						"description": "An object representing the map of field values. The properties of this object are not predefined, allowing for flexible key-value pairings."
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"PublicNullFieldValue": {
+				"title": "NULL",
+				"required": ["type"],
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"description": "A string indicating the type of the field value, which is 'NULL' for this component. This property is required.",
+						"default": "NULL",
+						"enum": ["NULL"]
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"PublicRequiredInput": {
+				"required": ["actionIds", "fieldTypeDefinition", "tokenString"],
+				"type": "object",
+				"properties": {
+					"actionIds": {
+						"type": "array",
+						"description": "An array of strings representing the IDs of actions associated with this input.",
+						"items": {
+							"type": "string"
+						}
+					},
+					"fieldTypeDefinition": {
+						"$ref": "#/components/schemas/PublicFieldTypeDefinition"
+					},
+					"tokenString": {
+						"type": "string",
+						"description": "A string that serves as a unique identifier for the input token."
+					}
+				}
+			},
+			"PublicRequiredInputsResponse": {
+				"required": ["requiredInputs"],
+				"type": "object",
+				"properties": {
+					"requiredInputs": {
+						"type": "array",
+						"description": "An array of required inputs needed to execute a workflow. Each item in the array is a PublicRequiredInput object.",
+						"items": {
+							"$ref": "#/components/schemas/PublicRequiredInput"
+						}
+					},
+					"triggerObjectTypeId": {
+						"type": "string",
+						"description": "A string representing the type ID of the object that triggers the workflow."
+					}
+				}
+			},
+			"PublicRunInput": {
+				"required": ["fieldValue", "tokenString"],
+				"type": "object",
+				"properties": {
+					"fieldValue": {
+						"description": "The value associated with the field in the workflow run input. It can be one of several types, including null, string, boolean, integer, long, float, double, list, or map.",
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/PublicNullFieldValue"
+							},
+							{
+								"$ref": "#/components/schemas/PublicStringFieldValue"
+							},
+							{
+								"$ref": "#/components/schemas/PublicBooleanFieldValue"
+							},
+							{
+								"$ref": "#/components/schemas/PublicIntegerFieldValue"
+							},
+							{
+								"$ref": "#/components/schemas/PublicLongFieldValue"
+							},
+							{
+								"$ref": "#/components/schemas/PublicFloatFieldValue"
+							},
+							{
+								"$ref": "#/components/schemas/PublicDoubleFieldValue"
+							},
+							{
+								"$ref": "#/components/schemas/PublicListFieldValue"
+							},
+							{
+								"$ref": "#/components/schemas/PublicMapFieldValue"
+							}
+						]
+					},
+					"tokenString": {
+						"type": "string",
+						"description": "A string representing a unique token required for the workflow run."
+					}
+				}
+			},
+			"PublicRunStatusResponse": {
+				"required": ["enrollmentState"],
+				"type": "object",
+				"properties": {
+					"enrollmentState": {
+						"type": "string",
+						"description": "The current state of the workflow run. Valid values include 'RUNNING', 'CANCELED', 'COMPLETED', and 'FAILED'.",
+						"enum": ["CANCELED", "COMPLETED", "FAILED", "RUNNING"]
+					}
+				}
+			},
+			"PublicStartRunRequest": {
+				"required": ["flowId", "runInputs"],
+				"type": "object",
+				"properties": {
+					"flowId": {
+						"type": "string",
+						"description": "A string representing the unique identifier of the workflow to be started."
+					},
+					"runInputs": {
+						"type": "array",
+						"description": "An array of PublicRunInput objects, each specifying a token and its corresponding field value required for the workflow run.",
+						"items": {
+							"$ref": "#/components/schemas/PublicRunInput"
+						}
+					},
+					"triggerRecordInput": {
+						"$ref": "#/components/schemas/PublicTriggerRecordInput"
+					}
+				}
+			},
+			"PublicStartRunResponse": {
+				"required": ["runId"],
+				"type": "object",
+				"properties": {
+					"runId": {
+						"type": "string",
+						"description": "The unique identifier for the workflow run, represented as a string."
+					}
+				}
+			},
+			"PublicStringFieldValue": {
+				"title": "STRING",
+				"required": ["type", "value"],
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"description": "A string indicating the type of field value, which is 'STRING' for this component.",
+						"default": "STRING",
+						"enum": ["STRING"]
+					},
+					"value": {
+						"type": "string",
+						"description": "The actual string value associated with this field."
+					}
+				},
+				"x-hubspot-sub-type-impl": true
+			},
+			"PublicTriggerRecordInput": {
+				"required": ["objectId", "objectTypeId"],
+				"type": "object",
+				"properties": {
+					"objectId": {
+						"type": "string",
+						"description": "The unique identifier for the specific object instance involved in the workflow. It is a string."
+					},
+					"objectTypeId": {
+						"type": "string",
+						"description": "The unique identifier for the type of object being used in the workflow. It is a string."
+					}
+				}
+			},
+			"PublicUnenrollRequest": {
+				"required": ["flowId", "objectId", "objectTypeId"],
+				"type": "object",
+				"properties": {
+					"flowId": {
+						"type": "string",
+						"description": "The unique identifier of the workflow from which the object is to be unenrolled. It is a string."
+					},
+					"objectId": {
+						"type": "string",
+						"description": "The unique identifier of the object to be unenrolled from the workflow. It is a string."
+					},
+					"objectTypeId": {
+						"type": "string",
+						"description": "The identifier for the type of object being unenrolled. It is a string."
+					}
+				}
+			},
+			"StandardError": {
+				"required": [
+					"category",
+					"context",
+					"errors",
+					"links",
+					"message",
+					"status"
+				],
+				"type": "object",
+				"properties": {
+					"category": {
+						"type": "string",
+						"description": "The main category of the error."
+					},
+					"context": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Additional context-specific information related to the error."
+					},
+					"errors": {
+						"type": "array",
+						"description": "The detailed error objects.",
+						"items": {
+							"$ref": "#/components/schemas/ErrorDetail"
+						}
+					},
+					"id": {
+						"type": "string",
+						"description": "A unique ID for the error instance."
+					},
+					"links": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "URLs linking to documentation or resources associated with the error."
+					},
+					"message": {
+						"type": "string",
+						"description": "A human-readable string describing the error and possible remediation steps."
+					},
+					"status": {
+						"type": "integer",
+						"description": "The HTTP status code associated with the error.",
+						"format": "int32"
+					},
+					"subCategory": {
+						"type": "object",
+						"properties": {},
+						"description": "A more specific error category within each main category."
+					}
+				},
+				"description": "Ye olde error"
+			}
+		},
+		"responses": {
+			"Error": {
+				"description": "An error occurred.",
+				"content": {
+					"*/*": {
+						"schema": {
+							"$ref": "#/components/schemas/Error"
+						}
+					}
+				}
+			}
+		},
+		"securitySchemes": {
+			"developer_hapikey": {
+				"type": "apiKey",
+				"name": "hapikey",
+				"in": "query"
+			},
+			"oauth2": {
+				"type": "oauth2",
+				"flows": {
+					"authorizationCode": {
+						"authorizationUrl": "https://app.hubspot.com/oauth/authorize",
+						"tokenUrl": "https://api.hubapi.com/oauth/v1/token",
+						"scopes": {
+							"workflows.all.delete": "",
+							"workflows.all.publish": "",
+							"workflows.all.read": "",
+							"workflows.all.trigger": "",
+							"workflows.all.write": "",
+							"workflows.delete": "",
+							"workflows.publish": "",
+							"workflows.read": "",
+							"workflows.trigger": "",
+							"workflows.write": ""
+						}
+					}
+				},
+				"x-hubspot-app-availability": {
+					"workflows.all.delete": {
+						"portal": ["public", "private"],
+						"developer": false
+					},
+					"workflows.all.publish": {
+						"portal": ["public", "private"],
+						"developer": false
+					},
+					"workflows.all.read": {
+						"portal": ["public", "private"],
+						"developer": false
+					},
+					"workflows.all.trigger": {
+						"portal": ["public", "private"],
+						"developer": false
+					},
+					"workflows.all.write": {
+						"portal": ["public", "private"],
+						"developer": false
+					},
+					"workflows.delete": {
+						"user": ["public", "private"],
+						"developer": false
+					},
+					"workflows.publish": {
+						"user": ["public", "private"],
+						"developer": false
+					},
+					"workflows.read": {
+						"user": ["public", "private"],
+						"developer": false
+					},
+					"workflows.trigger": {
+						"user": ["public", "private"],
+						"developer": false
+					},
+					"workflows.write": {
+						"user": ["public", "private"],
+						"developer": false
+					}
+				}
+			}
+		}
+	},
+	"x-hubspot-product-tier-requirements": {
+		"marketing": "FREE",
+		"sales": "FREE",
+		"service": "FREE",
+		"cms": "FREE",
+		"commerce": "FREE",
+		"crmHub": "FREE",
+		"dataHub": "FREE"
+	}
+}

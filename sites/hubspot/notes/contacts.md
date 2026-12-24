@@ -1,0 +1,2 @@
+- List endpoints (`getPage`) support cursor pagination via `call('hubspot/contacts/getPage', { limit: 100, properties: ['email', 'firstname'] }, { paginate: true })` (follows `paging.next.after`).
+- Search (`contacts.search`) returns up to 200 records per page and is marked `@effect read`; batch read (`contacts.batchRead`) is also `@effect read`.
