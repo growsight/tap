@@ -456,6 +456,28 @@ await f.read('csv')`,
 			expect(errorOf(unknown)?.message).toContain('"c"')
 			expect(readFileSync(join(cwd, 't.csv'), 'utf8')).toBe(before)
 
+			const unterminated = await s.run(
+				`await file('x.csv').write('a,b\\n1,2', { format: 'text' })
+await file('x.csv').append({ a: 3, b: 4 })
+await file('x.jsonl').write('{"n":1}')
+await file('x.jsonl').append({ n: 2 })
+await file('x.txt').write('a')
+await file('x.txt').append('b')
+;[await file('x.csv').read('csv'), await file('x.jsonl').read(), await file('x.txt').read()]`,
+			)
+			expect(
+				unterminated.exitCode,
+				unterminated.stdout + unterminated.stderr,
+			).toBe(0)
+			expect(unterminated.body.output).toEqual([
+				[
+					{ a: '1', b: '2' },
+					{ a: '3', b: '4' },
+				],
+				'{"n":1}\n{"n":2}\n',
+				'ab',
+			])
+
 			const blank = await s.run(
 				`const one = file('one.csv')
 await one.write([{ a: '' }, { a: 'a' }])

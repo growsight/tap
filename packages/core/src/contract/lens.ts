@@ -185,8 +185,11 @@ function encodeLensRequestBody(
 		return { body: JSON.stringify(value) }
 	}
 	if (explicitRawBody !== undefined) return json(explicitRawBody)
-	// Media uploads are sent by uploadMedia.
-	if (op.body?.kind === 'media') return {}
+	if (op.body?.kind === 'media') {
+		// Media uploads are sent by uploadMedia; without a file this is plain JSON.
+		if (!op.body.optional || fields[op.body.param] !== undefined) return {}
+		return hasBodyFields ? json(fields) : {}
+	}
 	if (op.body) {
 		if (!hasBodyFields) return {}
 		const encoded = encodeBody(op, op.body, fields)

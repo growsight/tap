@@ -155,6 +155,8 @@ export type RequestBody =
 			resumablePath?: string
 			accept: string[]
 			maxSize?: number
+			/** The operation also takes plain JSON: without `param`, the body goes to `path`. */
+			optional?: boolean
 	  }
 
 export type OperationEffect = 'read' | 'write'

@@ -188,11 +188,18 @@ export function fileOperation(
 		}
 		case 'file.append': {
 			const options = optionsArg(args[2])
+			const format = formatOf(path, options['format'])
+			const data = encodeAppend(args[1], format, () => csvHeaderOf(turn, path))
+			const rows =
+				!bytesOf(args[1]) &&
+				(format === 'csv' ||
+					format === 'jsonl' ||
+					(format === undefined && typeof args[1] !== 'string'))
 			const bytes = fsGuard.appendFileSync(
 				path,
-				encodeAppend(args[1], formatOf(path, options['format']), () =>
-					csvHeaderOf(turn, path),
-				),
+				rows && data.length && endsMidLine(turn, path)
+					? `${format === 'csv' ? '\r\n' : '\n'}${data as string}`
+					: data,
 				{ parents: true },
 			)
 			return { path: turn.transfer.open(path, {}).path, bytes }
@@ -242,6 +249,21 @@ function openRead(absolute: string, raw: string): number {
 				message: `file("${raw}").stream() refused to follow a symlink at open time.`,
 			})
 		throw err
+	}
+}
+
+/** Whether the file has content after its last line break, which a new row must not join. */
+function endsMidLine(turn: TapTurn, raw: string): boolean {
+	if (!turn.fsGuard.existsSync(raw)) return false
+	const fd = openRead(turn.fsGuard.resolve(raw, 'file.append'), raw)
+	try {
+		const { size } = fstatSync(fd)
+		const last = new Uint8Array(1)
+		return (
+			size > 0 && readSync(fd, last, 0, 1, size - 1) === 1 && last[0] !== 10
+		)
+	} finally {
+		closeSync(fd)
 	}
 }
 

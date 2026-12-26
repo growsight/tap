@@ -986,7 +986,10 @@ export function verifyContractInvariants(
 					)
 				}
 			} else if (wireBody.kind === 'media') {
-				if (!coveredRequiredSlots.has(`body:${wireBody.media.param}`)) {
+				if (
+					!wireBody.media.optional &&
+					!coveredRequiredSlots.has(`body:${wireBody.media.param}`)
+				) {
 					throw new Error(
 						`[${lib}] Wire required coverage violation in ${op.id}: media upload param "${wireBody.media.param}" has no required surface param.`,
 					)

@@ -455,7 +455,13 @@ export function parseDiscoverySpecToWire(
 			if (media) {
 				wireBody = {
 					kind: 'media',
-					media,
+					// A method with a JSON request also answers at its plain path: Gmail
+					// sends `raw`, Drive creates a folder, with no file at all. An
+					// `upload…` method exists for the file alone.
+					media:
+						requestSchema && !/^upload/i.test(methodName)
+							? { ...media, optional: true }
+							: media,
 					...(requestSchema ? { metadataSchema: requestSchema } : {}),
 					...(bodyProps.length > 0 ? { metadataProperties: bodyProps } : {}),
 				}

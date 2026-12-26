@@ -1,5 +1,5 @@
 - `userId: 'me'` means the authenticated user (the `subject` with domain-wide delegation). Another user's address only works if it is the same identity.
 - `messagesList` / `threadsList` return ids only; fetch each with `messagesGet({ userId: 'me', id, format: 'metadata', metadataHeaders: ['From', 'Subject', 'Date'] })` to stay small. `format: 'full'` bodies are base64url in `payload.parts[].body.data`.
 - `q` uses Gmail search syntax (`from:`, `is:unread`, `newer_than:7d`, `has:attachment`).
-- `messagesSend` / `draftsCreate` take `raw`: a base64url RFC 2822 message (`Buffer.from(mime).toString('base64url')`).
+- `messagesSend({ userId: 'me', raw })` and `draftsCreate({ userId: 'me', message: { raw } })`: `raw` is a base64url RFC 2822 message (`Buffer.from(mime).toString('base64url')`). To upload the `.eml` itself, pass `media: file(path, { contentType: 'message/rfc822' })` instead.
 - Attachments: `messagesAttachmentsGet` returns JSON `{ data }` (base64url), not bytes.

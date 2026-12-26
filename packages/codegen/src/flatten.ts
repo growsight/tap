@@ -101,7 +101,7 @@ function flattenWireOperation(
 				params.push({
 					name: wireBody.media.param,
 					in: 'body',
-					required: true,
+					required: !wireBody.media.optional,
 					schema: { kind: 'file' },
 					description: sanitizeDocLine(
 						`File content to upload (${wireBody.media.accept.join(', ') || 'any type'}${wireBody.media.maxSize !== undefined ? `, at most ${wireBody.media.maxSize} bytes` : ''}).`,

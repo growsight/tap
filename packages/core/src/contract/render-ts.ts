@@ -372,7 +372,7 @@ function renderNamedDecl(
 function describeOpTransfer(op: OperationIR): string | undefined {
 	const body = op.body
 	if (body?.kind === 'media') {
-		return `// Upload: ${body.param}: file(path) (accept ${body.accept.join(', ') || 'any'}${body.maxSize ? `; max ${body.maxSize} bytes` : ''})`
+		return `// Upload${body.optional ? ' (optional)' : ''}: ${body.param}: file(path) (accept ${body.accept.join(', ') || 'any'}${body.maxSize ? `; max ${body.maxSize} bytes` : ''})`
 	}
 	if (body?.kind === 'multipart') {
 		return `// Upload: multipart/form-data${body.files.length ? ` (files: ${body.files.map((f) => `${f}: file(path)`).join(', ')})` : ''}`

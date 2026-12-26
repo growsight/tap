@@ -168,6 +168,28 @@ describe('Google media upload', () => {
 		expect(sent).toHaveLength(0)
 	})
 
+	test('an optional media param: without a file, the fields go as JSON to the plain path', async () => {
+		const { sent, fetch } = recorder(() => Response.json({ id: 'm1' }))
+		const send: OperationDef = {
+			...mediaOp,
+			params: mediaOp.params.map((p) =>
+				p.name === 'media' ? { ...p, required: false } : p,
+			),
+			body: { ...mediaOp.body!, optional: true } as never,
+		}
+		const execute = createOperationExecutor(registry([send]), { fetch })
+		const params = { packageName: 'com.example', editId: 'e1' }
+		await execute(send, { ...params, displayName: 'plain' })
+		await execute(send, { ...params, media: bytes('RAW') })
+		expect(new URL(sent[0]!.url).pathname).toBe(
+			'/androidpublisher/v3/applications/com.example/edits/e1/bundles',
+		)
+		expect(new URL(sent[0]!.url).search).toBe('')
+		expect(sent[0]!.headers['content-type']).toBe('application/json')
+		expect(sent[0]!.body).toBe('{"displayName":"plain"}')
+		expect(new URL(sent[1]!.url).searchParams.get('uploadType')).toBe('media')
+	})
+
 	test('a large file is resumable: start, chunks, and resume from the committed offset after a failure', async () => {
 		const session = `${ORIGIN}/resumable/upload/androidpublisher/v3/applications/com.example/edits/e1/bundles?upload_id=xyz`
 		const file = bytes('0123456789ABCDEFGHIJKLMNOPQRST') // 30 bytes

@@ -426,7 +426,11 @@ export function createOperationExecutor(
 		effectiveBaseUrl: string,
 		explicitRawBody: unknown,
 	): Promise<Response> => {
-		if (op.body?.kind === 'media' && explicitRawBody === undefined)
+		if (
+			op.body?.kind === 'media' &&
+			explicitRawBody === undefined &&
+			!(op.body.optional && built.fields[op.body.param] === undefined)
+		)
 			return uploadMedia({
 				lib: registry.lib,
 				op,
