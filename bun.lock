@@ -14,14 +14,14 @@
     },
     "packages/cli": {
       "name": "@celados/tap-cli",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "bin": {
         "tap": "./dist/tap",
       },
       "dependencies": {
         "@celados/argc": "^18.0.0",
         "@celados/argc-latch": "3.2.0",
-        "@celados/argc-repl": "^1.0.0",
+        "@celados/argc-repl": "^1.1.0",
         "@celados/tap": "workspace:*",
         "@celados/tap-core": "workspace:*",
         "@standard-schema/spec": "^1.1.0",
@@ -87,7 +87,7 @@
     },
     "sites/google-ads": {
       "name": "@celados/tap-site-google-ads",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "dependencies": {
         "@celados/tap-core": "workspace:*",
       },
@@ -147,7 +147,7 @@
     },
     "sites/meta-graph": {
       "name": "@celados/tap-site-meta-graph",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "dependencies": {
         "@celados/tap-core": "workspace:*",
       },
@@ -189,7 +189,7 @@
 
     "@celados/argc-latch": ["@celados/argc-latch@3.2.0", "https://npm.celados.com/@celados/argc-latch/-/@celados/argc-latch-3.2.0.tgz", { "dependencies": { "yaml": "^2.9.1" }, "peerDependencies": { "@celados/argc": ">=13.0.0" } }, "sha512-rvO/wlWQzwUxSTKsN4D2cxMW1OC933HbfISbeY3EutFVJZbcKhlIK9/PlQQho9+J9GryZrwkXHCojmIRsM6+fQ=="],
 
-    "@celados/argc-repl": ["@celados/argc-repl@1.0.0", "https://npm.celados.com/@celados/argc-repl/-/@celados/argc-repl-1.0.0.tgz", { "dependencies": { "acorn": "^8.19.2", "acorn-walk": "^8.3.5", "oxc-parser": "^0.163.0", "psychoscript": "0.20.0", "yaml": "^2.9.1" }, "peerDependencies": { "@celados/argc": "^18.0.0", "@valibot/to-json-schema": "^1.8.0", "valibot": "^1.5.0" } }, "sha512-iboNZ8EcRaUuzy2Fiihv8SuiZc6l5WgKtA7w4dc5YGRm7Pj3LcLy7WCg+40lM7pw5iz+adBm/NhFg7Bt12+uPA=="],
+    "@celados/argc-repl": ["@celados/argc-repl@1.1.0", "https://npm.celados.com/@celados/argc-repl/-/@celados/argc-repl-1.1.0.tgz", { "dependencies": { "acorn": "^8.19.2", "acorn-walk": "^8.3.5", "oxc-parser": "^0.163.0", "psychoscript": "0.20.0", "yaml": "^2.9.1" }, "peerDependencies": { "@celados/argc": "^18.0.0", "@valibot/to-json-schema": "^1.8.0", "valibot": "^1.5.0" } }, "sha512-tD+WxCI6ihKD/gXBPuTiBh9Tqc6G4ykfs1CnDOYCSVc+h9eU+PdmJPb5OO/9IJkG12CKjdhkLW56WH1l7xWsaw=="],
 
     "@celados/harness": ["@celados/harness@0.3.8", "https://npm.celados.com/@celados/harness/-/@celados/harness-0.3.8.tgz", { "peerDependencies": { "@convex-dev/eslint-plugin": ">=6.0.1", "@stylexjs/eslint-plugin": ">=0.19.0", "eslint-plugin-solid": ">=0.20.1", "fallow": ">=3.58.0", "tsrs": ">=7.1.0-rc.5", "vite-plus": ">=1.11.0" }, "optionalPeers": ["@convex-dev/eslint-plugin", "@stylexjs/eslint-plugin", "eslint-plugin-solid"], "bin": { "harness": "dist/cli.mjs" } }, "sha512-TAvBBWUvhFFQHli2Auf1MCnHOgqhxqvimVYWLicAiUuLpBaK9n9r0YRcyYtEmjy26hvAhAVnYwn5MAiJ/SEORw=="],
 
