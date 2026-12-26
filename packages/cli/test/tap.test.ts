@@ -1046,9 +1046,7 @@ describe('tap end-to-end', () => {
 				message: expect.stringContaining('boom'),
 				data: { commit: 'unchanged' },
 			})
-			expect(failure.body.$tap?.logs).toEqual([
-				{ level: 'log', args: ['before failure'] },
-			])
+			expect(failure.body.$tap?.logs).toEqual(['before failure'])
 			saveProjects({
 				celados: { sites: { ahrefs: { account: AHREFS_ACCOUNT } } },
 			})
@@ -1935,7 +1933,7 @@ describe('tap end-to-end', () => {
 					}),
 				])
 				expect(notesOf(res).join('\n')).toContain('unknown')
-				expect(notesOf(res).join('\n')).toContain('Do not resend')
+				expect(notesOf(res).join('\n')).toContain('do not resend')
 			}
 		})
 

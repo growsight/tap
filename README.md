@@ -55,7 +55,7 @@ summary
 JS
 ```
 
-Every billed call, upstream write, and local file write is automatically tracked in `$tap.effects`, with API unit costs and warnings surfaced in `$tap.notices`.
+Every billed call, upstream write, and local file write is recorded, and listed in `$tap.effects` when a turn fails or a write does not apply, with API unit costs and warnings surfaced in `$tap.notices`.
 
 ---
 

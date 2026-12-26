@@ -56,9 +56,9 @@ tap repl.close --id <id>
 
 ## Read the result
 
-- `$tap.effects` lists billable reads, upstream writes and file writes with their status. A turn that fails never rolls back what was sent: read remote state before retrying an `unknown` one, never resend it blindly.
+- A turn that works prints only its result. When it fails, or a write does not apply, `$tap.effects` lists billable reads, upstream writes and file writes, one line each with its status. A turn that fails never rolls back what was sent: read remote state before retrying an `unknown` one, never resend it blindly.
 - `$tap.notices` carries cost per billed call, pagination and retry warnings, and follow-up commands.
-- `$tap.logs` holds `console.*` output; oversized output, logs or effects go to `$tap.truncated.outFile` and the value stays in `_`.
+- `$tap.logs` holds `console.*` output; when the reply was cut, `$tap.truncated.outFile` is the record of the turn (code, receipts, logs, whole output) and the value stays in `_`.
 - Do not slice `JSON.stringify(x)` in output or logs (`LINT_DENIED`): return the structured value.
 
 ## Guardrails

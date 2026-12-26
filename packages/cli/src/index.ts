@@ -29,7 +29,7 @@ await file('out/queries.json').write(rows)
 JS
 \`\`\`
 
-Billable reads, upstream writes and file writes are listed in \`$tap.effects\`; never resend an \`unknown\` one before reading remote state. Read \`guide.md\` before your first session, \`tap.d.ts\` for \`call\` / \`file\` / \`tap\`, \`config.d.ts\` to write tap.config.ts, and \`sites.md\` before uploads, downloads or \`call.raw\`.`,
+A turn that works prints only its result; \`$tap.effects\` lists billable reads, upstream writes and file writes when it failed or one did not apply. Never resend an \`unknown\` one before reading remote state. Read \`guide.md\` before your first session, \`tap.d.ts\` for \`call\` / \`file\` / \`tap\`, \`config.d.ts\` to write tap.config.ts, and \`sites.md\` before uploads, downloads or \`call.raw\`.`,
 	docs: ['./docs/*.md', './docs/*.d.ts'],
 	commands: {
 		repl: createRepl({

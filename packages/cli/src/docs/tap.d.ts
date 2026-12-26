@@ -119,7 +119,7 @@ type TapFile = {
 	 * handle is copied directly on disk by the host (zero bytes enter the REPL);
 	 * text and bytes are written as is; other values are written as JSON, or
 	 * rows as CSV (`{ format: 'csv' }`, the default for a `.csv` path).
-	 * Known credentials are redacted; the write is listed in `$tap.effects`.
+	 * Known credentials are redacted; the write is a receipt (see guide.md).
 	 */
 	write(data: TapFile): Promise<{ path: string; bytes: number }>
 	write(

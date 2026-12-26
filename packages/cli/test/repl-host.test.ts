@@ -569,7 +569,8 @@ console.log('${SHORT}')
 		)
 		const outFile = big.body.$tap?.truncated?.outFile
 		expect(outFile).toBeTruthy()
-		const text = readFileSync(outFile!, 'utf8')
+		// The record also keeps the code as typed; the value it returned is masked.
+		const text = readFileSync(outFile!, 'utf8').split('\noutput:')[1]
 		expect(text).toContain('row-699')
 		expect(text).toContain('n: 7319')
 		expect(text).not.toMatch(/k: ['"]?7319/)

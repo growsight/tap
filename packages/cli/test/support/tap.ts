@@ -6,18 +6,23 @@
 // - `builtTap(argv, options)` runs the Vite+ bundle (`dist/tap`, built once
 //   per test process into a temp dir) under `process.execPath`: the only way
 //   to see `--help`, `@doc.*` and the projected REPL bindings.
-import { mkdtempSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { parse } from 'yaml'
 
 import app from '../../src/index.ts'
+import { replStateDir } from '../../src/repl/state-dir.ts'
 
 export type TapRun = {
 	exitCode: number
 	stdout: string
 	stderr: string
-	/** stdout (or stderr when stdout is empty) parsed as YAML. */
+	/**
+	 * stdout (or stderr when stdout is empty) parsed as YAML. After `repl.exec`,
+	 * `effects` and `logs` are the turn record's objects: the reply shows lines,
+	 * and no write that applied.
+	 */
 	body: TapBody
 }
 
@@ -41,7 +46,7 @@ type TapBody = {
 		}[]
 		notices?: string[]
 		warnings?: string[]
-		logs?: { level: string; args: unknown[] }[]
+		logs?: ({ level: string; args: unknown[] } | string)[]
 		truncated?: Record<string, unknown> & { outFile?: string; parts?: string[] }
 	}
 	output?: unknown
@@ -78,6 +83,32 @@ function parseBody(text: string): TapBody {
 	} catch {
 		return { output: text }
 	}
+}
+
+/** The in-process app opens its session store once: at the first `repl.*` run. */
+let storeDir: string | undefined
+
+/** The newest record of the session named in `argv`, over what the reply says. */
+function withRecord(argv: string[], body: TapBody): TapBody {
+	const id = argv[argv.indexOf('--id') + 1]
+	if (argv[0]?.startsWith('repl.')) storeDir ??= replStateDir()
+	const dir = join(storeDir ?? '', 'out', id ?? '')
+	if (argv[0] !== 'repl.exec' || !id || !existsSync(dir)) return body
+	const last = Math.max(
+		0,
+		...readdirSync(dir).map((name) =>
+			Number(/^exec_(\d+)/.exec(name)?.[1] ?? 0),
+		),
+	)
+	if (last === 0) return body
+	const { effects, logs, output } = parse(
+		readFileSync(join(dir, `exec_${last}.yaml`), 'utf8'),
+	) as NonNullable<TapBody['$tap']> & { output?: unknown }
+	if (!effects && !logs) return body
+	const facts = { ...(effects ? { effects } : {}), ...(logs ? { logs } : {}) }
+	return body.$tap
+		? { ...body, $tap: { ...body.$tap, ...facts } }
+		: { $tap: facts, output }
 }
 
 let queue: Promise<unknown> = Promise.resolve()
@@ -128,7 +159,8 @@ async function runInProcess(
 		const exitCode = await app.run(argv, {
 			signal: new AbortController().signal,
 		})
-		return { exitCode, stdout, stderr, body: parseBody(stdout || stderr) }
+		const body = withRecord(argv, parseBody(stdout || stderr))
+		return { exitCode, stdout, stderr, body }
 	} finally {
 		process.stdout.write = write
 		process.stderr.write = writeErr
