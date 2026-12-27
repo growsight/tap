@@ -21,10 +21,10 @@
 		"publish:packages": "bun run codegen:ensure && bun scripts/publish-packages.ts"
 	},
 	"devDependencies": {
-		"@celados/harness": "^0.3.8",
+		"@celados/harness": "^0.3.10",
 		"@types/bun": "^1.4.5",
-		"fallow": "^3.58.0",
-		"tsrs": "7.1.0-rc.5",
-		"vite-plus": "^1.11.0"
+		"fallow": "^3.59.1",
+		"tsrs": "^7.1.0",
+		"vite-plus": "^1.12.0"
 	}
 }
