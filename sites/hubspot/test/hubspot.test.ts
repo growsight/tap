@@ -169,16 +169,9 @@ describe('sites/hubspot', () => {
 				limit: 5,
 			})
 			expect(found.text).toContain('hubspot/deals/search,r')
-			const peeked = await peekCatalog(
-				catalog.store,
-				{
-					targets: [
-						'hubspot/contacts/getPage',
-						'hubspot/accountInfo/getDetails',
-					],
-				},
-				catalog.paths.cacheDir,
-			)
+			const peeked = await peekCatalog(catalog.store, {
+				targets: ['hubspot/contacts/getPage', 'hubspot/accountInfo/getDetails'],
+			})
 			expect(peeked.text).toContain('// hubspot/contacts/getPage · r')
 			expect(peeked.text).toContain('// hubspot/accountInfo/getDetails · r')
 		} finally {

@@ -44,14 +44,11 @@ export default base.command(
 		try {
 			return publish(
 				io,
-				await peekCatalog(
-					store,
-					{
-						targets: input.targets,
-						depth: input.depth as PeekDepth | undefined,
-					},
-					paths.cacheDir,
-				),
+				await peekCatalog(store, {
+					targets: input.targets,
+					depth: input.depth as PeekDepth | undefined,
+				}),
+				paths.cacheDir,
 			)
 		} finally {
 			store.close()

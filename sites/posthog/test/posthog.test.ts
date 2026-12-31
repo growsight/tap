@@ -232,11 +232,9 @@ describe('sites/posthog', () => {
 				limit: 5,
 			})
 			expect(found.text).toContain('posthog/insights/list,r')
-			const peeked = await peekCatalog(
-				catalog.store,
-				{ targets: ['posthog/query/create'] },
-				catalog.paths.cacheDir,
-			)
+			const peeked = await peekCatalog(catalog.store, {
+				targets: ['posthog/query/create'],
+			})
 			expect(peeked.text).toContain('// posthog/query/create · r')
 			// The query-kind union names its members instead of inlining them.
 			expect(peeked.text).toContain('HogQLQuery')

@@ -19,7 +19,6 @@ import {
 	type ResolvedProject,
 	type TapConfig,
 } from './config/loader.ts'
-import { budgetErrorData } from './error-budget.ts'
 import { createCallBudgetTracker, createManagedFetch } from './fetch-host.ts'
 import { listInstalledSites, loadSiteExecute } from './installed-sites.ts'
 import { resolveEnvGuardrails, resolveTapPaths } from './paths.ts'
@@ -244,9 +243,7 @@ async function discover(
 			),
 			...(rec?.data !== undefined
 				? {
-						reason: JSON.stringify(
-							budgetErrorData(redactor.redactValue(rec.data)),
-						),
+						reason: JSON.stringify(redactor.redactValue(rec.data)),
 					}
 				: {}),
 		}

@@ -114,11 +114,9 @@ describe('sites/pagespeed', () => {
 				limit: 5,
 			})
 			expect(found.text).toContain('pagespeed/pagespeedapi/runpagespeed,r')
-			const peeked = await peekCatalog(
-				catalog.store,
-				{ targets: ['pagespeed/pagespeedapi/runpagespeed'] },
-				catalog.paths.cacheDir,
-			)
+			const peeked = await peekCatalog(catalog.store, {
+				targets: ['pagespeed/pagespeedapi/runpagespeed'],
+			})
 			expect(peeked.text).toContain('category?:')
 			expect(peeked.text).toContain('MOBILE')
 		} finally {

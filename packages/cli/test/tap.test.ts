@@ -4,7 +4,14 @@
 // or a concurrent turn. Session storage, TTL and the lock protocol belong to
 // argc-repl; what is tested here is what tap adds: `tap.config.ts` projects,
 // pins, accounts, billing, redaction, the effects journal and the file boundary.
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import {
+	afterEach,
+	beforeAll,
+	beforeEach,
+	describe,
+	expect,
+	test,
+} from 'bun:test'
 import {
 	existsSync,
 	mkdirSync,
@@ -17,7 +24,7 @@ import {
 	writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { parse as parseYaml } from 'yaml'
 
 import {
@@ -942,6 +949,10 @@ describe('tap end-to-end', () => {
 	})
 
 	describe('processes (built bundle)', () => {
+		beforeAll(async () => {
+			await buildTap()
+		})
+
 		test('session id, project and state survive across CLI processes with zero node_modules; stdin carries the code', async () => {
 			// Verify temp workDir has zero node_modules and compiled bundle loads tap.config.ts cleanly.
 			expect(existsSync(join(workDir, 'node_modules'))).toBe(false)
@@ -1097,7 +1108,9 @@ describe('tap end-to-end', () => {
 			})
 			const folded = await turn('dr.rows')
 			ok(folded)
-			const outFile = String(folded.body.$tap?.truncated?.outFile)
+			const rawOut = folded.body.$tap?.io?.out
+			expect(rawOut).toBeTruthy()
+			const outFile = resolve(workDir, rawOut!)
 			expect(existsSync(outFile)).toBe(true)
 			expect(readFileSync(outFile, 'utf8')).not.toContain(AHREFS_SECRET)
 			expect(
@@ -1937,7 +1950,7 @@ describe('tap end-to-end', () => {
 			}
 		})
 
-		test('output budget: 600-line / 16,000-byte folding writes the full $tap.truncated.outFile and preserves _', async () => {
+		test('output budget: oversized output spills to $tap.io.out with inline preview and preserves _', async () => {
 			// Large output that contains a secret: the side file is masked as well.
 			const id = await open('celados', { purpose: 'pager' })
 			const big = await run(
@@ -1948,19 +1961,17 @@ describe('tap end-to-end', () => {
 				`,
 			)
 			ok(big)
-			expect(outputOf(big)).toBeUndefined()
-			const truncated = big.body.$tap?.truncated
-			expect(truncated?.parts).toContain('output')
-			expect(truncated?.summary).toEqual({ kind: 'array', length: 700 })
-			const outFile = String(truncated?.outFile)
+			const preview = outputOf(big) as Array<{ label: string }> | undefined
+			expect(Array.isArray(preview)).toBe(true)
+			expect(preview!.length).toBeGreaterThan(0)
+			expect(preview!.length).toBeLessThan(700)
+			const rawOut = big.body.$tap?.io?.out
+			expect(rawOut).toBeTruthy()
+			const outFile = resolve(workDir, rawOut!)
 			expect(existsSync(outFile)).toBe(true)
 			const fullText = readFileSync(outFile, 'utf8')
 			expect(fullText).not.toContain(AHREFS_SECRET)
-			const fullDoc = parseYaml(fullText) as {
-				output?: Array<{ label: string }>
-			}
-			const rows =
-				fullDoc.output ?? (parseYaml(fullText) as Array<{ label: string }>)
+			const rows = parseYaml(fullText) as Array<{ label: string }>
 			expect(rows).toHaveLength(700)
 			expect(rows[699]?.label).toBe('row-700')
 

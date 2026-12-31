@@ -6,8 +6,6 @@ import type { Redactor } from '@celados/tap-core'
 import { ReplError } from '@celados/argc-repl'
 import { isTapError } from '@celados/tap-core'
 
-import { budgetErrorData } from '../error-budget.ts'
-
 /** `AccountNotConfigured` → `ACCOUNT_NOT_CONFIGURED`. */
 export function errorCode(kind: string): string {
 	return kind
@@ -35,7 +33,7 @@ export function describeTapError(
 				...(suggestions?.length ? { hint: suggestions.join('\n') } : {}),
 				...(rec.retryable ? { retryable: true } : {}),
 				...(rec.data !== undefined
-					? { data: budgetErrorData(redactor.redactValue(rec.data)) }
+					? { data: redactor.redactValue(rec.data) }
 					: {}),
 			},
 		)

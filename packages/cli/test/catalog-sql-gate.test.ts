@@ -23,6 +23,7 @@ import {
 	readFileSync,
 	realpathSync,
 	rmSync,
+	statSync,
 	symlinkSync,
 	utimesSync,
 	writeFileSync,
@@ -591,7 +592,7 @@ describe('Gate ⑧: tap query, Story 5 stress tests, eager warmup & site.rebuild
 		expect(existsSync(join(devBing, 'gen/bundles'))).toBe(true)
 	})
 
-	test('P2-5: oversized single-row SQL spills to $tap.truncated.outFile within strict 8 KB / 10 KB stdout budget', async () => {
+	test('P2-5: oversized single-row SQL spills to $tap.io.out within strict 8 KB / 10 KB stdout budget', async () => {
 		// Pure CSV aggregation (>100 KB single row) must spill and keep stdout <= 8 KB.
 		const agg = await builtTap(
 			[
@@ -602,20 +603,15 @@ describe('Gate ⑧: tap query, Story 5 stress tests, eager warmup & site.rebuild
 		)
 		expect(agg.exitCode, agg.stdout + agg.stderr).toBe(0)
 		expect(bytes(agg.stdout)).toBeLessThanOrEqual(LIST_BUDGET_BYTES)
-		const aggTrunc = agg.body.$tap?.truncated as {
-			bytes: number
-			lines: number
-			outFile: string
-		}
-		expect(aggTrunc).toBeDefined()
-		expect(aggTrunc.outFile).toMatch(/\.csv$/)
-		expect(existsSync(aggTrunc.outFile)).toBe(true)
-		expect(aggTrunc.bytes).toBeGreaterThan(80_000)
-		expect(readFileSync(aggTrunc.outFile, 'utf8')).toContain(
-			'posthog/alerts/create',
-		)
+		const aggOut = agg.body.$tap?.io?.out
+		expect(aggOut).toBeDefined()
+		expect(aggOut).toMatch(/\.out\.txt$/)
+		expect(existsSync(aggOut!)).toBe(true)
+		expect(statSync(aggOut!).size).toBeGreaterThan(80_000)
+		expect(readFileSync(aggOut!, 'utf8')).toContain('posthog/alerts/create')
 
-		// Projected SQL with an oversized single row must also stay <= 10 KB and spill full CSV.
+		// Projected SQL with an oversized single row must also stay <= 10 KB, spill full output,
+		// and preserve the inline TypeScript projection via `out.fit`.
 		const proj = await builtTap(
 			[
 				'query',
@@ -627,13 +623,13 @@ describe('Gate ⑧: tap query, Story 5 stress tests, eager warmup & site.rebuild
 		)
 		expect(proj.exitCode, proj.stdout + proj.stderr).toBe(0)
 		expect(bytes(proj.stdout)).toBeLessThanOrEqual(10 * 1024)
-		const projTrunc = proj.body.$tap?.truncated as {
-			bytes: number
-			outFile: string
-		}
-		expect(projTrunc).toBeDefined()
-		expect(existsSync(projTrunc.outFile)).toBe(true)
-		expect(projTrunc.bytes).toBeGreaterThan(80_000)
+		const projOut = proj.body.$tap?.io?.out
+		expect(projOut).toBeDefined()
+		expect(projOut).toMatch(/\.out\.txt$/)
+		expect(existsSync(projOut!)).toBe(true)
+		expect(statSync(projOut!).size).toBeGreaterThan(80_000)
+		expect(readFileSync(projOut!, 'utf8')).toContain('posthog/alerts/create')
+		expect(proj.stdout).toContain('// posthog/alerts/create')
 	})
 
 	test('P2-6: multi-line CSV fields never cause --project to project operations omitted from CSV', async () => {

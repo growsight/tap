@@ -224,27 +224,18 @@ describe('discovery stories', () => {
 			expect(run.stdout).toContain('// posthog/query/create#params')
 		})
 
-		test('2b: one declaration larger than the budget spills to a file and shows a preview', async () => {
+		test('2b: one declaration larger than the viewport spills to $tap.io.out and shows a prefix preview', async () => {
 			const run = await tap(['peek', 'ahrefs#SiteAuditPageExplorerResponse'])
 			expect(run.exitCode).toBe(0)
-			const truncated = run.body.$tap?.truncated as {
-				bytes: number
-				lines: number
-				outFile: string
-			}
-			expect(
-				truncated.outFile.startsWith(join(paths.homeDir, 'cache/spill/')),
-			).toBe(true)
-			expect(truncated.outFile).toMatch(/\.d\.ts$/)
-			expect(statSync(truncated.outFile).size).toBe(truncated.bytes)
-			expect(truncated.bytes).toBeGreaterThan(12 * 1024)
-			expect(bytes(run.stdout)).toBeLessThan(4 * 1024)
-			expect(readFileSync(truncated.outFile, 'utf8')).toContain(
+			const outFile = run.body.$tap?.io?.out
+			expect(outFile).toBeTruthy()
+			expect(outFile!.startsWith(join(paths.homeDir, 'cache/out/'))).toBe(true)
+			expect(outFile).toMatch(/\.out\.txt$/)
+			expect(statSync(outFile!).size).toBeGreaterThan(12 * 1024)
+			expect(readFileSync(outFile!, 'utf8')).toContain(
 				'type SiteAuditPageExplorerResponse = {',
 			)
-			expect(noticesOf(run).join('\n')).toContain(
-				`rg '<field>' ${truncated.outFile}`,
-			)
+			expect(run.stdout).toContain('type SiteAuditPageExplorerResponse = {')
 		})
 
 		test('several targets share one budget; skipped ones are named', async () => {

@@ -47,7 +47,7 @@ type TapBody = {
 		notices?: string[]
 		warnings?: string[]
 		logs?: ({ level: string; args: unknown[] } | string)[]
-		truncated?: Record<string, unknown> & { outFile?: string; parts?: string[] }
+		io?: { out?: string; log?: string; err?: string }
 	}
 	output?: unknown
 	[key: string]: unknown

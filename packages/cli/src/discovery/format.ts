@@ -1,12 +1,10 @@
 // Shared output pieces of the discovery commands: RFC 4180 CSV pages that fit
 // a byte budget counted on the whole printed reply, effect badges (`r` / `w` / `r$` / `w$`) and
 // complexity cells (`d3(38t)`: nesting depth, reachable named types).
+import type { Budget } from '@celados/argc/output'
 import type { OpsViewRow } from '@celados/tap-core'
 
 import { encodeYaml } from '@celados/argc'
-import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
 
 /** Byte budget of a printed `list` / `search` reply (`$tap:` header included). */
 export const LIST_BUDGET_BYTES = 8 * 1024
@@ -57,9 +55,10 @@ export function csvText(
 /** A discovery reply: its body text and the facts its `$tap:` header carries. */
 export type DiscoveryPage = {
 	readonly text: string
+	/** Optional domain summary when `text` overflows the framework viewport (`out.fit`). */
+	readonly fold?: (budget: Budget) => string
 	readonly continue?: string
 	readonly remaining?: readonly string[]
-	readonly truncated?: { bytes: number; lines: number; outFile: string }
 	readonly notices: readonly string[]
 }
 
@@ -68,7 +67,6 @@ export function disclosureOf(page: DiscoveryPage) {
 	return {
 		...(page.continue ? { continue: page.continue } : {}),
 		...(page.remaining?.length ? { remaining: [...page.remaining] } : {}),
-		...(page.truncated ? { truncated: page.truncated } : {}),
 		...(page.notices.length ? { notices: [...page.notices] } : {}),
 	}
 }
@@ -112,32 +110,6 @@ export function fitRows(
 	render: (shown: number) => DiscoveryPage,
 ): DiscoveryPage {
 	return fitRowsWithCount(rows, budgetBytes, render).page
-}
-
-/**
- * Writes an oversized single-atom discovery payload (a huge TypeScript
- * declaration or oversized CSV result) to a content-addressed spill file under
- * `${cacheDir}/spill/` and returns the `$tap.truncated` descriptor.
- */
-export function spillText(
-	cacheDir: string,
-	content: string,
-	ext: string,
-): { bytes: number; lines: number; outFile: string } {
-	const dir = join(cacheDir, 'spill')
-	const outFile = join(
-		dir,
-		`${createHash('sha256').update(content).digest('hex').slice(0, 16)}.${ext}`,
-	)
-	if (!existsSync(outFile)) {
-		mkdirSync(dir, { recursive: true })
-		writeFileSync(outFile, content)
-	}
-	return {
-		bytes: utf8Bytes(content),
-		lines: content.split('\n').length,
-		outFile,
-	}
 }
 
 /** Truncates a single UTF-8 string to fit within `maxBytes` bytes without splitting surrogate pairs. */

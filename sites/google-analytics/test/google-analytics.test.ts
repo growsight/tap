@@ -138,16 +138,12 @@ describe('sites/google-analytics', () => {
 				limit: 5,
 			})
 			expect(found.text).toContain('google/analytics/data/runReport,r')
-			const peeked = await peekCatalog(
-				catalog.store,
-				{
-					targets: [
-						'google/analytics/data/runReport',
-						'google/analytics/admin/accountSummariesList',
-					],
-				},
-				catalog.paths.cacheDir,
-			)
+			const peeked = await peekCatalog(catalog.store, {
+				targets: [
+					'google/analytics/data/runReport',
+					'google/analytics/admin/accountSummariesList',
+				],
+			})
 			expect(peeked.text).toContain(
 				"call('google/analytics/data/runReport', { property",
 			)
