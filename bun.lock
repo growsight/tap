@@ -14,13 +14,13 @@
     },
     "packages/cli": {
       "name": "@celados/tap-cli",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "bin": {
         "tap": "./dist/tap",
       },
       "dependencies": {
         "@celados/argc": "^20.1.1",
-        "@celados/argc-latch": "3.2.0",
+        "@celados/argc-latch": "3.3.0",
         "@celados/argc-repl": "^4.2.1",
         "@celados/tap": "workspace:*",
         "@celados/tap-core": "workspace:*",
@@ -187,7 +187,7 @@
 
     "@celados/argc": ["@celados/argc@20.1.1", "https://npm.celados.com/@celados/argc/-/@celados/argc-20.1.1.tgz", { "dependencies": { "json5": "^2.2.3", "oxc-parser": "^0.163.0", "yaml": "^2.9.1" }, "peerDependencies": { "@standard-schema/spec": "^1.0.0", "@valibot/to-json-schema": "^1.8.0", "valibot": "^1.5.0" } }, "sha512-2YF+EdMHfp/+/GpO85oieP+zT+hoh2zae8DDMYLaLSs5TAL09ZWecUgxYKLUAqqyi0WlpvE/oco/DlDzQC8BVw=="],
 
-    "@celados/argc-latch": ["@celados/argc-latch@3.2.0", "https://npm.celados.com/@celados/argc-latch/-/@celados/argc-latch-3.2.0.tgz", { "dependencies": { "yaml": "^2.9.1" }, "peerDependencies": { "@celados/argc": ">=13.0.0" } }, "sha512-rvO/wlWQzwUxSTKsN4D2cxMW1OC933HbfISbeY3EutFVJZbcKhlIK9/PlQQho9+J9GryZrwkXHCojmIRsM6+fQ=="],
+    "@celados/argc-latch": ["@celados/argc-latch@3.3.0", "https://npm.celados.com/@celados/argc-latch/-/@celados/argc-latch-3.3.0.tgz", { "dependencies": { "yaml": "^2.9.1" }, "peerDependencies": { "@celados/argc": ">=13.0.0" } }, "sha512-SkH8dsb7SkbC44sTjkddAS9VqxFypUQVRxNqYXnHgkiEjRXNEyEwo768brQxHsjdB59MVzq7Fs1XmDJVqeKYng=="],
 
     "@celados/argc-repl": ["@celados/argc-repl@4.2.1", "https://npm.celados.com/@celados/argc-repl/-/@celados/argc-repl-4.2.1.tgz", { "dependencies": { "acorn": "^8.19.2", "acorn-walk": "^8.3.5", "oxc-parser": "^0.163.0", "psychoscript": "0.20.0", "yaml": "^2.9.1" }, "peerDependencies": { "@celados/argc": "^20.0.0", "@valibot/to-json-schema": "^1.8.0", "valibot": "^1.5.0" } }, "sha512-HKhtlWr80GSoGSlQ1R7+DIpy+YzFTXJKwjSgs7WD8nI/gNjzndSnRdfoa9LUaHz6dsQAwckeZZu8Rif4IXnRpA=="],
 
