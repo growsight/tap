@@ -1,6 +1,6 @@
 {
 	"name": "@celados/tap-cli",
-	"version": "0.12.1",
+	"version": "0.12.2",
 	"private": true,
 	"bin": {
 		"tap": "./dist/tap"
@@ -11,7 +11,7 @@
 	},
 	"dependencies": {
 		"@celados/argc": "^19.1.0",
-		"@celados/argc-latch": "3.2.0",
+		"@celados/argc-latch": "^3.3.0",
 		"@celados/argc-repl": "^3.1.0",
 		"@celados/tap": "workspace:*",
 		"@celados/tap-core": "workspace:*",
