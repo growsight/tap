@@ -152,11 +152,9 @@ describe('sites/google-play', () => {
 				limit: 5,
 			})
 			expect(found.text).toContain('google/play/purchases/subscriptionsv2Get,r')
-			const peeked = await peekCatalog(
-				catalog.store,
-				{ targets: ['google/play/reviews/list', 'google/play/edits/validate'] },
-				catalog.paths.cacheDir,
-			)
+			const peeked = await peekCatalog(catalog.store, {
+				targets: ['google/play/reviews/list', 'google/play/edits/validate'],
+			})
 			expect(peeked.text).toContain('// google/play/reviews/list · r')
 			expect(peeked.text).toContain('// google/play/edits/validate · r')
 			expect(peeked.text).toContain('ReviewsListResponse')

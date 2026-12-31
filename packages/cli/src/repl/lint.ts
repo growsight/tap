@@ -250,7 +250,7 @@ export function lintTapProgram(ast: unknown): void {
 				denied(
 					'no-text-truncation: do not slice JSON.stringify() in the output value.',
 					hit,
-					'Return the structured value: tap folds large output into $tap.truncated.outFile and keeps it in `_`.',
+					'Return the structured value: tap spills large output to $tap.io.out and keeps it in `_`.',
 				)
 		}
 		if (
@@ -266,7 +266,7 @@ export function lintTapProgram(ast: unknown): void {
 					denied(
 						'no-text-truncation: do not slice JSON.stringify() in console output.',
 						hit,
-						'Log full entries or end with a structured value; tap folds oversized logs into $tap.truncated.outFile.',
+						'Log full entries or end with a structured value; tap spills oversized logs to $tap.io.log.',
 					)
 			}
 		const inside = insideFunction || FUNCTION_BOUNDARY_TYPES.has(node.type)

@@ -338,18 +338,17 @@ describe('built bundle: sessions across processes', () => {
 		expect((await exec(id, 'stable')).body).toEqual({ output: 'v1' })
 	})
 
-	test('truncated output writes outFile and `_` recovers the value in the next process', async () => {
+	test('oversized output spills to $tap.io.out and `_` recovers the value in the next process', async () => {
 		const id = await create()
 		const big = await exec(
 			id,
 			"Array.from({ length: 700 }, (_, i) => ({ i, pad: 'x'.repeat(24) }))",
 		)
 		expect(big.exitCode).toBe(0)
-		const truncated = big.body.$tap!.truncated!
-		expect(truncated.parts).toContain('output')
-		expect(typeof truncated.outFile).toBe('string')
-		expect(existsSync(truncated.outFile!)).toBe(true)
-		expect(readFileSync(truncated.outFile!, 'utf8')).toContain('pad')
+		const outFile = big.body.$tap?.io?.out
+		expect(typeof outFile).toBe('string')
+		expect(existsSync(outFile!)).toBe(true)
+		expect(readFileSync(outFile!, 'utf8')).toContain('pad')
 
 		const slice = await exec(id, '{ len: _.length, last: _[699].i }')
 		expect(slice.exitCode).toBe(0)

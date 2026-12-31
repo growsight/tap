@@ -55,9 +55,10 @@ export default base.command(
 		positional: ['q'],
 	},
 	async ({ input, io }) => {
-		const store = openCatalog(resolveTapPaths())
+		const paths = resolveTapPaths()
+		const store = openCatalog(paths)
 		try {
-			return publish(io, await searchCatalog(store, input))
+			return publish(io, await searchCatalog(store, input), paths.cacheDir)
 		} finally {
 			store.close()
 		}

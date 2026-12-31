@@ -420,17 +420,13 @@ describe('sites/meta-graph', () => {
 			expect(found.text.split('\n')[1]).toStartWith(
 				'meta/graph/adAccount/getCampaigns,r,',
 			)
-			const peeked = await peekCatalog(
-				catalog.store,
-				{
-					targets: [
-						'meta/graph/adAccount/getCampaigns',
-						'meta/graph/adsPixel/createEvents',
-						'meta/graph/adAccount/getInsights',
-					],
-				},
-				catalog.paths.cacheDir,
-			)
+			const peeked = await peekCatalog(catalog.store, {
+				targets: [
+					'meta/graph/adAccount/getCampaigns',
+					'meta/graph/adsPixel/createEvents',
+					'meta/graph/adAccount/getInsights',
+				],
+			})
 			expect(peeked.text).toContain(
 				'type Params<TFields extends CampaignField = CampaignField> = {',
 			)
@@ -439,11 +435,9 @@ describe('sites/meta-graph', () => {
 			expect(peeked.text).toContain("level: 'ad', fields:")
 			// Pin reads are synchronous properties of the frozen project.
 			expect(peeked.text).not.toMatch(/\$scope\.\w/)
-			const insights = await peekCatalog(
-				catalog.store,
-				{ targets: ['meta/graph/adAccount/getInsights'] },
-				catalog.paths.cacheDir,
-			)
+			const insights = await peekCatalog(catalog.store, {
+				targets: ['meta/graph/adAccount/getInsights'],
+			})
 			expect(insights.text).toContain('usually means no ads delivered')
 		} finally {
 			catalog.dispose()

@@ -74,6 +74,7 @@ ${PUBLIC_SQL_VIEWS_DDL}`,
 					project: input.project as SqlProject | undefined,
 					depth: input.depth as SqlDepth | undefined,
 				}),
+				paths.cacheDir,
 			)
 		} finally {
 			store.close()

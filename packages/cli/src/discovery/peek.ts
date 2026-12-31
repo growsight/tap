@@ -3,9 +3,7 @@
 // (`<site>#<Type>`, or a bare `<Type>` unique across sites). One budget covers
 // the whole reply (10 KB, 12 KB at depth >= 3); types that did not fit come
 // back as `remaining` anchors, and a single declaration larger than the
-// budget is written whole to a spill file and previewed (`truncated`).
-import type { RenderTsResult } from '@celados/tap-core'
-
+// viewport spills to `$tap.io.out` via `@celados/argc`.
 import { domainError } from '@celados/argc'
 import {
 	DEEP_RENDER_BUDGET_BYTES,
@@ -18,13 +16,7 @@ import {
 import type { CatalogStore } from '../catalog.ts'
 
 import { siteForPath } from '../catalog.ts'
-import {
-	commandLine,
-	type DiscoveryPage,
-	renderedBytes,
-	spillText,
-	utf8Bytes,
-} from './format.ts'
+import { commandLine, type DiscoveryPage, renderedBytes } from './format.ts'
 
 export type PeekDepth = 0 | 1 | 2 | 3 | 4
 
@@ -34,7 +26,6 @@ type PeekInput = {
 }
 
 const MAX_REMAINING = 20
-const PREVIEW_BYTES = 2 * 1024
 /** Below this much budget left, a further target is not rendered at all. */
 const MIN_TARGET_BYTES = 1024
 /** First guess of the `$tap:` header's size; the budget covers the whole printed reply. */
@@ -143,30 +134,9 @@ async function resolveTarget(
 	})
 }
 
-function spill(
-	cacheDir: string,
-	result: RenderTsResult,
-): { bytes: number; lines: number; outFile: string } {
-	return spillText(cacheDir, result.text, 'd.ts')
-}
-
-/** Leading whole lines of `text` within `budget` bytes. */
-function preview(text: string, budget: number): string {
-	const out: string[] = []
-	let bytes = 0
-	for (const line of text.split('\n')) {
-		const size = utf8Bytes(line) + 1
-		if (bytes + size > budget) break
-		out.push(line)
-		bytes += size
-	}
-	return `${out.join('\n')}\n// ... (preview; the full declaration is in $tap.truncated.outFile)`
-}
-
 export async function peekCatalog(
 	store: CatalogStore,
 	input: PeekInput,
-	cacheDir: string,
 ): Promise<DiscoveryPage> {
 	const depth = input.depth
 	const budget =
@@ -180,30 +150,32 @@ export async function peekCatalog(
 	// overflows, keep that much more room and render again (whole
 	// declarations drop out, `remaining` and the notices follow).
 	let reserve = DISCLOSURE_RESERVE_BYTES
-	let page = await renderPeek(
+	let rendered = await renderPeek(
 		store,
 		targets,
 		resolved,
 		depth,
 		budget,
 		reserve,
-		cacheDir,
 	)
-	for (let attempt = 1; attempt < MAX_FIT_ATTEMPTS; attempt++) {
-		const over = renderedBytes(page) - budget
+	for (
+		let attempt = 1;
+		!rendered.singleDeclOverflow && attempt < MAX_FIT_ATTEMPTS;
+		attempt++
+	) {
+		const over = renderedBytes(rendered.page) - budget
 		if (over <= 0) break
 		reserve += over + 64
-		page = await renderPeek(
+		rendered = await renderPeek(
 			store,
 			targets,
 			resolved,
 			depth,
 			budget,
 			reserve,
-			cacheDir,
 		)
 	}
-	return page
+	return rendered.page
 }
 
 async function renderPeek(
@@ -213,13 +185,15 @@ async function renderPeek(
 	depth: PeekDepth | undefined,
 	budget: number,
 	reserve: number,
-	cacheDir: string,
-): Promise<DiscoveryPage> {
+): Promise<{
+	readonly page: DiscoveryPage
+	readonly singleDeclOverflow: boolean
+}> {
 	const blocks: string[] = []
 	const remaining: string[] = []
 	const skipped: string[] = []
 	const notices: string[] = []
-	let truncated: DiscoveryPage['truncated']
+	let singleDeclOverflow = false
 	let used = 0
 	let shown = 0
 	let total = 0
@@ -234,20 +208,13 @@ async function renderPeek(
 			budgetBytes: Math.max(left, 0),
 		})
 		if (result.spilledSingleDecl) {
-			if (truncated) {
+			if (blocks.length > 0) {
 				skipped.push(targets[index]!)
 				continue
 			}
-			truncated = spill(cacheDir, result)
-			const text = preview(
-				result.text,
-				Math.min(PREVIEW_BYTES, Math.max(left, 0)),
-			)
-			blocks.push(text)
-			used += utf8Bytes(text) + 1
-			notices.push(
-				`${targets[index]} is one ${Math.ceil(result.bytes / 1024)} KB declaration; search the full file: rg '<field>' ${truncated.outFile}`,
-			)
+			singleDeclOverflow = true
+			blocks.push(result.text.trimEnd())
+			used += result.bytes + 1
 			continue
 		}
 		blocks.push(result.text.trimEnd())
@@ -269,14 +236,16 @@ async function renderPeek(
 			`Budget spent before ${skipped.join(', ')}; peek separately: ${commandLine('peek', skipped)}`,
 		)
 	return {
-		text: `${blocks.join('\n\n')}\n`,
-		remaining: [
-			...unique.slice(0, MAX_REMAINING),
-			...(unique.length > MAX_REMAINING
-				? [`... (+${unique.length - MAX_REMAINING} more)`]
-				: []),
-		],
-		notices,
-		...(truncated ? { truncated } : {}),
+		singleDeclOverflow,
+		page: {
+			text: `${blocks.join('\n\n')}\n`,
+			remaining: [
+				...unique.slice(0, MAX_REMAINING),
+				...(unique.length > MAX_REMAINING
+					? [`... (+${unique.length - MAX_REMAINING} more)`]
+					: []),
+			],
+			notices,
+		},
 	}
 }

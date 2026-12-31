@@ -32,7 +32,6 @@ import {
 	LIST_BUDGET_BYTES,
 	previewText,
 	renderedBytes,
-	spillText,
 	utf8Bytes,
 } from './format.ts'
 
@@ -431,50 +430,10 @@ function executeSqlInWorker(
 	})
 }
 
-const CSV_SPILL_TRAILER =
-	'# ... (preview; full CSV is in $tap.truncated.outFile)'
+const CSV_SPILL_TRAILER = '# ... (preview; full output is in $tap.io.out)'
 const CSV_SPILL_PREVIEW_BYTES = 2 * 1024
 
-function spillOversizedCsv(
-	cacheDir: string,
-	columns: readonly string[],
-	rows: readonly (readonly (string | number)[])[],
-	hasMore: boolean,
-	budgetBytes: number,
-	extraNotices: readonly string[] = [],
-): DiscoveryPage {
-	const fullCsv = csvText(columns, rows)
-	const truncated = spillText(cacheDir, fullCsv, 'csv')
-	const notices = [
-		...extraNotices,
-		`Result exceeds ${budgetBytes / 1024} KB budget; full CSV saved to ${truncated.outFile} (inspect with rg / sed).`,
-		...(hasMore
-			? [
-					`Truncated to ${rows.length} rows. Narrow WHERE or adjust --limit (max 50).`,
-				]
-			: []),
-	]
-	let previewBudget = Math.min(CSV_SPILL_PREVIEW_BYTES, budgetBytes - 512)
-	let page: DiscoveryPage = {
-		text: `${previewText(fullCsv, previewBudget, CSV_SPILL_TRAILER)}\n`,
-		truncated,
-		notices,
-	}
-	for (let attempt = 1; attempt < 6; attempt++) {
-		const over = renderedBytes(page) - budgetBytes
-		if (over <= 0) break
-		previewBudget = Math.max(128, previewBudget - over - 64)
-		page = {
-			text: `${previewText(fullCsv, previewBudget, CSV_SPILL_TRAILER)}\n`,
-			truncated,
-			notices,
-		}
-	}
-	return page
-}
-
 async function renderProjectedSqlPage(
-	cacheDir: string,
 	store: CatalogStore,
 	columns: readonly string[],
 	rows: readonly (readonly (string | number)[])[],
@@ -504,16 +463,6 @@ async function renderProjectedSqlPage(
 				],
 			}),
 		)
-		if (renderedBytes(page) > LIST_BUDGET_BYTES) {
-			return spillOversizedCsv(
-				cacheDir,
-				columns,
-				rows,
-				hasMore,
-				LIST_BUDGET_BYTES,
-				[noPathNotice],
-			)
-		}
 		return page
 	}
 
@@ -528,14 +477,14 @@ async function renderProjectedSqlPage(
 
 	let csvSection = fitted.page.text
 	let keptRows = fitted.keptRows
-	let spilled: DiscoveryPage['truncated']
+	let oversizedCsv: string | undefined
 	if (rows.length > 0 && renderedBytes(fitted.page) > maxCsvBytes) {
-		// Even a single row exceeds the CSV share of the budget: spill full CSV
-		// and show a bounded preview while still projecting row 1's path (if any).
-		const fullCsv = csvText(columns, rows)
-		spilled = spillText(cacheDir, fullCsv, 'csv')
+		// Even a single row exceeds the CSV share of the budget: keep the full CSV
+		// as the `out.fit` payload so `@celados/argc` spills it to `$tap.io.out`
+		// while the folded inline view preserves row 1's TypeScript projection.
+		oversizedCsv = csvText(columns, rows)
 		keptRows = 1
-		csvSection = `${previewText(fullCsv, Math.min(CSV_SPILL_PREVIEW_BYTES, maxCsvBytes), CSV_SPILL_TRAILER)}\n`
+		csvSection = `${previewText(oversizedCsv, Math.min(CSV_SPILL_PREVIEW_BYTES, maxCsvBytes), CSV_SPILL_TRAILER)}\n`
 	}
 
 	const rowsTruncated = hasMore || keptRows < rows.length
@@ -553,7 +502,10 @@ async function renderProjectedSqlPage(
 	const buildPage = async (
 		reserve: number,
 		csvBody: string,
-	): Promise<DiscoveryPage> => {
+	): Promise<{
+		readonly page: DiscoveryPage
+		readonly blocks: readonly string[]
+	}> => {
 		const blocks: string[] = []
 		let used = utf8Bytes(csvBody) + 4 // `---\n`
 		let projected = 0
@@ -591,11 +543,6 @@ async function renderProjectedSqlPage(
 		}
 
 		const notices: string[] = []
-		if (spilled) {
-			notices.push(
-				`CSV row exceeds budget; full CSV saved to ${spilled.outFile} (inspect with rg / sed).`,
-			)
-		}
 		if (rowsTruncated) {
 			notices.push(
 				`Truncated to ${keptRows} rows (projected first ${projected} of ${distinctPaths.length} distinct paths). Narrow WHERE or use tap peek for specific paths.`,
@@ -606,26 +553,45 @@ async function renderProjectedSqlPage(
 			)
 		}
 
+		const projectedTail =
+			blocks.length > 0 ? `---\n${blocks.join('\n\n')}\n` : ''
 		return {
-			text:
-				blocks.length > 0 ? `${csvBody}---\n${blocks.join('\n\n')}\n` : csvBody,
-			...(spilled ? { truncated: spilled } : {}),
-			notices,
+			blocks,
+			page: {
+				text: `${csvBody}${projectedTail}`,
+				notices,
+			},
 		}
 	}
 
 	let reserve = DISCLOSURE_RESERVE_BYTES
-	let page = await buildPage(reserve, csvSection)
+	let built = await buildPage(reserve, csvSection)
 	for (let attempt = 1; attempt < 6; attempt++) {
-		const over = renderedBytes(page) - budget
+		const over = renderedBytes(built.page) - budget
 		if (over <= 0) break
 		reserve += over + 64
-		page = await buildPage(reserve, csvSection)
+		built = await buildPage(reserve, csvSection)
 	}
-	if (renderedBytes(page) > budget) {
-		return spillOversizedCsv(cacheDir, columns, rows, hasMore, budget)
+	if (oversizedCsv !== undefined) {
+		const projectedTail =
+			built.blocks.length > 0 ? `---\n${built.blocks.join('\n\n')}\n` : ''
+		const fullText = `${oversizedCsv}${projectedTail}`
+		const foldedTailBytes = utf8Bytes(projectedTail)
+		return {
+			text: fullText,
+			fold: (viewportBudget) => {
+				const maxPreview = Math.min(
+					CSV_SPILL_PREVIEW_BYTES,
+					maxCsvBytes,
+					Math.max(128, viewportBudget.bytes - foldedTailBytes - 64),
+				)
+				const previewCsv = `${previewText(oversizedCsv, maxPreview, CSV_SPILL_TRAILER)}\n`
+				return `${previewCsv}${projectedTail}`
+			},
+			notices: built.page.notices,
+		}
 	}
-	return page
+	return built.page
 }
 
 export async function queryCatalogSql(
@@ -675,25 +641,8 @@ export async function queryCatalogSql(
 				}
 			},
 		)
-		if (renderedBytes(page) > LIST_BUDGET_BYTES) {
-			return spillOversizedCsv(
-				paths.cacheDir,
-				columns,
-				rows,
-				hasMore,
-				LIST_BUDGET_BYTES,
-			)
-		}
 		return page
 	}
 
-	return renderProjectedSqlPage(
-		paths.cacheDir,
-		store,
-		columns,
-		rows,
-		hasMore,
-		project,
-		depth,
-	)
+	return renderProjectedSqlPage(store, columns, rows, hasMore, project, depth)
 }

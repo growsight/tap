@@ -40,7 +40,8 @@ export default base.command(
 		positional: ['path'],
 	},
 	async ({ input, io }) => {
-		const store = openCatalog(resolveTapPaths())
+		const paths = resolveTapPaths()
+		const store = openCatalog(paths)
 		try {
 			return publish(
 				io,
@@ -48,6 +49,7 @@ export default base.command(
 					...input,
 					depth: input.depth as 1 | 2 | undefined,
 				}),
+				paths.cacheDir,
 			)
 		} finally {
 			store.close()

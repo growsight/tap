@@ -7,7 +7,7 @@ export type TapPaths = {
 	/** The active `tap.config.ts`: `TAP_CONFIG`, else `$TAP_HOME/tap.config.ts`. */
 	configPath: string
 	libsDir: string
-	/** Rebuildable output (peek spill files); never holds secrets. */
+	/** Rebuildable output (catalog snapshots, viewport spills); never holds secrets. */
 	cacheDir: string
 }
 

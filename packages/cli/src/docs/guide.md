@@ -14,7 +14,7 @@ The catalog is a directory tree of operation paths. Lists are CSV; `$tap.continu
 
 - `tap list` → `tap list google` → `tap list posthog` → `tap list posthog/alerts` — sites, a site's domains (with its version, credentials, pins and options in `$tap.notices`), then operations. `effect` is `r` / `w`, `$` when billed; `in` / `out` read `d3(38t)`: 3 levels deep, 38 named types reachable.
 - `tap search 'posthog/**/alert*'` — a query with `/` is a path glob (`*`, `**`, `{a,b}`, `(a|b)`). Otherwise keywords or a regex over operations, types and fields: `tap search 'domain rating' --path 'ahrefs/**'`, `tap search breakdown_limit` (a field names the operations that reach it). `--effect r|w`, `--billable`, `--kind op|type|field`.
-- `tap peek posthog/alerts/create` — the params and the response's top level, in one bounded reply. Go deeper on a slot: `tap peek posthog/alerts/create#params --depth 3`; on a type: `tap peek posthog#HogQLQuery` (a bare `HogQLQuery` works when only one site has it). Types that did not fit are in `$tap.remaining`; a single huge declaration is written whole to `$tap.truncated.outFile`.
+- `tap peek posthog/alerts/create` — the params and the response's top level, in one bounded reply. Go deeper on a slot: `tap peek posthog/alerts/create#params --depth 3`; on a type: `tap peek posthog#HogQLQuery` (a bare `HogQLQuery` works when only one site has it). Types that did not fit are in `$tap.remaining`; a single declaration larger than the viewport spills whole to `$tap.io.out`.
 - `tap query --sql - <<'SQL'` (or short one-liner `tap query "SELECT site, count(*) FROM ops GROUP BY site"`) — read-only SQL over the local derived SQLite discovery catalog (`ops`, `op_fields`, `schemas`, `notes`; `tap query --help` lists all four views). Pass `--project params|response|def` to append TypeScript projections for up to 10 distinct `path` rows. Run `tap site.rebuild` to force-rebuild the local catalog snapshot or sync linked dev sites.
 
 A row's `path` is what `call` takes. A site operation's failure points at its `tap peek` line in `hint`.
@@ -58,7 +58,7 @@ tap repl.close --id <id>
 
 - A turn that works prints only its result. When it fails, or a write does not apply, `$tap.effects` lists billable reads, upstream writes and file writes, one line each with its status. A turn that fails never rolls back what was sent: read remote state before retrying an `unknown` one, never resend it blindly.
 - `$tap.notices` carries cost per billed call, pagination and retry warnings, and follow-up commands.
-- `$tap.logs` holds `console.*` output; when the reply was cut, `$tap.truncated.outFile` is the record of the turn (code, receipts, logs, whole output) and the value stays in `_`.
+- `$tap.logs` holds `console.*` output; when output, logs or error details overflow the viewport, `$tap.io.out` / `$tap.io.log` / `$tap.io.err` holds the full file and the value stays in `_`.
 - Do not slice `JSON.stringify(x)` in output or logs (`LINT_DENIED`): return the structured value.
 
 ## Guardrails

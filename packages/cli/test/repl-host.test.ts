@@ -567,16 +567,15 @@ console.log('${SHORT}')
 			`Array.from({ length: 700 }, (_, i) => ({ idx: i, label: 'row-' + i + '-' + 'x'.repeat(20), n: 7319, k: '${SHORT}' }))`,
 			options,
 		)
-		const outFile = big.body.$tap?.truncated?.outFile
+		const outFile = big.body.$tap?.io?.out
 		expect(outFile).toBeTruthy()
-		// The record also keeps the code as typed; the value it returned is masked.
-		const text = readFileSync(outFile!, 'utf8').split('\noutput:')[1]
+		const text = readFileSync(outFile!, 'utf8')
 		expect(text).toContain('row-699')
 		expect(text).toContain('n: 7319')
 		expect(text).not.toMatch(/k: ['"]?7319/)
 	})
 
-	test('a 25 KB HTML error body is cut to a preview after redaction', async () => {
+	test('a 25 KB HTML error body spills to $tap.io.err after redaction', async () => {
 		const id = await open('celados/rw')
 		const page = `<html><body>${AHREFS_KEY} ${'<p>upstream outage</p>'.repeat(1200)}</body></html>`
 		const res = await turn(
@@ -593,9 +592,12 @@ console.log('${SHORT}')
 		expect(res.exitCode).toBe(1)
 		const error = res.body.$tap?.error
 		expect(error?.code).toBe('UPSTREAM_API_ERROR')
-		const body = (error?.data as { body?: unknown } | undefined)?.body
-		expect(typeof body).toBe('string')
-		expect(body as string).toContain('[truncated: ')
+		expect(error?.data).toBeUndefined()
+		const errFile = res.body.$tap?.io?.err
+		expect(errFile).toBeTruthy()
+		const errText = readFileSync(errFile!, 'utf8')
+		expect(errText).toContain('<p>upstream outage</p>')
+		expect(errText).not.toContain(AHREFS_KEY)
 		expect(JSON.stringify(error).length).toBeLessThan(4096)
 		expect(res.stdout + res.stderr).not.toContain(AHREFS_KEY)
 	})
@@ -636,17 +638,16 @@ const a = await file('k.txt').append(' ${AHREFS_KEY}')
 		})
 	})
 
-	test('long output folds into a redacted side file; `_` keeps the full value', async () => {
+	test('long output spills to a redacted $tap.io.out file with inline preview; `_` keeps the full value', async () => {
 		const id = await open('celados/ro')
 		const big = await turn(
 			id,
 			`Array.from({ length: 700 }, (_, i) => ({ idx: i, label: 'row-' + i + '-' + 'x'.repeat(20), k: i === 699 ? '${AHREFS_KEY}' : '' }))`,
 		)
 		expect(big.exitCode).toBe(0)
-		const truncated = big.body.$tap?.truncated
-		expect(truncated?.parts).toContain('output')
-		const outFile = truncated?.outFile
+		const outFile = big.body.$tap?.io?.out
 		expect(outFile).toBeTruthy()
+		expect(Array.isArray(value(big))).toBe(true)
 		const text = readFileSync(outFile!, 'utf8')
 		expect(text).toContain('row-699')
 		expect(text).not.toContain(AHREFS_KEY)

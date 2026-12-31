@@ -1,7 +1,10 @@
 // Shared inputs and output of the discovery commands: a CSV or TypeScript body
-// with `continue` / `remaining` / `truncated` / notices in the `$tap:` header.
-import type { RuntimeIO } from '@celados/argc'
+// with `continue` / `remaining` / notices in the `$tap:` header. Oversized
+// replies spill to `$tap.io.out` under the tap cache directory.
+import type { Rendered, RuntimeIO } from '@celados/argc'
 
+import { out } from '@celados/argc'
+import { join } from 'node:path'
 import * as v from 'valibot'
 
 import { type DiscoveryPage, disclosureOf } from '../discovery/format.ts'
@@ -27,8 +30,13 @@ export const offsetField = v.optional(
 	),
 )
 
-/** Discloses the page's facts and returns its body as plain text. */
-export function publish(io: RuntimeIO, page: DiscoveryPage): string {
+/** Discloses the page's facts and returns its body (or `out.fit` fold). */
+export function publish(
+	io: RuntimeIO,
+	page: DiscoveryPage,
+	cacheDir: string,
+): string | Rendered<string> {
+	io.setOutputContext?.({ dir: join(cacheDir, 'out') })
 	io.disclose(disclosureOf(page))
-	return page.text
+	return page.fold ? out.fit(page.text, page.fold) : page.text
 }

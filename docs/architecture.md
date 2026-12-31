@@ -68,7 +68,7 @@ The discovery layer is optimized for low-token exploration of shallow, wide cata
 
 - **Derived immutable snapshot**: `CatalogStore` (`packages/cli/src/catalog.ts`) reads a local rebuildable SQLite file under `$TAP_CACHE_DIR/catalog/<fp>.db` (`packages/cli/src/catalog-db.ts`), published atomically without WAL. Installing, removing, or rebuilding a site refreshes the snapshot.
 - **CSV lists & path globs**: `tap list` and `tap search` emit compact RFC 4180 CSV with no HTTP-verb noise: effects are encoded as `r` / `w` / `r$` / `w$`, and type complexity is shown as `dN(Mt)` (nesting depth and reachable named types).
-- **Budgeted TypeScript peek**: `tap peek <path>` renders `#params` and `#response` (or `<site>#<Type>`) within a fixed byte budget using BFS expansion. Unshown types go to `$tap.remaining`; any single declaration exceeding the budget is written whole to `$tap.truncated.outFile`.
+- **Budgeted TypeScript peek**: `tap peek <path>` renders `#params` and `#response` (or `<site>#<Type>`) within a fixed byte budget using BFS expansion. Unshown types go to `$tap.remaining`; any single declaration exceeding the output viewport spills whole to `$tap.io.out`.
 - **Sandboxed SQL + post-query projection**: `tap query` runs read-only SQL over four views (`ops`, `op_fields`, `schemas`, `notes`) inside a timed worker (`TAP_SQL_TIMEOUT_MS`). Rather than using SQLite UDFs (which risk re-entrancy or sort amplification), optional `--project params|response|def` runs after the SQL query over up to 10 distinct operation paths.
 
 ## 5. Configuration & Projects (`tap.config.ts`)

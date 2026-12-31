@@ -15,7 +15,7 @@ Every operation has one path, its `OperationRef`: `<site>/<domain>/<fn>` (`posth
 - Only sites the session's project mounts answer: another installed site fails with `SITE_NOT_IN_PROJECT` (the hint names projects that mount it); a credential that does not resolve fails with `ACCOUNT_NOT_CONFIGURED` and the `tap project.get` line.
 - `tap list <site>` names a site's **pins** and **options**. A pin (GA `property`, Search Console `siteUrl`, Ads `customerId`) fixes the project to resources: an omitted pinned param gets its single value (several: `PIN_AMBIGUOUS`), a value outside the pins fails `PIN_DENIED` before auth or dispatch, and operations that would reach across resources are refused. Values are compared in canonical form (`properties/123` and `123` are the same). Options (Ads `loginCustomerId`, PostHog `region`) only feed headers and defaults. `tap.pins['<site>']` holds the pins.
 - Free reads retry on 429 and transient network errors. Billable reads retry on 429 only: a network error may already have been billed, so it fails with `retryable: false`. Writes are never retried; a write answered with a 5xx or lost in transit may have been applied and fails with `retryable: false`: read the remote state before sending it again.
-- A caught error exposes `e.code`, `e.message`, `e.hint`, `e.retryable` and `e.data` (an upstream `data.status` is the HTTP status, `data.code` the provider's own result code). Long upstream bodies in `data` are cut to a preview.
+- A caught error exposes `e.code`, `e.message`, `e.hint`, `e.retryable` and `e.data` (an upstream `data.status` is the HTTP status, `data.code` the provider's own result code). Large error details spill to `$tap.io.err`.
 
 ## Read-only projects
 
