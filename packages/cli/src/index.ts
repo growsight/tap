@@ -18,16 +18,17 @@ export default defineArgc({
 
 1. Find the API: \`tap list\` → \`tap list ahrefs\` (directories, CSV), or \`tap search 'domain rating'\` / \`tap search 'ahrefs/**/*rating*'\`; a row's \`path\` is what you call. Then \`tap peek ahrefs/siteExplorer/domainRating\` for its params and response.
 2. Pick a project: \`tap project.list "{ q: '<site, resource or team>' }"\`.
-3. Work in a session; a single pinned value fills its param, so leave it out:
+3. Run a one-shot query (a single pinned value fills its param, so leave it out):
 
 \`\`\`sh
-tap repl.create "{ project: 'acme/store', purpose: 'weekly report' }"
-tap repl.exec --id <id> --code - <<'JS'
+tap repl --project acme/store --code - <<'JS'
 const rows = await call('google/searchconsole/searchAnalytics/query', { startDate: '2026-12-01', endDate: '2026-12-07', dimensions: ['query'] })
 await file('out/queries.json').write(rows)
 { rows: rows.rows.length }
 JS
 \`\`\`
+
+For multi-turn work that keeps variables across runs, start a session with \`tap repl.create\` and run turns with \`tap repl.exec --id <id>\`.
 
 A turn that works prints only its result; \`$tap.effects\` lists billable reads, upstream writes and file writes when it failed or one did not apply. Never resend an \`unknown\` one before reading remote state. Read \`guide.md\` before your first session, \`tap.d.ts\` for \`call\` / \`file\` / \`tap\`, \`config.d.ts\` to write tap.config.ts, and \`sites.md\` before uploads, downloads or \`call.raw\`.`,
 	docs: ['./docs/*.md', './docs/*.d.ts'],

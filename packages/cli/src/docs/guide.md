@@ -25,7 +25,19 @@ A row's `path` is what `call` takes. A site operation's failure points at its `t
 
 Projects are written in `tap.config.ts` (`TAP_CONFIG`, default `~/.tap/tap.config.ts`) by its owner, not through commands: the API is `tap @doc.peek 'config.d.ts'`, and `tap project.check` validates an edit offline (`probe: true` tests credentials live).
 
-## Run a session
+## Run in the REPL
+
+For a single lookup, prefer one-shot `tap repl --project <name> --code -`: it creates a temporary session, runs the code, and closes it automatically (optional `--purpose` is recorded in the run log):
+
+```sh
+tap repl --project acme/store --code - <<'EOF'
+const report = await call('google/searchconsole/searchAnalytics/query', { startDate: '2026-12-01', endDate: '2026-12-07', dimensions: ['query'] })
+await file('out/queries.json').write(report)
+{ project: tap.project, rows: report.rows.length }
+EOF
+```
+
+When you need multi-turn state (top-level declarations and `_` persisting across runs), open a session:
 
 ```sh
 tap repl.create "{ project: 'acme/store', purpose: 'weekly SEO report' }"
@@ -38,10 +50,10 @@ tap repl.close --id <id>
 ```
 
 - A param the project pins to one value is filled in when you leave it out (above: `siteUrl`). With several pinned values the call fails `PIN_AMBIGUOUS` listing them; loop over `tap.pins['<site>'].<pin>` (always an array). A value outside the pins fails `PIN_DENIED`, naming the projects that do pin it.
-- Top-level declarations persist across turns; `_` holds the last value. The last expression (a bare `{ a, b }` too) is the output.
+- In a persistent session, top-level declarations persist across turns and `_` holds the last value. In both modes, the last expression (a bare `{ a, b }` too) is the output.
 - Every turn re-reads the project from `tap.config.ts`: a changed site, pin or `readOnly` applies to the next turn, and a project that is gone or broken fails with `PROJECT_UNAVAILABLE` / `PROJECT_INVALID` (start a new session on a listed project). Installing or removing a site never breaks a session.
-- Sessions expire 30 minutes after their last turn. `tap repl.list` shows the open ones with their `project` and `purpose`.
-- The REPL contract (errors, `--code` from a file): `tap @doc.peek commands.md::repl.exec`. Per-turn limits: `tap @doc.peek 'guide.md::6'`.
+- Persistent sessions expire 30 minutes after their last turn. `tap repl.list` shows the open ones with their `project` and `purpose`.
+- The REPL contract (one-shot, errors, `--code` from a file): `tap @doc.peek commands.md::repl` and `tap @doc.peek commands.md::repl.exec`. Per-turn limits: `tap @doc.peek 'guide.md::6'`.
 
 ## Three globals
 

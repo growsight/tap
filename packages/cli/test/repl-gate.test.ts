@@ -74,6 +74,7 @@ describe('built bundle: discovery and zero-load', () => {
 		expect(help.exitCode).toBe(0)
 		expect(byteLength(help.stdout)).toBeLessThanOrEqual(4096)
 		for (const needle of [
+			'tap repl --project',
 			'repl.exec',
 			'tap list',
 			'@doc.list',
@@ -133,7 +134,7 @@ describe('built bundle: discovery and zero-load', () => {
 			env,
 		})
 		expect(api.exitCode).toBe(0)
-		expect(api.stdout).toContain('call(path: string')
+		expect(api.stdout).toMatch(/call\(\s*path: string/)
 		expect(api.stdout).toContain('CallOptions')
 
 		// The REPL is three globals now: no `tap.*` API tree in its help.
@@ -277,6 +278,19 @@ describe('built bundle: sessions across processes', () => {
 			extra ? { env: extra } : {},
 		)
 	}
+
+	test('one-shot repl runs code from stdin and leaves no open session', async () => {
+		const oneShot = await run(
+			['repl', '--project', 'org/app', '--purpose', 'one-shot', '--code', '-'],
+			{ stdin: '{ project: tap.project, sites: tap.sites }\n' },
+		)
+		expect(oneShot.exitCode).toBe(0)
+		expect(oneShot.body).toEqual({ project: 'org/app', sites: ['ahrefs'] })
+
+		const listed = await run(['repl.list'])
+		expect(listed.exitCode).toBe(0)
+		expect(parseYaml(listed.stdout)).toEqual([])
+	})
 
 	test('create, two execs in separate processes, close, exec after close', async () => {
 		const id = await create()
