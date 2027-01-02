@@ -19,9 +19,9 @@
         "tap": "./dist/tap",
       },
       "dependencies": {
-        "@celados/argc": "^20.1.1",
+        "@celados/argc": "^21.0.0",
         "@celados/argc-latch": "3.3.0",
-        "@celados/argc-repl": "^4.2.1",
+        "@celados/argc-repl": "^5.0.0",
         "@celados/tap": "workspace:*",
         "@celados/tap-core": "workspace:*",
         "@standard-schema/spec": "^1.1.0",
@@ -185,11 +185,11 @@
 
     "@blazediff/core": ["@blazediff/core@1.10.0", "", {}, "sha512-AOQff0zgR7cGsZL+4E7hVkmujoPUpm0J9xzWGWZj5wCjd3gmxESXAPfKyuzs93VdpQNFhHlBhfOjrcZ+XTERtQ=="],
 
-    "@celados/argc": ["@celados/argc@20.1.1", "https://npm.celados.com/@celados/argc/-/@celados/argc-20.1.1.tgz", { "dependencies": { "json5": "^2.2.3", "oxc-parser": "^0.163.0", "yaml": "^2.9.1" }, "peerDependencies": { "@standard-schema/spec": "^1.0.0", "@valibot/to-json-schema": "^1.8.0", "valibot": "^1.5.0" } }, "sha512-2YF+EdMHfp/+/GpO85oieP+zT+hoh2zae8DDMYLaLSs5TAL09ZWecUgxYKLUAqqyi0WlpvE/oco/DlDzQC8BVw=="],
+    "@celados/argc": ["@celados/argc@21.0.0", "https://npm.celados.com/@celados/argc/-/@celados/argc-21.0.0.tgz", { "dependencies": { "github-slugger": "^2.0.0", "json5": "^2.2.3", "marked": "^18.4.5", "oxc-parser": "^0.163.0", "yaml": "^2.9.1" }, "peerDependencies": { "@standard-schema/spec": "^1.0.0", "@valibot/to-json-schema": "^1.8.0", "valibot": "^1.5.0" } }, "sha512-XMUChE+xRvZsudOkQAZ0j//wvIrgrGxsOzUP8L0OWksq7i7tps+pHlyJ5EyRpZx6pDCGSJKl9QTN6OEvTkRWYw=="],
 
     "@celados/argc-latch": ["@celados/argc-latch@3.3.0", "https://npm.celados.com/@celados/argc-latch/-/@celados/argc-latch-3.3.0.tgz", { "dependencies": { "yaml": "^2.9.1" }, "peerDependencies": { "@celados/argc": ">=13.0.0" } }, "sha512-SkH8dsb7SkbC44sTjkddAS9VqxFypUQVRxNqYXnHgkiEjRXNEyEwo768brQxHsjdB59MVzq7Fs1XmDJVqeKYng=="],
 
-    "@celados/argc-repl": ["@celados/argc-repl@4.2.1", "https://npm.celados.com/@celados/argc-repl/-/@celados/argc-repl-4.2.1.tgz", { "dependencies": { "acorn": "^8.19.2", "acorn-walk": "^8.3.5", "oxc-parser": "^0.163.0", "psychoscript": "0.20.0", "yaml": "^2.9.1" }, "peerDependencies": { "@celados/argc": "^20.0.0", "@valibot/to-json-schema": "^1.8.0", "valibot": "^1.5.0" } }, "sha512-HKhtlWr80GSoGSlQ1R7+DIpy+YzFTXJKwjSgs7WD8nI/gNjzndSnRdfoa9LUaHz6dsQAwckeZZu8Rif4IXnRpA=="],
+    "@celados/argc-repl": ["@celados/argc-repl@5.0.0", "https://npm.celados.com/@celados/argc-repl/-/@celados/argc-repl-5.0.0.tgz", { "dependencies": { "acorn": "^8.19.2", "acorn-walk": "^8.3.5", "oxc-parser": "^0.163.0", "psychoscript": "0.20.0", "yaml": "^2.9.1" }, "peerDependencies": { "@celados/argc": "^21.0.0", "@valibot/to-json-schema": "^1.8.0", "valibot": "^1.5.0" } }, "sha512-HnVCRxRNXVUd/5K0VeyWf+HHQpdRMyg0UcD60of7mxhGzwgcbQNvwppTh3SwkpmA1giF+4T+MvBvmJbVp0p5cw=="],
 
     "@celados/harness": ["@celados/harness@0.3.10", "https://npm.celados.com/@celados/harness/-/@celados/harness-0.3.10.tgz", { "peerDependencies": { "@convex-dev/eslint-plugin": ">=6.0.1", "@stylexjs/eslint-plugin": ">=0.19.0", "eslint-plugin-solid": ">=0.20.1", "fallow": ">=3.59.1", "tsrs": ">=7.1.0", "vite-plus": ">=1.12.0" }, "optionalPeers": ["@convex-dev/eslint-plugin", "@stylexjs/eslint-plugin", "eslint-plugin-solid"], "bin": { "harness": "dist/cli.mjs" } }, "sha512-pufbBnqpycm6wx913RBKELE5yBaId+FD+D6ADq5eA2f9W432ZsZqpfVd5CO0HzJsIGh68PqA5O8JdSPlymKw5g=="],
 
@@ -489,6 +489,8 @@
 
     "fsevents": ["fsevents@2.3.3", "", { "os": "darwin" }, "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw=="],
 
+    "github-slugger": ["github-slugger@2.0.0", "", {}, "sha512-IaOQ9puYtjrkq7Y0Ygl9KDZnrf/aiUJYUpVf89y8kyaxbRG7Y1SrX/jaumrv81vc61+kiMempujsM3Yw7w5qcw=="],
+
     "js-tokens": ["js-tokens@4.0.0", "", {}, "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ=="],
 
     "json5": ["json5@2.2.3", "", { "bin": { "json5": "lib/cli.js" } }, "sha512-XmOWe7eyHYH14cLdVPoyg+GOH3rYX++KpzrylJwSW98t3Nk+U8XOl8FWKOgwtzdb8lXGf6zYwDUzeHMWfxasyg=="],
@@ -520,6 +522,8 @@
     "lz-string": ["lz-string@1.5.0", "", { "bin": { "lz-string": "bin/bin.js" } }, "sha512-h5bgJWpxJNswbU7qCrV0tIKQCaS3blPDrqKWx+QxzuzL1zGUzij9XCWLrSLsJPu5t+eWA/ycetzYAO5IOMcWAQ=="],
 
     "magic-string": ["magic-string@1.4.5", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.6.0" } }, "sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w=="],
+
+    "marked": ["marked@18.4.5", "", { "bin": { "marked": "bin/marked.js" } }, "sha512-iabnNqolmUQPpe52I8bWvcPRrqf7Ytl5pxF1Yq3X0A1/+qiCQG0Oj4Pj63WwLuryY0E/Uc6hr852m0VfmKfjlA=="],
 
     "mrmime": ["mrmime@2.0.1", "", {}, "sha512-Y3wQdFg2Va6etvQ5I82yUhGdsKrcYox6p7FfL1LbK2J4V01F9TGlepTIhnK24t7koZibmg82KGglhA1XK5IsLQ=="],
 
