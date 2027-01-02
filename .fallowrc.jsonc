@@ -1,5 +1,9 @@
 {
 	"$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
+	"minimumVersion": "4.2.0",
+	"audit": {
+		"failOnWeakening": true,
+	},
 	"entry": [
 		// Harness & Vite+ config entry points.
 		"harness.config.ts",
@@ -24,4 +28,20 @@
 			"exports": ["*"],
 		},
 	],
+	// Fallow 4 defaults these dead-code rules to warn; keep them failing the gate.
+	"rules": {
+		"unused-file": "error",
+		"unresolved-import": "error",
+		"duplicate-export": "error",
+		"unused-enum-member": "error",
+		"unused-class-member": "error",
+		"unresolved-catalog-reference": "error",
+		"misconfigured-dependency-override": "error",
+		"route-collision": "error",
+		"dynamic-segment-name-conflict": "error",
+		"missing-package-target": "error",
+		"unused-package-import": "error",
+		"unconsumed-workspace-export": "error",
+		"unused-return-key": "error",
+	},
 }

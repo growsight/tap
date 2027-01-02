@@ -13,7 +13,7 @@
 		"codegen:check": "bun packages/codegen/src/cli.ts --check",
 		"build:cli": "bun run codegen:ensure && cd packages/cli && bun run build",
 		"install:local": "bun run build:cli && cp packages/cli/dist/tap ~/.local/bin/tap",
-		"check": "bun run codegen:ensure && vp check && harness typecheck && fallow dead-code && bun test",
+		"check": "bun run codegen:ensure && vp check && harness typecheck && fallow --only-analyses dead-code,architecture && bun test",
 		"test": "bun run codegen:ensure && bun test",
 		"typecheck": "bun run codegen:ensure && harness typecheck",
 		"fmt": "vp fmt",
@@ -21,10 +21,10 @@
 		"publish:packages": "bun run codegen:ensure && bun scripts/publish-packages.ts"
 	},
 	"devDependencies": {
-		"@celados/harness": "^0.3.10",
-		"@types/bun": "^1.4.5",
-		"fallow": "^3.59.1",
-		"tsrs": "^7.1.0",
+		"@celados/harness": "^0.5.1",
+		"@types/bun": "^1.5.0",
+		"fallow": "4.2.0",
+		"tsrs": "^7.1.2",
 		"vite-plus": "^1.12.0"
 	}
 }

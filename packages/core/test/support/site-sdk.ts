@@ -16,12 +16,10 @@ import {
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-// oxlint-disable-next-line no-explicit-any -- untyped answers for assertions
 type Answer = Promise<any>
 type Call = (params?: Record<string, unknown>) => Answer
 
 // Dynamic `sdk.<domain>.<fn>` access; assertions read untyped answers.
-// oxlint-disable-next-line no-explicit-any -- a Proxy over runtime paths
 type SiteSdk = any
 
 export function siteTestKit(execute: SiteExecuteModule, siteDir: string) {
